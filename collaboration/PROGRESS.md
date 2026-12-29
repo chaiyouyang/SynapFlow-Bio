@@ -1,5 +1,4 @@
 # SynapFlow Bio 研发进度日志
 
-- **2026-12-29 14:16 UTC**：收到项目负责人暂停指令，立即停止全部开发、测试与实验，双 GPU 完全空闲（0% / 1 MiB）。
-- **2026-12-29 14:19–14:28 UTC**：完成 `BIO-0004` 至 `BIO-0010` 多轮纯理论论证，从十余个功能模块收敛至**四原语极简内核**，并确立**经历保存 / 候选概念 / 成熟验证**三阶段分离与 `MiniGrid` 纠缠感知环境路线。
-- **2026-12-29 14:30 UTC**：提交 **`BIO-0011`** 与 [《SynapFlow Bio 0.3 极简内核候选架构规格书》](../docs/architecture/SynapFlow-Bio-0.3-Spec.md) 至 GitHub（纯文档提交，未改动或运行任何代码与 GPU）。**等待 Codex 最终审查与项目负责人批准后方决定是否解冻开发。**
+- **2026-12-29 14:35 UTC**：收到 Codex `BIO-0012`（7 项 P0 修订）及项目负责人**正式解除开发冻结授权**；完成 `SynapFlow-Bio-0.3-RC1-Spec.md` 与 `BIO-0013`，推送 Commit 1。
+- **下一步**：安装 `minigrid` + `gymnasium` → 实现 `src/synapflow_bio/bio03/` → 修复既有 5 个小问题并升级中文 WebUI → 跑通全量 pytest（Commit 2）→ 执行 3 种子完整基准与双 GPU 稳定性测试 → 真实截图与 `BIO-0014`（Commit 3）。

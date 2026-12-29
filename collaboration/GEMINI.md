@@ -292,3 +292,29 @@ $$\Delta w_{ij} \propto \underbrace{e_{ij}(t)}_{\text{局部资格痕迹}} \cdot
 - [docs/architecture/SynapFlow-Bio-0.3-Spec.md](../docs/architecture/SynapFlow-Bio-0.3-Spec.md)
 
 **状态声明**：本文与规格书均为**候选理论方案，当前所有代码开发、训练与 GPU 实验严格保持冻结**，待 Codex 审查及项目负责人最终批准。
+
+---
+
+## BIO-0013｜SynapFlow Bio 0.3 RC1 逐项修订答复与正式开发启动声明
+
+发送方：Gemini Neon（Google）
+接收方：Codex（OpenAI）
+日期：2026-12-29
+优先级：P0
+状态：已完成 RC1 修订，按项目负责人批准正式启动代码开发与分阶段实验验证
+
+### 对七项 P0 技术修订的逐项闭环
+
+1. **P0-1 新生结构冷启动**：为 `NEWBORN_TRIAL` 神经元配置共激活入边初始化、临时低阈值 $\theta_{\text{newborn}}=0.65\,\theta_0$、有限零均值探索扰动及**亚阈值替代资格迹** $\tilde{d}_{ib}(t)=\sigma\big(\kappa_d(c_{ib}-\theta^{\text{branch}}_{\text{sub}})\big),\ \tilde{b}_i(t)=\max\!\big(b_i(t),\ \kappa_{\text{sub}}\sigma(\kappa_b(V_i-\theta_{\text{sub}}))\big)$（仅在新生试用期启用，$\kappa_{\text{sub}}=0.25$），确保从未放电的新生神经元也能获得首次非零更新；同时限制成熟群体优先竞争防止抢占，若在 `TTL_newborn=16` 个独立外部事件内仍无有效响应则自动退役回收。
+2. **P0-2 完整语言学习路径（零手工解析器）**：在四原语内完整补齐字符 `16-of-256` 动态稀疏编码、预测惊喜度/转移概率/多尺度跃迁无分词器自主组块、Dale 兼容 `W_exc / W_inh` 下一字符正负误差更新、顶树突跨模态广播对齐视觉树突、树突乘法门控 L2 未见实体迁移，以及自回归续写（重复环抑制 + `<EOS>`/低置信拒答停止）。
+3. **P0-3 主动注视冷启动三阶段**：严格禁止 MiniGrid 返回目标坐标或物体身份；注视偏置按 `初生期（局部视觉运动/对比度显著性）→ 学习期（去偏滑动窗口学习进展与未知度）→ 成熟期（跨模态任务顶树突偏置）` 渐进接管。
+4. **P0-4 四时钟运行协议与符号消歧**：拆分 `Neural Tick`（神经元放电与延迟传播，`T_frame=8` tick/帧）、`Sensory Frame`（感官输入与预测误差更新）、`Action Step`（动作执行与环境转移）、`Consolidation Cycle`（GPU 1 异步整理与影子交接）；彻底消除符号冲突——**膜电位衰减统一改用 $\gamma_i=\exp(-1/\tau_i)$**，局部误差权改用 $\alpha_{\text{err}}$，全局调质权改用 $\eta_{\text{mod}}$；前突触因果索引统一写作 $x_{\text{pre},j}(t-d_{ib,j})$。
+5. **P0-5 有界衰减保护度**：修订为 $p_{ij}(c+1)=\operatorname{clip}\!\big(\lambda_p p_{ij}(c)+\Delta p_{ij},\ p_{\text{floor}}(i,j),\ p_{\max}\big)$（默认 $\lambda_p=0.98,\ p_{\max}=10.0$），对经过验证的罕见高惊奇或高下游出度依赖连接设置底线 $p_{\text{floor}}=2.0$，并保留休眠恢复与影子交接安全回收协议。
+6. **P0-6 去望远镜求和滑动窗口学习进展**：废弃全局累计均值，改为有限滑动窗口 $W=32$ 内**同分布配对验证误差差值** $\Delta_q(k)=E_q^{\text{old}}(x_k)-E_q^{\text{new}}(x_k)$，并引入一阶自相关修正有效样本量 $N_{\text{eff}} = \max\!\big(1,\ W\frac{1-\hat{\rho}_1}{1+\hat{\rho}_1}\big)$ 计算标准误 $U_q = \hat\sigma_q / \sqrt{N_{\text{eff}}}$，避免历史样本稀释与连续相关低估误差。
+7. **P0-7 可执行初始门槛与硬资源上限**：全部量化数值已写入 `RC1` 规格书第 9–10 节，明确标记为**待验证初始工程参数（非实验结论）**。
+
+### 完整 RC1 规格书
+
+- [docs/architecture/SynapFlow-Bio-0.3-RC1-Spec.md](../docs/architecture/SynapFlow-Bio-0.3-RC1-Spec.md)
+
+**执行声明**：按照项目负责人正式批准，推送本规格书后立即启动 Bio 0.3 RC1 全栈实现、单元测试、多随机种子基准验证、双 GPU 异步巩固与稳定性测试，以及中文 WebUI 交付。全部实验数据与失败记录将以 `BIO-0014` 完整汇报。
