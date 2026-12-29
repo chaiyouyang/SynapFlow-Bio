@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SynapFlow Bio 0.2.1 · 自组织脉冲神经实验台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>SynapFlow Bio 0.3 RC1 <span class="badge-sub">四原语极简内核 · MiniGrid · 双 GPU</span></h1>
+        <p class="subtitle">零 Transformer · 零全局反传 · 零硬编码语义 · 经历→候选→成熟三阶记忆 · 100% 真实运行数据</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="statusBadge" class="badge ok">运行中 · v0000</span>
+      <button id="btnPause" class="btn ghost">暂停</button>
+      <button id="btnSleep" class="btn accent">GPU1 睡眠巩固</button>
+      <button id="btnSave" class="btn ghost">保存快照</button>
+      <button id="btnReset" class="btn danger">重置</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- 左栏：四大真实交互模式 -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>交互实验控制台</h2>
+        <span class="chip">无隐藏字典</span>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="assoc">教学与闭卷</button>
+        <button class="tab" data-tab="world">Bio World</button>
+        <button class="tab" data-tab="seq">原文/续写</button>
+        <button class="tab" data-tab="qa">树突问答(L2)</button>
+      </div>
+
+      <div id="tab-assoc" class="tab-pane active">
+        <div class="field-row">
+          <input id="teachText" placeholder="概念/线索（如：苹果）" />
+          <input id="teachLabel" placeholder="目标标签（如：水果）" />
+          <button id="btnTeach" class="btn primary">教学写入</button>
+        </div>
+        <div class="presets">
+          <button class="preset" data-t="苹果" data-l="水果">苹果→水果</button>
+          <button class="preset" data-t="天空" data-l="蓝色">天空→蓝色</button>
+          <button class="preset" data-t="大海" data-l="蓝色">大海→蓝色</button>
+          <button class="preset" data-t="苹果" data-l="食物">苹果→食物(纠错)</button>
+        </div>
+        <div class="divider"></div>
+        <div class="field-row">
+          <input id="testText" placeholder="闭卷测试（如：苹果 / 宇宙）" />
+          <button id="btnTest" class="btn secondary">闭卷测试</button>
+        </div>
+        <div id="assocResult" class="result-box">等待真实神经活动结果…</div>
+        <div class="sub-title">输出层脉冲竞争（32 个输出神经元）</div>
+        <canvas id="outBarCanvas" width="380" height="120"></canvas>
+      </div>
+
+      <div id="tab-world" class="tab-pane">
+        <div class="note-box">真实 MiniGrid 纠缠 RGB+边缘视觉（严禁输入符号 ID），中央凹注视 <code>gaze_p</code> 由显著性驱动。</div>
+        <div class="presets" style="margin-bottom:6px">
+          <button class="btn ghost small w-scene" data-m="strict_2x2">严格 2×2 组合</button>
+          <button class="btn ghost small w-scene" data-m="absent_target">目标缺失(NO_MATCH)</button>
+          <button class="btn ghost small w-scene" data-m="noisy_tv">雪花电视干扰</button>
+          <button class="btn ghost small w-scene" data-m="right_test">右移泛化</button>
+        </div>
+        <canvas id="worldCanvas" width="380" height="190"></canvas>
+        <div class="field-row" style="margin-top:7px">
+          <button id="btnWorldStep" class="btn primary">执行主动注视 (8 Tick)</button>
+          <button id="btnWorldConsolidate" class="btn accent">GPU1 巩固衰减</button>
+        </div>
+        <div id="worldResult" class="result-box">等待 Bio World 真实视觉步…</div>
+      </div>
+
+      <div id="tab-seq" class="tab-pane">
+        <div class="field-row">
+          <input id="seqInput" placeholder="输入原始中文句子（如：苹果是一种水果。）" value="苹果是一种水果。" />
+          <button id="btnSeqLearn" class="btn primary">自监督学习</button>
+        </div>
+        <div class="presets">
+          <button class="seq-preset" data-s="苹果是一种水果。">苹果是一种水果。</button>
+          <button class="seq-preset" data-s="香蕉是一种水果。">香蕉是一种水果。</button>
+          <button class="seq-preset" data-s="小猫喜欢吃鱼。">小猫喜欢吃鱼。</button>
+          <button class="seq-preset" data-s="小狗喜欢吃肉。">小狗喜欢吃肉。</button>
+        </div>
+        <div class="field-row" style="margin-top:8px">
+          <input id="genPrompt" placeholder="续写提示词（如：苹果）" value="苹果" />
+          <button id="btnGen" class="btn secondary">连续续写</button>
+        </div>
+        <div id="seqResult" class="result-box">自监督闭环：先封存预测，再揭晓真字。</div>
+        <div class="sub-title">真实预测误差惊喜度曲线（||e(t)||）</div>
+        <canvas id="surprisalCanvas" width="380" height="125"></canvas>
+      </div>
+
+      <div id="tab-qa" class="tab-pane">
+        <div class="note-box">严格零硬编码：禁止 <code>if "是什么"</code>，仅靠树突乘法门控与语境算子学习。</div>
+        <div class="presets">
+          <button id="btnQaSeed" class="btn ghost small">一键注入4条示范交互</button>
+        </div>
+        <div class="field-row" style="margin-top:6px">
+          <input id="qaFact" placeholder="新事实陈述（如：西瓜是一种水果。）" value="西瓜是一种水果。" />
+          <button id="btnQaAbsorb" class="btn primary">吸收新事实</button>
+        </div>
+        <div class="field-row" style="margin-top:6px">
+          <input id="qaAsk" placeholder="无硬编码提问（如：西瓜是什么？）" value="西瓜是什么？" />
+          <button id="btnQaAsk" class="btn secondary">树突提问</button>
+        </div>
+        <div id="qaResult" class="result-box">先注入示范交互，再输入从未参与问答的“西瓜/咔哒”测试 L2 迁移。</div>
+      </div>
+    </section>
+
+    <!-- 中栏：真实神经元放电与突触生长画布 -->
+    <section class="panel panel-wide">
+      <div class="panel-header">
+        <h2>真实神经元放电与突触连接画布</h2>
+        <div class="play-controls">
+          <button id="btnPlayTrace" class="btn ghost small">重放脉冲</button>
+          <span id="tickLabel" class="mono">tick 0 / 16</span>
+        </div>
+      </div>
+      <canvas id="brainCanvas" width="680" height="360"></canvas>
+      <div class="legend">
+        <span><i class="dot in"></i>输入通道 (256)</span>
+        <span><i class="dot e"></i>兴奋性 E (512)</span>
+        <span><i class="dot i"></i>抑制性 I (128)</span>
+        <span><i class="dot o"></i>输出层 O (32)</span>
+        <span><i class="line grown"></i>活跃成熟突触</span>
+        <span><i class="line dormant"></i>掩码休眠突触</span>
+      </div>
+      <div class="sub-grid">
+        <div>
+          <div class="sub-title">真实膜电位 V(t)（活跃 E / I / O）</div>
+          <canvas id="vCanvas" width="330" height="125"></canvas>
+        </div>
+        <div>
+          <div class="sub-title">稳态阈值 θ 分布（E 群体）</div>
+          <canvas id="thCanvas" width="330" height="125"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右栏：双 GPU、成熟指纹、睡眠与版本回滚 -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>系统状态与双 GPU 监控</h2>
+        <span id="fpBadge" class="badge ok">权重冻结 ✓</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><span class="k-lbl">活跃神经元</span><strong id="kNeurons">928</strong></div>
+        <div class="kpi"><span class="k-lbl">活跃/总突触</span><strong id="kSyn">0 / 0</strong></div>
+        <div class="kpi"><span class="k-lbl">闭卷保持率</span><strong id="kRet">0%</strong></div>
+        <div class="kpi"><span class="k-lbl">休眠连接组</span><strong id="kDorm">0</strong></div>
+        <div class="kpi"><span class="k-lbl">序列词表/字数</span><strong id="kSeq">5 / 0</strong></div>
+        <div class="kpi"><span class="k-lbl">树突记忆槽</span><strong id="kQa">0</strong></div>
+        <div class="kpi"><span class="k-lbl">经历/候选/成熟</span><strong id="k3Stage">0/0/0</strong></div>
+        <div class="kpi"><span class="k-lbl">新生/回收/阻断</span><strong id="kBio03">0/0/0</strong></div>
+      </div>
+
+      <div class="sub-title">双 GPU 实时遥测（主算 3090 Ti / 睡眠 3080 Ti）</div>
+      <div id="gpuCards" class="gpu-list"></div>
+
+      <div class="sub-title">CPU / 内存 / 睡眠状态</div>
+      <div id="sysLine" class="mono small-box">—</div>
+      <div id="sleepLine" class="mono small-box">睡眠进程：待机</div>
+
+      <div class="sub-title">版本历史与一键回滚</div>
+      <div id="versionList" class="version-list"></div>
+
+      <div class="sub-title">Bio-0.3 预留扩展（未启用）</div>
+      <div class="reserved-box">
+        <div>· 自主神经元动态分配（L3）：已实现独立模块，当前演示未开启扩容</div>
+        <div>· 能量代谢：仅报告投递事件数 / CPU / RSS，无物理焦耳声称</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

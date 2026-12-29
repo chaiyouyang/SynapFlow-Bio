@@ -1,0 +1,61 @@
+# SynapFlow Bio 0.1 default configuration (single-thread CPU, <= 1 GiB RAM)
+seed: 100
+
+# Populations (total = 928 neurons)
+n_in: 256
+n_e: 512
+n_i: 128
+n_out: 32
+
+# Discrete LIF dynamics
+beta: 0.85
+v_reset: 0.0
+theta_e_init: 1.0
+theta_i_init: 0.95
+theta_out_init: 1.0
+theta_min: 0.55
+theta_max: 2.20
+refractory_ticks: 2
+input_current: 1.25
+
+# Initial sparse random topology (drawn BEFORE any task/label mapping)
+in_to_e_out_degree: 24
+w_in_e: 0.42
+e_to_e_out_degree: 12
+e_to_i_out_degree: 4
+i_to_e_out_degree: 12
+i_to_i_out_degree: 4
+w_ee: 0.18
+w_ei: 0.32
+w_ie: -0.42
+w_ii: -0.20
+o_lateral_inh: -0.55
+enable_recurrence: true
+delay_min: 1
+delay_max: 3
+
+# Prediction, trace, and local synapse growth
+t_pred: 16
+t_fb: 17
+trace_decay: 0.94
+trace_min: 0.05
+candidate_neighborhood_size: 128
+max_candidates_per_feedback: 8
+group_gain: 3.2
+max_edge_weight: 1.25
+max_new_synapses_total: 4096
+
+# Output decoding (winner-take-all competition or refusal)
+min_output_spikes: 1
+min_output_margin: 1
+
+# Slow firing-rate homeostasis (frozen during closed-book tests)
+enable_homeostasis: true
+target_e_rate: 0.08
+homeostasis_lr: 0.015
+
+# Resource & safety guardrails
+max_ticks: 64
+max_deliveries: 100000
+max_rss_mib: 1024
+single_thread: true
