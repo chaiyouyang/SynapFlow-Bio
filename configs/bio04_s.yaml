@@ -1,0 +1,50 @@
+# SynapFlow Bio 0.4 — Scale S Unified Spiking Substrate Configuration (BIO-0023)
+version: "0.4.0-rc1"
+language: "english_only"
+webui_language: "zh-CN"
+scale: "S"
+
+substrate:
+  n_vis: 256
+  n_char_in: 128
+  n_ctx: 2176
+  n_wm_slots: 4          # tentative engineering hypothesis
+  wm_slot_dim: 128
+  n_ep_pop: 512
+  n_char_out: 128
+  n_act: 32
+  n_inh: 352
+  n_synapses_init: 131072
+  n_branches: 4
+  max_neurons: 8192      # hard neurogenesis ceiling (2x Scale S)
+  max_ep_slots: 4096
+  t_frame: 8
+  d_max: 4
+  device: "cuda:0"
+  sleep_device: "cuda:1"
+
+learning:
+  lambda_self: 0.35
+  lambda_dfa: 0.65
+  d_dfa: 8
+  eta_lr: 0.025
+  alpha_err: 0.70
+  eta_mod: 0.30
+  eps_silent: 0.05
+  r_silent: 0.01
+
+working_memory:
+  alpha_wm: 0.65
+  k_wm: 12.8
+  theta_wm: 0.5
+  rho_hold: 0.97
+  rho_clear: 0.15
+  rho_neutral: 0.80
+  theta_dup: 0.85
+  theta_dual: 1.45
+
+guardrails:
+  gpu0_limit_mib: 18432
+  gpu1_limit_mib: 8192
+  sleep_min_free_mib: 4096
+  max_temp_c: 85

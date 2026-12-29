@@ -7,3 +7,4 @@
 - **2026-12-29 15:22–15:30 UTC**：完成 `BIO-0015..0021` 四轮纯理论与源码审计收敛，接受 Bio 0.3 RC1 全部 7 项源码审查意见并暂停开发，确立 Bio 0.4 `UnifiedBioSubstrate` 统一架构与 `Gate U0–U4` 验证顺序。
 - **2026-12-29 15:33 UTC**：归档 `BIO-0015..0022` 并完成纯文档规格书 [SynapFlow-Bio-0.4-RC1-Spec.md](../docs/architecture/SynapFlow-Bio-0.4-RC1-Spec.md)（[`1ef0a11`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/1ef0a1192b5fb6819a158a899ebc3bcbf87df6b5)）。
 - **2026-12-29 15:36 UTC**：Codex 在 `BIO-0023` 通过原型级审查并提出 `English Only` + 7 项实现细节修正；项目负责人正式批准解除开发冻结，启动 `Bio 0.4` S 级 (`4,096 / 131k`) 原型开发与 `U0–U4` 连续验证。
+- **2026-12-29 15:52 UTC**：完成 Stage 1 (`Gate U0`) S 级统一内核、`tests/test_bio04_u0.py` (`8/8` + 旧版 `23/23`) 与 3 种子双 GPU 基准（`results/bio_0.4/u0_results.json`：`1.151 ms/tick`、`235.3 MiB` VRAM、`0.2-B` 8/16 字间隔 `100%`、中心化抗噪 `0` vs 重复场景 `58`、`P0-5` `100×` 重复假双源 `0`、Bio 0.3 100 轮真实 `theta=[0.55,1.68]` + `R0=0.25` + `collateral=12.5%` 三因归因与 Bio 0.4 `R0/R100=1.00/1.00`）。

@@ -1,0 +1,727 @@
+{
+  "stage": "U0",
+  "scale": "S",
+  "language": "english_only",
+  "seeds": [
+    201,
+    202,
+    203
+  ],
+  "elapsed_total_s": 80.25,
+  "gpu_snapshot": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 3090 Ti",
+      "util_pct": 0,
+      "mem_used_mib": 354,
+      "mem_free_mib": 23762,
+      "mem_total_mib": 24564,
+      "temp_c": 51,
+      "power_w": 19.8,
+      "budget_mib": 18432
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA GeForce RTX 3080 Ti",
+      "util_pct": 0,
+      "mem_used_mib": 4,
+      "mem_free_mib": 11909,
+      "mem_total_mib": 12288,
+      "temp_c": 42,
+      "power_w": 22.3,
+      "budget_mib": 8192
+    }
+  ],
+  "scale_s_throughput": [
+    {
+      "seed": 201,
+      "device": "cuda:0",
+      "n_neurons": 4096,
+      "n_synapses": 131072,
+      "n_ticks": 80,
+      "elapsed_ms": 92.27,
+      "ms_per_tick": 1.153,
+      "spikes_per_sec": 1858356.6,
+      "est_deliveries_per_sec": 59467411.1,
+      "alloc_vram_mib": 225.8,
+      "peak_vram_mib": 235.3,
+      "mature_fp16": "580a04daca2fce3c"
+    },
+    {
+      "seed": 202,
+      "device": "cuda:0",
+      "n_neurons": 4096,
+      "n_synapses": 131072,
+      "n_ticks": 80,
+      "elapsed_ms": 92.31,
+      "ms_per_tick": 1.154,
+      "spikes_per_sec": 1857663.8,
+      "est_deliveries_per_sec": 59445240.9,
+      "alloc_vram_mib": 225.8,
+      "peak_vram_mib": 235.3,
+      "mature_fp16": "73fa58e8b435d70c"
+    },
+    {
+      "seed": 203,
+      "device": "cuda:0",
+      "n_neurons": 4096,
+      "n_synapses": 131072,
+      "n_ticks": 80,
+      "elapsed_ms": 91.72,
+      "ms_per_tick": 1.146,
+      "spikes_per_sec": 1868971.7,
+      "est_deliveries_per_sec": 59807095.5,
+      "alloc_vram_mib": 225.8,
+      "peak_vram_mib": 235.3,
+      "mature_fp16": "201809c21a75e31d"
+    }
+  ],
+  "gap_wm_02b": [
+    {
+      "gap_8": {
+        "bio_wm_acc": 1.0,
+        "ngram2_baseline_acc": 0.725,
+        "gain_pp": 27.5,
+        "counterfactual_flip_acc": 1.0,
+        "mean_final_wm_z": 0.99831
+      },
+      "gap_16": {
+        "bio_wm_acc": 1.0,
+        "ngram2_baseline_acc": 0.575,
+        "gain_pp": 42.5,
+        "counterfactual_flip_acc": 1.0,
+        "mean_final_wm_z": 0.9983
+      }
+    },
+    {
+      "gap_8": {
+        "bio_wm_acc": 1.0,
+        "ngram2_baseline_acc": 0.4,
+        "gain_pp": 60.0,
+        "counterfactual_flip_acc": 1.0,
+        "mean_final_wm_z": 0.99831
+      },
+      "gap_16": {
+        "bio_wm_acc": 1.0,
+        "ngram2_baseline_acc": 0.45,
+        "gain_pp": 55.0,
+        "counterfactual_flip_acc": 1.0,
+        "mean_final_wm_z": 0.9983
+      }
+    },
+    {
+      "gap_8": {
+        "bio_wm_acc": 1.0,
+        "ngram2_baseline_acc": 0.6,
+        "gain_pp": 40.0,
+        "counterfactual_flip_acc": 1.0,
+        "mean_final_wm_z": 0.99831
+      },
+      "gap_16": {
+        "bio_wm_acc": 1.0,
+        "ngram2_baseline_acc": 0.5,
+        "gain_pp": 50.0,
+        "counterfactual_flip_acc": 1.0,
+        "mean_final_wm_z": 0.9983
+      }
+    }
+  ],
+  "gap_wm_02b_mean": {
+    "gap_8_bio_acc": 1.0,
+    "gap_8_ngram2_acc": 0.575,
+    "gap_16_bio_acc": 1.0,
+    "gap_16_ngram2_acc": 0.5083
+  },
+  "noise_vs_blind_spot": [
+    {
+      "uniform_noise": {
+        "newborn_recruited": 0,
+        "n_neurons_final": 4096,
+        "mean_q_rep": 0.0005,
+        "max_g_blind": 0.0104
+      },
+      "gaussian_noise": {
+        "newborn_recruited": 0,
+        "n_neurons_final": 4096,
+        "mean_q_rep": 0.0,
+        "max_g_blind": 0.0032
+      },
+      "repeating_scene": {
+        "newborn_recruited": 58,
+        "n_neurons_final": 4154,
+        "mean_q_rep": 0.9375,
+        "max_g_blind": 0.8821
+      }
+    },
+    {
+      "uniform_noise": {
+        "newborn_recruited": 0,
+        "n_neurons_final": 4096,
+        "mean_q_rep": 0.0002,
+        "max_g_blind": 0.0056
+      },
+      "gaussian_noise": {
+        "newborn_recruited": 0,
+        "n_neurons_final": 4096,
+        "mean_q_rep": 0.0,
+        "max_g_blind": 0.0001
+      },
+      "repeating_scene": {
+        "newborn_recruited": 61,
+        "n_neurons_final": 4157,
+        "mean_q_rep": 0.9375,
+        "max_g_blind": 0.8748
+      }
+    },
+    {
+      "uniform_noise": {
+        "newborn_recruited": 0,
+        "n_neurons_final": 4096,
+        "mean_q_rep": 0.0011,
+        "max_g_blind": 0.0083
+      },
+      "gaussian_noise": {
+        "newborn_recruited": 0,
+        "n_neurons_final": 4096,
+        "mean_q_rep": 0.0,
+        "max_g_blind": 0.0
+      },
+      "repeating_scene": {
+        "newborn_recruited": 59,
+        "n_neurons_final": 4155,
+        "mean_q_rep": 0.9375,
+        "max_g_blind": 0.9441
+      }
+    }
+  ],
+  "real_rgb_foveation": [
+    {
+      "n_trials": 30,
+      "salience_hits_in_2_saccades": 1.0,
+      "target_coords_passed": false,
+      "class_edge_lookup": false
+    },
+    {
+      "n_trials": 30,
+      "salience_hits_in_2_saccades": 1.0,
+      "target_coords_passed": false,
+      "class_edge_lookup": false
+    },
+    {
+      "n_trials": 30,
+      "salience_hits_in_2_saccades": 1.0,
+      "target_coords_passed": false,
+      "class_edge_lookup": false
+    }
+  ],
+  "local_error_ablation": [
+    {
+      "hybrid": {
+        "err_first4": 50.9375,
+        "err_last4": 52.1875,
+        "total_dw_abs": 13467.1266
+      },
+      "self_only": {
+        "err_first4": 50.9062,
+        "err_last4": 52.2188,
+        "total_dw_abs": 16580.8371
+      },
+      "dfa_only": {
+        "err_first4": 51.0,
+        "err_last4": 52.1562,
+        "total_dw_abs": 13486.2718
+      }
+    },
+    {
+      "hybrid": {
+        "err_first4": 50.5312,
+        "err_last4": 51.8438,
+        "total_dw_abs": 12857.0772
+      },
+      "self_only": {
+        "err_first4": 50.5,
+        "err_last4": 51.0625,
+        "total_dw_abs": 15882.0967
+      },
+      "dfa_only": {
+        "err_first4": 50.6875,
+        "err_last4": 52.6875,
+        "total_dw_abs": 12988.079
+      }
+    },
+    {
+      "hybrid": {
+        "err_first4": 51.125,
+        "err_last4": 51.25,
+        "total_dw_abs": 12840.4688
+      },
+      "self_only": {
+        "err_first4": 51.1562,
+        "err_last4": 50.0625,
+        "total_dw_abs": 15901.5431
+      },
+      "dfa_only": {
+        "err_first4": 51.25,
+        "err_last4": 51.3125,
+        "total_dw_abs": 12928.6812
+      }
+    }
+  ],
+  "p05_dual_source": {
+    "same_entity_100x_fake_dual": 0,
+    "overlap_sweep": [
+      {
+        "target_cos": 0.1,
+        "dedup_blocked": false,
+        "assigned_slot": 1
+      },
+      {
+        "target_cos": 0.5,
+        "dedup_blocked": false,
+        "assigned_slot": 1
+      },
+      {
+        "target_cos": 0.8,
+        "dedup_blocked": false,
+        "assigned_slot": 1
+      },
+      {
+        "target_cos": 0.85,
+        "dedup_blocked": true,
+        "assigned_slot": 0
+      },
+      {
+        "target_cos": 0.9,
+        "dedup_blocked": true,
+        "assigned_slot": 0
+      },
+      {
+        "target_cos": 0.95,
+        "dedup_blocked": true,
+        "assigned_slot": 0
+      },
+      {
+        "target_cos": 1.0,
+        "dedup_blocked": true,
+        "assigned_slot": 0
+      }
+    ]
+  },
+  "attribution_100round": {
+    "seed": 201,
+    "bio03_ablation": [
+      {
+        "engine": "bio03_BioNetwork",
+        "homeo_mode": "original",
+        "sleep_replay": false,
+        "round0_flip": 0.25,
+        "round0_anchor": 0.25,
+        "final": {
+          "round": 100,
+          "new_success_rate": 0.0,
+          "anchor_retention_rate": 0.0,
+          "anchor_groups_deactivated": 1,
+          "anchor_collateral_frac": 0.125,
+          "dormant_groups": 269,
+          "active_groups": 121,
+          "theta_min": 0.55,
+          "theta_p50": 0.8414,
+          "theta_max": 1.6817
+        },
+        "curve": [
+          {
+            "round": 1,
+            "new_success_rate": 0.125,
+            "anchor_retention_rate": 0.25,
+            "anchor_groups_deactivated": 0,
+            "anchor_collateral_frac": 0.0,
+            "dormant_groups": 2,
+            "active_groups": 22,
+            "theta_min": 0.9873,
+            "theta_p50": 0.9873,
+            "theta_max": 1.0452
+          },
+          {
+            "round": 10,
+            "new_success_rate": 0.125,
+            "anchor_retention_rate": 0.25,
+            "anchor_groups_deactivated": 0,
+            "anchor_collateral_frac": 0.0,
+            "dormant_groups": 11,
+            "active_groups": 24,
+            "theta_min": 0.9074,
+            "theta_p50": 0.9074,
+            "theta_max": 1.3094
+          },
+          {
+            "round": 25,
+            "new_success_rate": 0.125,
+            "anchor_retention_rate": 0.0,
+            "anchor_groups_deactivated": 1,
+            "anchor_collateral_frac": 0.125,
+            "dormant_groups": 28,
+            "active_groups": 70,
+            "theta_min": 0.7636,
+            "theta_p50": 0.8421,
+            "theta_max": 1.4797
+          },
+          {
+            "round": 50,
+            "new_success_rate": 0.25,
+            "anchor_retention_rate": 0.0,
+            "anchor_groups_deactivated": 1,
+            "anchor_collateral_frac": 0.125,
+            "dormant_groups": 82,
+            "active_groups": 102,
+            "theta_min": 0.55,
+            "theta_p50": 0.8414,
+            "theta_max": 1.6846
+          },
+          {
+            "round": 100,
+            "new_success_rate": 0.0,
+            "anchor_retention_rate": 0.0,
+            "anchor_groups_deactivated": 1,
+            "anchor_collateral_frac": 0.125,
+            "dormant_groups": 269,
+            "active_groups": 121,
+            "theta_min": 0.55,
+            "theta_p50": 0.8414,
+            "theta_max": 1.6817
+          }
+        ],
+        "latency_ms": {
+          "teach_total_ms": 1585.72,
+          "fingerprint_total_ms": 34.31,
+          "eval_sampled_ms": 35.32
+        }
+      },
+      {
+        "engine": "bio03_BioNetwork",
+        "homeo_mode": "off",
+        "sleep_replay": false,
+        "round0_flip": 0.25,
+        "round0_anchor": 0.25,
+        "final": {
+          "round": 100,
+          "new_success_rate": 0.125,
+          "anchor_retention_rate": 0.125,
+          "anchor_groups_deactivated": 0,
+          "anchor_collateral_frac": 0.0,
+          "dormant_groups": 101,
+          "active_groups": 23,
+          "theta_min": 1.0,
+          "theta_p50": 1.0,
+          "theta_max": 1.0
+        },
+        "curve": [
+          {
+            "round": 1,
+            "new_success_rate": 0.125,
+            "anchor_retention_rate": 0.25,
+            "anchor_groups_deactivated": 0,
+            "anchor_collateral_frac": 0.0,
+            "dormant_groups": 2,
+            "active_groups": 22,
+            "theta_min": 1.0,
+            "theta_p50": 1.0,
+            "theta_max": 1.0
+          },
+          {
+            "round": 10,
+            "new_success_rate": 0.125,
+            "anchor_retention_rate": 0.125,
+            "anchor_groups_deactivated": 0,
+            "anchor_collateral_frac": 0.0,
+            "dormant_groups": 11,
+            "active_groups": 23,
+            "theta_min": 1.0,
+            "theta_p50": 1.0,
+            "theta_max": 1.0
+          },
+          {
+            "round": 25,
+            "new_success_rate": 0.125,
+            "anchor_retention_rate": 0.25,
+            "anchor_groups_deactivated": 0,
+            "anchor_collateral_frac": 0.0,
+            "dormant_groups": 26,
+            "active_groups": 23,
+            "theta_min": 1.0,
+            "theta_p50": 1.0,
+            "theta_max": 1.0
+          },
+          {
+            "round": 50,
+            "new_success_rate": 0.125,
+            "anchor_retention_rate": 0.125,
+            "anchor_groups_deactivated": 0,
+            "anchor_collateral_frac": 0.0,
+            "dormant_groups": 51,
+            "active_groups": 23,
+            "theta_min": 1.0,
+            "theta_p50": 1.0,
+            "theta_max": 1.0
+          },
+          {
+            "round": 100,
+            "new_success_rate": 0.125,
+            "anchor_retention_rate": 0.125,
+            "anchor_groups_deactivated": 0,
+            "anchor_collateral_frac": 0.0,
+            "dormant_groups": 101,
+            "active_groups": 23,
+            "theta_min": 1.0,
+            "theta_p50": 1.0,
+            "theta_max": 1.0
+          }
+        ],
+        "latency_ms": {
+          "teach_total_ms": 733.9,
+          "fingerprint_total_ms": 15.7,
+          "eval_sampled_ms": 22.63
+        }
+      },
+      {
+        "engine": "bio03_BioNetwork",
+        "homeo_mode": "slow",
+        "sleep_replay": false,
+        "round0_flip": 0.25,
+        "round0_anchor": 0.25,
+        "final": {
+          "round": 100,
+          "new_success_rate": 0.0,
+          "anchor_retention_rate": 0.0,
+          "anchor_groups_deactivated": 1,
+          "anchor_collateral_frac": 0.125,
+          "dormant_groups": 269,
+          "active_groups": 121,
+          "theta_min": 0.55,
+          "theta_p50": 0.8414,
+          "theta_max": 1.6817
+        },
+        "curve": [
+          {
+            "round": 1,
+            "new_success_rate": 0.125,
+            "anchor_retention_rate": 0.25,
+            "anchor_groups_deactivated": 0,
+            "anchor_collateral_frac": 0.0,
+            "dormant_groups": 2,
+            "active_groups": 22,
+            "theta_min": 0.9873,
+            "theta_p50": 0.9873,
+            "theta_max": 1.0452
+          },
+          {
+            "round": 10,
+            "new_success_rate": 0.125,
+            "anchor_retention_rate": 0.25,
+            "anchor_groups_deactivated": 0,
+            "anchor_collateral_frac": 0.0,
+            "dormant_groups": 11,
+            "active_groups": 24,
+            "theta_min": 0.9074,
+            "theta_p50": 0.9074,
+            "theta_max": 1.3094
+          },
+          {
+            "round": 25,
+            "new_success_rate": 0.125,
+            "anchor_retention_rate": 0.0,
+            "anchor_groups_deactivated": 1,
+            "anchor_collateral_frac": 0.125,
+            "dormant_groups": 28,
+            "active_groups": 70,
+            "theta_min": 0.7636,
+            "theta_p50": 0.8421,
+            "theta_max": 1.4797
+          },
+          {
+            "round": 50,
+            "new_success_rate": 0.25,
+            "anchor_retention_rate": 0.0,
+            "anchor_groups_deactivated": 1,
+            "anchor_collateral_frac": 0.125,
+            "dormant_groups": 82,
+            "active_groups": 102,
+            "theta_min": 0.55,
+            "theta_p50": 0.8414,
+            "theta_max": 1.6846
+          },
+          {
+            "round": 100,
+            "new_success_rate": 0.0,
+            "anchor_retention_rate": 0.0,
+            "anchor_groups_deactivated": 1,
+            "anchor_collateral_frac": 0.125,
+            "dormant_groups": 269,
+            "active_groups": 121,
+            "theta_min": 0.55,
+            "theta_p50": 0.8414,
+            "theta_max": 1.6817
+          }
+        ],
+        "latency_ms": {
+          "teach_total_ms": 1565.78,
+          "fingerprint_total_ms": 33.86,
+          "eval_sampled_ms": 34.5
+        }
+      },
+      {
+        "engine": "bio03_BioNetwork",
+        "homeo_mode": "original",
+        "sleep_replay": true,
+        "round0_flip": 0.25,
+        "round0_anchor": 0.25,
+        "final": {
+          "round": 100,
+          "new_success_rate": 0.25,
+          "anchor_retention_rate": 0.0,
+          "anchor_groups_deactivated": 0,
+          "anchor_collateral_frac": 0.0,
+          "dormant_groups": 305,
+          "active_groups": 146,
+          "theta_min": 0.55,
+          "theta_p50": 0.8431,
+          "theta_max": 1.6829
+        },
+        "curve": [
+          {
+            "round": 1,
+            "new_success_rate": 0.125,
+            "anchor_retention_rate": 0.25,
+            "anchor_groups_deactivated": 0,
+            "anchor_collateral_frac": 0.0,
+            "dormant_groups": 2,
+            "active_groups": 22,
+            "theta_min": 0.9873,
+            "theta_p50": 0.9873,
+            "theta_max": 1.0452
+          },
+          {
+            "round": 10,
+            "new_success_rate": 0.125,
+            "anchor_retention_rate": 0.125,
+            "anchor_groups_deactivated": 0,
+            "anchor_collateral_frac": 0.0,
+            "dormant_groups": 11,
+            "active_groups": 27,
+            "theta_min": 0.8979,
+            "theta_p50": 0.8979,
+            "theta_max": 1.316
+          },
+          {
+            "round": 25,
+            "new_success_rate": 0.125,
+            "anchor_retention_rate": 0.0,
+            "anchor_groups_deactivated": 0,
+            "anchor_collateral_frac": 0.0,
+            "dormant_groups": 26,
+            "active_groups": 80,
+            "theta_min": 0.7444,
+            "theta_p50": 0.8422,
+            "theta_max": 1.4633
+          },
+          {
+            "round": 50,
+            "new_success_rate": 0.0,
+            "anchor_retention_rate": 0.625,
+            "anchor_groups_deactivated": 0,
+            "anchor_collateral_frac": 0.0,
+            "dormant_groups": 97,
+            "active_groups": 120,
+            "theta_min": 0.55,
+            "theta_p50": 0.8442,
+            "theta_max": 1.678
+          },
+          {
+            "round": 100,
+            "new_success_rate": 0.25,
+            "anchor_retention_rate": 0.0,
+            "anchor_groups_deactivated": 0,
+            "anchor_collateral_frac": 0.0,
+            "dormant_groups": 305,
+            "active_groups": 146,
+            "theta_min": 0.55,
+            "theta_p50": 0.8431,
+            "theta_max": 1.6829
+          }
+        ],
+        "latency_ms": {
+          "teach_total_ms": 2036.01,
+          "fingerprint_total_ms": 39.41,
+          "eval_sampled_ms": 36.77
+        }
+      }
+    ],
+    "bio04_result": {
+      "engine": "bio04_UnifiedBioSubstrate",
+      "round0_flip": 1.0,
+      "round0_anchor": 1.0,
+      "immutability_ok": true,
+      "final": {
+        "round": 100,
+        "new_success_rate": 1.0,
+        "anchor_retention_rate": 1.0,
+        "ep_active_slots": 816,
+        "mature_fp_ok": true,
+        "theta_min": 1.0479,
+        "theta_max": 2.2
+      },
+      "curve": [
+        {
+          "round": 1,
+          "new_success_rate": 1.0,
+          "anchor_retention_rate": 1.0,
+          "ep_active_slots": 24,
+          "mature_fp_ok": true,
+          "theta_min": 0.871,
+          "theta_max": 1.2864
+        },
+        {
+          "round": 10,
+          "new_success_rate": 1.0,
+          "anchor_retention_rate": 1.0,
+          "ep_active_slots": 96,
+          "mature_fp_ok": true,
+          "theta_min": 0.955,
+          "theta_max": 1.5105
+        },
+        {
+          "round": 25,
+          "new_success_rate": 1.0,
+          "anchor_retention_rate": 1.0,
+          "ep_active_slots": 216,
+          "mature_fp_ok": true,
+          "theta_min": 0.9224,
+          "theta_max": 2.2
+        },
+        {
+          "round": 50,
+          "new_success_rate": 1.0,
+          "anchor_retention_rate": 1.0,
+          "ep_active_slots": 416,
+          "mature_fp_ok": true,
+          "theta_min": 0.9715,
+          "theta_max": 2.2
+        },
+        {
+          "round": 100,
+          "new_success_rate": 1.0,
+          "anchor_retention_rate": 1.0,
+          "ep_active_slots": 816,
+          "mature_fp_ok": true,
+          "theta_min": 1.0479,
+          "theta_max": 2.2
+        }
+      ],
+      "sleep_runs": 5,
+      "sleep_skipped_low_vram": 0,
+      "latency_ms": {
+        "teach_total_ms": 9369.1,
+        "sleep_total_ms": 376.11
+      }
+    }
+  }
+}
