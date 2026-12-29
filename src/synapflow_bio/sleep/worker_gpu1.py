@@ -52,9 +52,11 @@ def run_sleep_consolidation_on_device(
                     "parent_version_id": parent_version_id,
                     "fallback_used": True,
                 }
-            torch.cuda.reset_peak_memory_stats(dev_idx)
 
     mem = GpuAssociativeMemory.load_snapshot(snapshot_path, device=use_dev)
+    if use_dev.startswith("cuda"):
+        dev_idx = int(use_dev.split(":")[1]) if ":" in use_dev else 0
+        torch.cuda.reset_peak_memory_stats(dev_idx)
     base_fp = mem.mature_fingerprint()
 
     # Build unit-normalized target codebook tensor

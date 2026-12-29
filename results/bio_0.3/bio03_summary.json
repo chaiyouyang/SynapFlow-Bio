@@ -1,0 +1,962 @@
+{
+  "meta": {
+    "timestamp": "2026-12-29 14:40:59",
+    "provenance": {
+      "git_sha": "3506dca8b6966bb7d379843f979e0e67847b2344",
+      "git_dirty": false
+    },
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "python": "3.12.3",
+    "torch": "2.16.0+cu132",
+    "cuda": "13.2",
+    "ram_gib": 196.56,
+    "gpus_before": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090 Ti",
+        "util_pct": 0,
+        "mem_used_mib": 1,
+        "mem_free_mib": 24114,
+        "mem_total_mib": 24564,
+        "temp_c": 53,
+        "power_w": 20.1,
+        "budget_mib": 18432
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 3080 Ti",
+        "util_pct": 0,
+        "mem_used_mib": 1,
+        "mem_free_mib": 11912,
+        "mem_total_mib": 12288,
+        "temp_c": 40,
+        "power_w": 15.9,
+        "budget_mib": 8192
+      }
+    ],
+    "elapsed_s": 45.73,
+    "gpus_after": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090 Ti",
+        "util_pct": 0,
+        "mem_used_mib": 816,
+        "mem_free_mib": 23300,
+        "mem_total_mib": 24564,
+        "temp_c": 55,
+        "power_w": 91.5,
+        "budget_mib": 18432
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 3080 Ti",
+        "util_pct": 0,
+        "mem_used_mib": 4,
+        "mem_free_mib": 11909,
+        "mem_total_mib": 12288,
+        "temp_c": 41,
+        "power_w": 24.2,
+        "budget_mib": 8192
+      }
+    ],
+    "rss_mib": 1616.41
+  },
+  "exp0_foundations": {
+    "cpu_gpu_exact_match": "8/8",
+    "p0_1_newborn_dead_dw": {
+      "mean": 13.3223,
+      "std": 0.8359,
+      "values": [
+        13.9893,
+        13.8342,
+        12.1435
+      ]
+    },
+    "p0_1_newborn_subthreshold_dw": {
+      "mean": 34.5064,
+      "std": 2.1652,
+      "values": [
+        36.2338,
+        35.8322,
+        31.4532
+      ]
+    },
+    "gpu_scale": [
+      {
+        "scale": "S_1k_16k",
+        "neurons": 1000,
+        "edges": 16000,
+        "mode": "sparse_event",
+        "batch_size": 1,
+        "cold_ms": 48.5,
+        "p50_ms": 2.01,
+        "p95_ms": 2.03,
+        "deliveries_per_sec": 117541.4,
+        "peak_vram_mib": 1.6
+      },
+      {
+        "scale": "S_1k_16k",
+        "neurons": 1000,
+        "edges": 16000,
+        "mode": "sparse_event",
+        "batch_size": 16,
+        "cold_ms": 48.5,
+        "p50_ms": 2.11,
+        "p95_ms": 2.13,
+        "deliveries_per_sec": 1771019.1,
+        "peak_vram_mib": 2.56
+      },
+      {
+        "scale": "S_1k_16k",
+        "neurons": 1000,
+        "edges": 16000,
+        "mode": "sparse_event",
+        "batch_size": 64,
+        "cold_ms": 48.5,
+        "p50_ms": 2.18,
+        "p95_ms": 2.44,
+        "deliveries_per_sec": 6841498.3,
+        "peak_vram_mib": 5.61
+      },
+      {
+        "scale": "S_1k_16k",
+        "neurons": 1000,
+        "edges": 16000,
+        "mode": "dense_batched",
+        "batch_size": 1,
+        "cold_ms": 48.5,
+        "p50_ms": 1.89,
+        "p95_ms": 1.91,
+        "deliveries_per_sec": 375169.0,
+        "peak_vram_mib": 1.61
+      },
+      {
+        "scale": "S_1k_16k",
+        "neurons": 1000,
+        "edges": 16000,
+        "mode": "dense_batched",
+        "batch_size": 16,
+        "cold_ms": 48.5,
+        "p50_ms": 1.96,
+        "p95_ms": 2.03,
+        "deliveries_per_sec": 5718782.2,
+        "peak_vram_mib": 2.45
+      },
+      {
+        "scale": "S_1k_16k",
+        "neurons": 1000,
+        "edges": 16000,
+        "mode": "dense_batched",
+        "batch_size": 64,
+        "cold_ms": 48.5,
+        "p50_ms": 2.05,
+        "p95_ms": 2.21,
+        "deliveries_per_sec": 21844470.1,
+        "peak_vram_mib": 5.2
+      },
+      {
+        "scale": "M_10k_160k",
+        "neurons": 10000,
+        "edges": 160000,
+        "mode": "sparse_event",
+        "batch_size": 1,
+        "cold_ms": 30.7,
+        "p50_ms": 2.07,
+        "p95_ms": 2.1,
+        "deliveries_per_sec": 121823.6,
+        "peak_vram_mib": 7.85
+      },
+      {
+        "scale": "M_10k_160k",
+        "neurons": 10000,
+        "edges": 160000,
+        "mode": "sparse_event",
+        "batch_size": 16,
+        "cold_ms": 30.7,
+        "p50_ms": 2.15,
+        "p95_ms": 2.17,
+        "deliveries_per_sec": 1885581.1,
+        "peak_vram_mib": 15.51
+      },
+      {
+        "scale": "M_10k_160k",
+        "neurons": 10000,
+        "edges": 160000,
+        "mode": "sparse_event",
+        "batch_size": 64,
+        "cold_ms": 30.7,
+        "p50_ms": 2.52,
+        "p95_ms": 2.56,
+        "deliveries_per_sec": 6425168.0,
+        "peak_vram_mib": 40.52
+      },
+      {
+        "scale": "M_10k_160k",
+        "neurons": 10000,
+        "edges": 160000,
+        "mode": "dense_batched",
+        "batch_size": 1,
+        "cold_ms": 30.7,
+        "p50_ms": 1.92,
+        "p95_ms": 1.94,
+        "deliveries_per_sec": 394671.1,
+        "peak_vram_mib": 8.11
+      },
+      {
+        "scale": "M_10k_160k",
+        "neurons": 10000,
+        "edges": 160000,
+        "mode": "dense_batched",
+        "batch_size": 16,
+        "cold_ms": 30.7,
+        "p50_ms": 2.02,
+        "p95_ms": 2.04,
+        "deliveries_per_sec": 6011299.3,
+        "peak_vram_mib": 16.49
+      },
+      {
+        "scale": "M_10k_160k",
+        "neurons": 10000,
+        "edges": 160000,
+        "mode": "dense_batched",
+        "batch_size": 64,
+        "cold_ms": 30.7,
+        "p50_ms": 2.59,
+        "p95_ms": 2.6,
+        "deliveries_per_sec": 18785326.8,
+        "peak_vram_mib": 43.96
+      },
+      {
+        "scale": "L_100k_1.6M",
+        "neurons": 100000,
+        "edges": 1600000,
+        "mode": "sparse_event",
+        "batch_size": 1,
+        "cold_ms": 261.4,
+        "p50_ms": 2.33,
+        "p95_ms": 2.36,
+        "deliveries_per_sec": 110015.4,
+        "peak_vram_mib": 40.61
+      },
+      {
+        "scale": "L_100k_1.6M",
+        "neurons": 100000,
+        "edges": 1600000,
+        "mode": "sparse_event",
+        "batch_size": 16,
+        "cold_ms": 261.4,
+        "p50_ms": 4.86,
+        "p95_ms": 4.87,
+        "deliveries_per_sec": 842448.5,
+        "peak_vram_mib": 116.06
+      },
+      {
+        "scale": "L_100k_1.6M",
+        "neurons": 100000,
+        "edges": 1600000,
+        "mode": "sparse_event",
+        "batch_size": 64,
+        "cold_ms": 261.4,
+        "p50_ms": 16.12,
+        "p95_ms": 16.14,
+        "deliveries_per_sec": 1014635.1,
+        "peak_vram_mib": 353.47
+      }
+    ]
+  },
+  "exp1_stage0_minigrid": {
+    "dynamic_mse": {
+      "mean": 0.0146,
+      "std": 0.001,
+      "values": [
+        0.0135,
+        0.0159,
+        0.0145
+      ]
+    },
+    "static_copy_mse": {
+      "mean": 0.0157,
+      "std": 0.0,
+      "values": [
+        0.0157,
+        0.0157,
+        0.0157
+      ]
+    },
+    "improvement_vs_static_pct": {
+      "mean": 6.7413,
+      "std": 6.4433,
+      "values": [
+        14.118,
+        -1.5798,
+        7.6858
+      ]
+    },
+    "noisy_tv_dwell_raw_error": {
+      "mean": 0.9458,
+      "std": 0.0156,
+      "values": [
+        0.9625,
+        0.95,
+        0.925
+      ]
+    },
+    "noisy_tv_dwell_windowed_lcb_lp": {
+      "mean": 0.075,
+      "std": 0.0354,
+      "values": [
+        0.1,
+        0.1,
+        0.025
+      ]
+    }
+  },
+  "exp2_stage1_transfer": {
+    "position_independent_right_test": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "shared_weight_bank_nonlocal_control": {
+      "mean": 1.0,
+      "std": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "active_foveation_local_main_path": {
+      "mean": 1.0,
+      "std": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "exp3_stage2_negation_inquiry": {
+    "negation_varying_count_accuracy": {
+      "mean": 1.0,
+      "std": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "active_inquiry_rate_ambiguous": {
+      "mean": 1.0,
+      "std": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "active_inquiry_rate_clear": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "exp4_stage3_2x2_rigidity": {
+    "strict_2x2_additive_acc": {
+      "mean": 1.0,
+      "std": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "strict_2x2_multiplicative_acc": {
+      "mean": 1.0,
+      "std": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "absent_target_refusal_additive": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "absent_target_refusal_multiplicative": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rigidity_100_round": {
+      "all_immutability_ok": true,
+      "new_success_rate": {
+        "mean": 0.3333,
+        "std": 0.0589,
+        "values": [
+          0.375,
+          0.25,
+          0.375
+        ]
+      },
+      "old_residual_rate": {
+        "mean": 0.2083,
+        "std": 0.1559,
+        "values": [
+          0.0,
+          0.25,
+          0.375
+        ]
+      },
+      "anchor_retention_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "dormant_groups": {
+        "mean": 409.0,
+        "std": 63.582,
+        "values": [
+          381.0,
+          349.0,
+          497.0
+        ]
+      },
+      "mature_edges_total": {
+        "mean": 2115.0,
+        "std": 483.7382,
+        "values": [
+          1855.0,
+          1697.0,
+          2793.0
+        ]
+      },
+      "total_bytes": {
+        "mean": 467784.0,
+        "std": 11609.7173,
+        "values": [
+          461544.0,
+          457752.0,
+          484056.0
+        ]
+      },
+      "round_ms": {
+        "mean": 46.3467,
+        "std": 7.8843,
+        "values": [
+          41.86,
+          39.75,
+          57.43
+        ]
+      },
+      "seed0_curve": [
+        {
+          "round": 1,
+          "new_success_rate": 0.875,
+          "old_residual_rate": 0.0,
+          "anchor_retention_rate": 0.5,
+          "active_groups": 16,
+          "dormant_groups": 8,
+          "mature_edges_total": 114,
+          "active_grown_edges": 82,
+          "dormant_grown_edges": 32,
+          "active_bytes": 418992,
+          "total_bytes": 419760,
+          "round_ms": 10.65,
+          "mature_fingerprint_ok": true
+        },
+        {
+          "round": 5,
+          "new_success_rate": 0.625,
+          "old_residual_rate": 0.0,
+          "anchor_retention_rate": 0.375,
+          "active_groups": 20,
+          "dormant_groups": 29,
+          "mature_edges_total": 220,
+          "active_grown_edges": 96,
+          "dormant_grown_edges": 124,
+          "active_bytes": 419328,
+          "total_bytes": 422304,
+          "round_ms": 12.01,
+          "mature_fingerprint_ok": true
+        },
+        {
+          "round": 10,
+          "new_success_rate": 0.625,
+          "old_residual_rate": 0.0,
+          "anchor_retention_rate": 0.375,
+          "active_groups": 20,
+          "dormant_groups": 54,
+          "mature_edges_total": 324,
+          "active_grown_edges": 90,
+          "dormant_grown_edges": 234,
+          "active_bytes": 419184,
+          "total_bytes": 424800,
+          "round_ms": 13.67,
+          "mature_fingerprint_ok": true
+        },
+        {
+          "round": 25,
+          "new_success_rate": 0.125,
+          "old_residual_rate": 0.0,
+          "anchor_retention_rate": 0.0,
+          "active_groups": 60,
+          "dormant_groups": 103,
+          "mature_edges_total": 714,
+          "active_grown_edges": 254,
+          "dormant_grown_edges": 460,
+          "active_bytes": 423120,
+          "total_bytes": 434160,
+          "round_ms": 21.63,
+          "mature_fingerprint_ok": true
+        },
+        {
+          "round": 50,
+          "new_success_rate": 0.375,
+          "old_residual_rate": 0.0,
+          "anchor_retention_rate": 0.0,
+          "active_groups": 80,
+          "dormant_groups": 180,
+          "mature_edges_total": 1048,
+          "active_grown_edges": 247,
+          "dormant_grown_edges": 801,
+          "active_bytes": 422952,
+          "total_bytes": 442176,
+          "round_ms": 30.22,
+          "mature_fingerprint_ok": true
+        },
+        {
+          "round": 75,
+          "new_success_rate": 0.125,
+          "old_residual_rate": 0.125,
+          "anchor_retention_rate": 0.0,
+          "active_groups": 91,
+          "dormant_groups": 284,
+          "mature_edges_total": 1473,
+          "active_grown_edges": 284,
+          "dormant_grown_edges": 1189,
+          "active_bytes": 423840,
+          "total_bytes": 452376,
+          "round_ms": 35.97,
+          "mature_fingerprint_ok": true
+        },
+        {
+          "round": 100,
+          "new_success_rate": 0.375,
+          "old_residual_rate": 0.0,
+          "anchor_retention_rate": 0.0,
+          "active_groups": 91,
+          "dormant_groups": 381,
+          "mature_edges_total": 1855,
+          "active_grown_edges": 284,
+          "dormant_grown_edges": 1571,
+          "active_bytes": 423840,
+          "total_bytes": 461544,
+          "round_ms": 41.86,
+          "mature_fingerprint_ok": true
+        }
+      ]
+    }
+  },
+  "exp5_chinese_sem": {
+    "stage_02b_gap8": {
+      "ngram_2": {
+        "mean": 0.5,
+        "std": 0.0,
+        "values": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "ngram_5": {
+        "mean": 0.0,
+        "std": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cue_latch": {
+        "mean": 1.0,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "bio_no_slow": {
+        "mean": 0.5,
+        "std": 0.0,
+        "values": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "bio_4tick": {
+        "mean": 0.5,
+        "std": 0.2041,
+        "values": [
+          0.5,
+          0.25,
+          0.75
+        ]
+      },
+      "bio_8tick": {
+        "mean": 0.4167,
+        "std": 0.1179,
+        "values": [
+          0.5,
+          0.25,
+          0.5
+        ]
+      }
+    },
+    "sem1_boundary_f1": {
+      "transitional_prob": {
+        "mean": 0.6129,
+        "std": 0.0,
+        "values": [
+          0.6129,
+          0.6129,
+          0.6129
+        ]
+      },
+      "surprisal_peak": {
+        "mean": 0.4946,
+        "std": 0.0402,
+        "values": [
+          0.4839,
+          0.4516,
+          0.5484
+        ]
+      },
+      "multiscale_activity_delta": {
+        "mean": 0.6882,
+        "std": 0.0847,
+        "values": [
+          0.8065,
+          0.6129,
+          0.6452
+        ]
+      },
+      "combined": {
+        "mean": 0.6559,
+        "std": 0.0304,
+        "values": [
+          0.6774,
+          0.6129,
+          0.6774
+        ]
+      }
+    },
+    "sem2_concepts": {
+      "separation_margin": {
+        "mean": 0.3226,
+        "std": 0.0136,
+        "values": [
+          0.3418,
+          0.3119,
+          0.3142
+        ]
+      },
+      "nn_purity": {
+        "mean": 1.0,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "adversarial_pass_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "sem3_gating_qa": {
+      "additive_lif": {
+        "L2_unseen_multi_attr": {
+          "mean": 0.6111,
+          "std": 0.0786,
+          "values": [
+            0.5,
+            0.6667,
+            0.6667
+          ]
+        },
+        "L3_bridged": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "L3_ungrounded_refusal": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "nonlinear_hidden_additive": {
+        "L2_unseen_multi_attr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "L3_bridged": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "L3_ungrounded_refusal": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "multiplicative_dendritic": {
+        "L2_unseen_multi_attr": {
+          "mean": 0.7222,
+          "std": 0.0786,
+          "values": [
+            0.6667,
+            0.6667,
+            0.8333
+          ]
+        },
+        "L3_bridged": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "L3_ungrounded_refusal": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "hrr_vsa_binding": {
+        "L2_unseen_multi_attr": {
+          "mean": 0.5,
+          "std": 0.1361,
+          "values": [
+            0.5,
+            0.3333,
+            0.6667
+          ]
+        },
+        "L3_bridged": {
+          "mean": 0.8333,
+          "std": 0.2357,
+          "values": [
+            1.0,
+            1.0,
+            0.5
+          ]
+        },
+        "L3_ungrounded_refusal": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "sem4_credit_assignment": {
+      "two_factor_hebbian": {
+        "ctx_dep_delay_0": {
+          "mean": 0.4167,
+          "std": 0.0295,
+          "values": [
+            0.4375,
+            0.375,
+            0.4375
+          ]
+        },
+        "ctx_dep_delay_4": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ctx_dep_delay_8": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ctx_dep_delay_12": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "three_factor_eligibility": {
+        "ctx_dep_delay_0": {
+          "mean": 0.5,
+          "std": 0.0,
+          "values": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "ctx_dep_delay_4": {
+          "mean": 0.5,
+          "std": 0.0,
+          "values": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "ctx_dep_delay_8": {
+          "mean": 0.5,
+          "std": 0.0,
+          "values": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "ctx_dep_delay_12": {
+          "mean": 0.5,
+          "std": 0.0,
+          "values": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "four_factor_context": {
+        "ctx_dep_delay_0": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "ctx_dep_delay_4": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "ctx_dep_delay_8": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "ctx_dep_delay_12": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "exp6_dual_gpu_sleep": {
+    "snapshot_bytes": 141046,
+    "gpu1_subprocess": {
+      "ok": false,
+      "reason": "subprocess_error:Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/home/yychai/.gemini/antigravity/scratch/SynapFlow-Bio/src/synapflow_bio/sleep/worker_gpu1.py\", line 55, in run_sleep_consolidation_on_device\n    torch.cuda.reset_peak_memory_stats(dev_idx)\n  File \"/data/synapflow-bio/"
+    },
+    "stale_rejected": {
+      "applied": false,
+      "reason": "subprocess_error:Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/home/yychai/.gemini/antigravity/scratch/SynapFlow-Bio/src/synapflow_bio/sleep/worker_gpu1.py\", line 55, in run_sleep_consolidation_on_device\n    torch.cuda.reset_peak_memory_stats(dev_idx)\n  File \"/data/synapflow-bio/"
+    },
+    "matched_applied": {
+      "applied": false,
+      "reason": "subprocess_error:Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/home/yychai/.gemini/antigravity/scratch/SynapFlow-Bio/src/synapflow_bio/sleep/worker_gpu1.py\", line 55, in run_sleep_consolidation_on_device\n    torch.cuda.reset_peak_memory_stats(dev_idx)\n  File \"/data/synapflow-bio/"
+    },
+    "cpu_fallback_ok": true
+  }
+}
