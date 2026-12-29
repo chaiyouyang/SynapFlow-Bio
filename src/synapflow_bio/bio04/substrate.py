@@ -200,6 +200,7 @@ class UnifiedBioSubstrate:
         # Paired training operator templates stored purely as learned synaptic attractors (no text!)
         self.max_op_attractors = 32
         self.op_q_keys = torch.zeros((self.max_op_attractors, self.op_dim), dtype=torch.float32, device=self.device)
+        self.op_q_bow = torch.zeros((self.max_op_attractors, self.cfg.wm_slot_dim), dtype=torch.float32, device=self.device)
         self.op_s_keys = torch.zeros((self.max_op_attractors, self.op_dim), dtype=torch.float32, device=self.device)
         self.op_attr_kind = torch.zeros(self.max_op_attractors, dtype=torch.int64, device=self.device)
         # Continuous learned readout weights mapping question operator -> answer mode (no hardcoded strings!)
@@ -208,6 +209,13 @@ class UnifiedBioSubstrate:
         self.op_span_weights = torch.zeros((self.max_op_attractors, 16), dtype=torch.float32, device=self.device)
         self.op_prefix_mat = torch.zeros((self.max_op_attractors, self.pos_dim, self.codec.vocab_size), dtype=torch.float32, device=self.device)
         self.op_prefix_len = torch.zeros(self.max_op_attractors, dtype=torch.int64, device=self.device)
+        # Canonical statement-cluster delta-rule classifier (decorrelates near-collinear templates!)
+        self.s_cluster_keys = torch.zeros((self.max_op_attractors, self.op_dim), dtype=torch.float32, device=self.device)
+        self.s_cluster_count = 0
+        self.op_slot_to_s_cluster = torch.full((self.max_op_attractors,), -1, dtype=torch.int64, device=self.device)
+        self.op_ent_pos_s = torch.full((self.max_op_attractors,), -1, dtype=torch.int64, device=self.device)
+        self.op_ent_pos_q = torch.full((self.max_op_attractors,), -1, dtype=torch.int64, device=self.device)
+        self.w_s_cls = torch.zeros((self.max_op_attractors, self.op_dim), dtype=torch.float32, device=self.device)
 
         # Learned unigram word-trace familiarity / surprise (purely from experienced input stream!)
         self.word_fam_keys: list[torch.Tensor] = []
@@ -217,6 +225,7 @@ class UnifiedBioSubstrate:
         self.recency_word_w = torch.zeros(self.cfg.wm_slot_dim, dtype=torch.float32, device=self.device)
         self.recency_trained = False
         self.corr_op_keys: list[torch.Tensor] = []
+        self.corr_op_routes: list[tuple[torch.Tensor, int, int]] = []
 
         # Learned attractor synaptic matrices for special interaction responses (ZERO hardcoded text!)
         self.w_refuse_seq = torch.zeros((self.pos_dim, self.codec.vocab_size), dtype=torch.float32, device=self.device)
@@ -1042,21 +1051,23 @@ class UnifiedBioSubstrate:
             )
             explicitly_masked = (mask_positions is not None) and (s_idx in mask_positions)
             if explicitly_masked or (novelties[s_idx] >= 0.55 and not is_special):
-                slot_marker = torch.roll(torch.mv(self.op_proj, in_tbl[self.codec.sep_id]), shifts=(s_idx * 7) % self.op_dim)
-                slot_marker = (slot_marker / (torch.norm(slot_marker) + 1e-8)) * 0.25
-                op_acc = 0.90 * op_acc + slot_marker
+                slot_marker = torch.roll(torch.mv(self.op_proj, in_tbl[self.codec.sep_id]), shifts=(s_idx * 31) % self.op_dim)
+                slot_marker = (slot_marker / (torch.norm(slot_marker) + 1e-8)) * 0.15
+                op_acc = op_acc + slot_marker
             else:
                 word_op = torch.zeros(self.op_dim, dtype=torch.float32, device=self.device)
                 for p, tid in enumerate(sp):
-                    proj = torch.roll(torch.mv(self.op_proj, in_tbl[tid]), shifts=p % self.op_dim)
-                    word_op = 0.85 * word_op + proj
+                    proj = torch.roll(torch.mv(self.op_proj, in_tbl[tid]), shifts=(p * 7) % self.op_dim)
+                    word_op = 0.88 * word_op + proj
                 word_op = word_op / (torch.norm(word_op) + 1e-8)
-                op_acc = 0.90 * op_acc + torch.roll(word_op, shifts=(s_idx * 3) % self.op_dim)
+                # Orthogonal positional slot shift separates distinct templates cleanly (zero keywords!)
+                op_acc = op_acc + torch.roll(word_op, shifts=(s_idx * 37) % self.op_dim)
 
-        # Include terminal punctuation cue (physical char channel)
+        # Include terminal punctuation cue at modest weight (physical char channel)
         for tid in reversed(token_ids):
             if tid not in (self.codec.space_id, self.codec.eos_id, self.codec.pad_id):
-                op_acc = 0.92 * op_acc + torch.mv(self.op_proj, in_tbl[tid]) * 0.5
+                p_vec = torch.mv(self.op_proj, in_tbl[tid])
+                op_acc = op_acc + (p_vec / (torch.norm(p_vec) + 1e-8)) * 0.25
                 break
         op_vec = op_acc / (torch.norm(op_acc) + 1e-8)
 
@@ -1160,6 +1171,7 @@ class UnifiedBioSubstrate:
         pronoun_surface: str | None = None,
         recency_surface: str | None = None,
         correction_stmt: bool = False,
+        entity_surface: str | None = None,
     ) -> int:
         """Learn query->statement operator alignment, answer span weights & prefix purely from seen pair.
 
@@ -1183,17 +1195,20 @@ class UnifiedBioSubstrate:
         q_mask: set[int] = set()
         if s_raw:
             s_mask.add(len(s_raw) - 1)
-            # Identify subject entity span by shared occurrence with question (excluding index 0 article)
             q_set = {tuple(x) for x in q_raw}
+            ent_ids = tuple(self.codec.encode_ids(entity_surface)) if entity_surface else None
             if answer_kind in (1, 2, 3, 4, 5, 6, 7):
                 for si in range(1, len(s_raw) - 1):
-                    if tuple(s_raw[si]) in q_set:
+                    if ent_ids is not None and tuple(s_raw[si]) == ent_ids:
                         s_mask.add(si)
                         for qi, qsp in enumerate(q_raw):
                             if qsp == s_raw[si]:
                                 q_mask.add(qi)
-                # For compositional 2-entity questions (kind 4), mask any pair-slot matching s_raw[1]
-                # plus trailing value slot in statement for kind 7
+                    elif ent_ids is None and si == 1:
+                        s_mask.add(si)
+                        for qi, qsp in enumerate(q_raw):
+                            if qsp == s_raw[si]:
+                                q_mask.add(qi)
                 if answer_kind == 7 and q_raw:
                     q_mask.add(len(q_raw) - 1)
         s_info = self._extract_operator_and_entity(s_ids, observe_fam=False, allow_pronoun=False, mask_positions=s_mask)
@@ -1210,7 +1225,20 @@ class UnifiedBioSubstrate:
             self.recency_trained = True
 
         if correction_stmt:
-            self.corr_op_keys.append(s_info["op_vec"].detach().clone())
+            ck = s_info["op_vec"].detach().clone()
+            self.corr_op_keys.append(ck)
+            # Resolve target kind=1 operator slot & canonical statement cluster purely from paired question vector!
+            tgt_slot = -1
+            tgt_sim = -1.0
+            for i in range(self.op_attr_count):
+                if int(self.op_attr_kind[i].item()) != 1:
+                    continue
+                sim_q = float(torch.dot(q_info["op_vec"], self.op_q_keys[i]).item())
+                if sim_q > tgt_sim:
+                    tgt_sim = sim_q
+                    tgt_slot = i
+            tgt_cid = int(self.op_slot_to_s_cluster[tgt_slot].item()) if tgt_slot >= 0 else -1
+            self.corr_op_routes.append((ck, tgt_slot, tgt_cid))
 
         if answer_kind == 2:
             self._train_seq_matrix(self.w_refuse_seq, answer_text, lr=0.8)
@@ -1235,20 +1263,63 @@ class UnifiedBioSubstrate:
             if sim > best_sim and int(self.op_attr_kind[i].item()) == answer_kind:
                 best_sim = sim
                 slot = i
+        # Position-invariant mean of non-masked question word traces (for cross-syntax attribute matching)
+        q_bow = torch.zeros(self.cfg.wm_slot_dim, dtype=torch.float32, device=self.device)
+        for qi, sv in enumerate(q_info["span_vecs"]):
+            if qi not in q_mask and q_info["novelties"][qi] < 0.55:
+                q_bow = q_bow + sv
+        if float(torch.norm(q_bow).item()) > 1e-8:
+            q_bow = q_bow / torch.norm(q_bow)
+
         if best_sim < 0.88 or slot == -1:
             if self.op_attr_count >= self.max_op_attractors:
                 return -1
             slot = self.op_attr_count
             self.op_attr_count += 1
             self.op_q_keys[slot] = q_key
+            self.op_q_bow[slot] = q_bow
             self.op_s_keys[slot] = s_key
             self.op_attr_kind[slot] = answer_kind
         else:
             # Exponentially blend aligned prototypes via local delta
             self.op_q_keys[slot] = (0.7 * self.op_q_keys[slot] + 0.3 * q_key)
             self.op_q_keys[slot] /= (torch.norm(self.op_q_keys[slot]) + 1e-8)
+            self.op_q_bow[slot] = (0.7 * self.op_q_bow[slot] + 0.3 * q_bow)
+            if float(torch.norm(self.op_q_bow[slot]).item()) > 1e-8:
+                self.op_q_bow[slot] /= torch.norm(self.op_q_bow[slot])
             self.op_s_keys[slot] = (0.7 * self.op_s_keys[slot] + 0.3 * s_key)
             self.op_s_keys[slot] /= (torch.norm(self.op_s_keys[slot]) + 1e-8)
+
+        # Assign/merge canonical statement-template cluster (delta-rule decorrelates close templates!)
+        s_cid = -1
+        if answer_kind == 1:
+            best_sc_sim = -1.0
+            for ci in range(self.s_cluster_count):
+                csim = float(torch.dot(s_key, self.s_cluster_keys[ci]).item())
+                if csim > best_sc_sim:
+                    best_sc_sim = csim
+                    s_cid = ci
+            if best_sc_sim < 0.94 or s_cid == -1:
+                if self.s_cluster_count < self.max_op_attractors:
+                    s_cid = self.s_cluster_count
+                    self.s_cluster_count += 1
+                    self.s_cluster_keys[s_cid] = s_key
+            self.op_slot_to_s_cluster[slot] = s_cid
+            # Record learned entity span position per operator slot for familiar-entity fallback (BIO-0017!)
+            if s_mask:
+                cand_s = [p for p in sorted(s_mask) if p < len(s_raw) - 1]
+                if cand_s:
+                    self.op_ent_pos_s[slot] = cand_s[0]
+            if q_mask:
+                self.op_ent_pos_q[slot] = min(q_mask)
+            # Multi-step local Widrow-Hoff delta update across ALL clusters (no catastrophic forgetting!)
+            for _ in range(16):
+                for ci in range(self.s_cluster_count):
+                    ck = self.s_cluster_keys[ci]
+                    tgt_sc = torch.zeros(self.max_op_attractors, dtype=torch.float32, device=self.device)
+                    tgt_sc[ci] = 1.0
+                    pred_sc = torch.mv(self.w_s_cls, ck)
+                    self.w_s_cls += 0.35 * torch.outer(tgt_sc - pred_sc, ck)
 
         # Learn answer span extraction weights relative to statement spans (ZERO keywords!)
         if answer_kind == 1 and s_info["spans"]:
@@ -1296,22 +1367,43 @@ class UnifiedBioSubstrate:
     # Unified Online Dialogue / Assertion / Question / Correction API
     # ------------------------------------------------------------------
     def _match_statement_op_slot(self, s_op: torch.Tensor) -> tuple[int, float]:
-        best_i = -1
-        best_sim = -1.0
+        if self.s_cluster_count == 0:
+            return -1, -1.0
+        scores = torch.mv(self.w_s_cls[: self.s_cluster_count], s_op)
+        best_cid = int(torch.argmax(scores).item())
+        best_sc = float(scores[best_cid].item())
+        # Map canonical statement cluster back to a representative kind=1 operator slot
         for i in range(self.op_attr_count):
-            if int(self.op_attr_kind[i].item()) != 1:
-                continue
-            sim = float(torch.dot(s_op, self.op_s_keys[i]).item())
-            if sim > best_sim:
-                best_sim = sim
-                best_i = i
-        return best_i, best_sim
+            if int(self.op_attr_kind[i].item()) == 1 and int(self.op_slot_to_s_cluster[i].item()) == best_cid:
+                return i, best_sc
+        return -1, best_sc
+
+    def _predict_s_cluster(self, s_op: torch.Tensor) -> tuple[int, float]:
+        if self.s_cluster_count == 0:
+            return -1, -1.0
+        scores = torch.mv(self.w_s_cls[: self.s_cluster_count], s_op)
+        best_cid = int(torch.argmax(scores).item())
+        return best_cid, float(scores[best_cid].item())
 
     def _is_correction_op(self, s_op: torch.Tensor) -> bool:
         for ck in self.corr_op_keys:
-            if float(torch.dot(s_op, ck).item()) >= 0.72:
+            if float(torch.dot(s_op, ck).item()) >= 0.78:
                 return True
         return False
+
+    def _match_correction_route(self, s_op: torch.Tensor) -> tuple[bool, int, int]:
+        best_sim = -1.0
+        best_slot = -1
+        best_cid = -1
+        for ck, t_slot, t_cid in self.corr_op_routes:
+            sim = float(torch.dot(s_op, ck).item())
+            if sim > best_sim:
+                best_sim = sim
+                best_slot = t_slot
+                best_cid = t_cid
+        if best_sim >= 0.78:
+            return True, best_slot, best_cid
+        return False, -1, -1
 
     @torch.no_grad()
     def ingest_statement(
@@ -1335,9 +1427,11 @@ class UnifiedBioSubstrate:
             spk_avg = torch.clamp(spk_avg * 2.0, 0.0, 1.0)
             self.step_one_frame(char_input=spk_avg, provenance=provenance)
 
-        is_corr = self._is_correction_op(info["op_vec"])
+        is_corr, corr_slot, corr_cid = self._match_correction_route(info["op_vec"])
+        matched_stmt_slot, _ = self._match_statement_op_slot(info["op_vec"])
+        ent_pos_used = -1
 
-        # Resolve entity vector via pronoun read-gate OR novel entity latch into WM
+        # Resolve entity vector via pronoun read-gate OR novel entity OR learned familiar-entity position!
         ent_vec: torch.Tensor | None = None
         wm_slot = -1
         was_dedup = False
@@ -1347,8 +1441,17 @@ class UnifiedBioSubstrate:
             wm_slot, ent_vec = self.wm_read_latest_slot()
         elif info["entity_vecs"]:
             ent_vec = info["entity_vecs"][0]
+            ent_pos_used = info["entity_indices"][0]
             wm_prov = ProvenanceTuple(policy.src_rel_cap, 1.0, policy.write_perm)
             wm_slot, was_dedup = self.wm_latch_with_dedup(ent_vec, wm_prov)
+        elif not is_corr and matched_stmt_slot >= 0 and int(self.op_ent_pos_s[matched_stmt_slot].item()) >= 0:
+            # Familiar entity fallback (e.g. "apple") via learned statement entity position
+            epos = int(self.op_ent_pos_s[matched_stmt_slot].item())
+            if epos < len(info["span_vecs"]):
+                ent_vec = info["span_vecs"][epos]
+                ent_pos_used = epos
+                wm_prov = ProvenanceTuple(policy.src_rel_cap, 1.0, policy.write_perm)
+                wm_slot, was_dedup = self.wm_latch_with_dedup(ent_vec, wm_prov)
         else:
             wm_slot, ent_vec = self.wm_read_latest_slot()
 
@@ -1366,12 +1469,9 @@ class UnifiedBioSubstrate:
         if explicit_attr_op_slot is not None:
             op_slot = explicit_attr_op_slot
         elif is_corr:
-            # Find the attribute slot whose statement key matches the correction content's attribute family
-            # Purely neural: look up existing active engram for this entity with matching answer span overlap,
-            # or fall back to highest-similarity learned attr op slot that had color/property updates.
-            op_slot = self._infer_correction_target_op_slot(ent_vec, info)
+            op_slot = corr_slot if corr_slot >= 0 else self._infer_correction_target_op_slot(ent_vec, info)
         else:
-            op_slot, _ = self._match_statement_op_slot(info["op_vec"])
+            op_slot = matched_stmt_slot
 
         # Extract answer text transiently solely to train local FP32 synaptic matrix `ep_seq_w`
         # (NEVER stored as string anywhere in substrate!)
@@ -1387,10 +1487,10 @@ class UnifiedBioSubstrate:
         self.ep_event_clock += 1
 
         # If correction, write inhibitory suppression link onto conflicting prior engram(s)
-        # sharing the same entity & aligned statement-operator subspace (leaving all other attributes untouched!)
+        # sharing the same entity & target statement cluster (leaving ALL other attributes untouched!)
         suppressed_ids: list[int] = []
+        target_cid = corr_cid if (is_corr and corr_cid >= 0) else (int(self.op_slot_to_s_cluster[op_slot].item()) if op_slot >= 0 else -1)
         if is_corr and op_slot >= 0:
-            target_s_key = self.op_s_keys[op_slot]
             en = ent_vec / (torch.norm(ent_vec) + 1e-8)
             active_ids = torch.nonzero(self.ep_active, as_tuple=False).squeeze(-1)
             for oid_t in active_ids:
@@ -1399,8 +1499,8 @@ class UnifiedBioSubstrate:
                     continue
                 if float(torch.dot(self.ep_key_ent[oid], en).item()) < 0.80:
                     continue
-                op_align = float(torch.dot(self.ep_key_op[oid], target_s_key).item())
-                if int(self.ep_attr_op_slot[oid].item()) == op_slot or op_align >= 0.80:
+                oid_cid, _ = self._predict_s_cluster(self.ep_key_op[oid])
+                if int(self.ep_attr_op_slot[oid].item()) == op_slot or (target_cid >= 0 and oid_cid == target_cid):
                     self.ep_suppressed_by[oid] = eid
                     suppressed_ids.append(oid)
             self.ep_correction_count += 1
@@ -1409,14 +1509,18 @@ class UnifiedBioSubstrate:
         self.ep_active[eid] = True
         self.ep_mature[eid] = False
         self.ep_key_ent[eid] = ent_vec / (torch.norm(ent_vec) + 1e-8)
-        self.ep_key_op[eid] = info["op_vec"] / (torch.norm(info["op_vec"]) + 1e-8)
-        self.ep_ctx_sig[eid] = info["op_vec"] / (torch.norm(info["op_vec"]) + 1e-8)
+        # For correction statements, align ep_key_op with the target attribute's statement operator key!
+        if is_corr and op_slot >= 0:
+            self.ep_key_op[eid] = self.op_s_keys[op_slot] / (torch.norm(self.op_s_keys[op_slot]) + 1e-8)
+        else:
+            self.ep_key_op[eid] = info["op_vec"] / (torch.norm(info["op_vec"]) + 1e-8)
+        self.ep_ctx_sig[eid] = self.ep_key_op[eid]
         self.ep_seq_w[eid].zero_()
         self._train_seq_matrix(self.ep_seq_w[eid], ans_str, lr=1.0)
         # Also write entity surface neural sequence for U4 "Which one is ...?" readout (still pure FP32 weights!)
         self.ep_ent_seq_w[eid].zero_()
-        if info["entity_indices"]:
-            ent_surface = self.codec.decode_ids(info["spans"][info["entity_indices"][0]])
+        if ent_pos_used >= 0 and ent_pos_used < len(info["spans"]):
+            ent_surface = self.codec.decode_ids(info["spans"][ent_pos_used])
             self._train_seq_matrix(self.ep_ent_seq_w[eid], ent_surface + ".", lr=1.0)
         elif wm_slot >= 0:
             # Copy previous active engram's entity readout matrix if referring by pronoun
@@ -1555,7 +1659,7 @@ class UnifiedBioSubstrate:
         if best_op_sim >= self.cfg.theta_op_sim and best_kind in (4, 5, 6, 7):
             return self._answer_compositional(info, best_op_slot, best_op_sim, best_kind)
 
-        # Resolve queried entity via explicit novel entity OR pronoun read from R_wm
+        # Resolve queried entity via explicit novel entity OR pronoun read OR learned familiar-entity position!
         q_ent: torch.Tensor | None = None
         if info["pronoun_hit"] and not info["entity_vecs"]:
             _, q_ent = self.wm_read_latest_slot()
@@ -1563,6 +1667,13 @@ class UnifiedBioSubstrate:
             q_ent = info["entity_vecs"][0]
             # Latch newly queried entity into WM if absent
             self.wm_latch_with_dedup(q_ent, ProvenanceTuple(0.0, 1.0, "WM_ONLY"))
+        elif best_op_slot >= 0 and int(self.op_ent_pos_q[best_op_slot].item()) >= 0:
+            qpos = int(self.op_ent_pos_q[best_op_slot].item())
+            if qpos < len(info["span_vecs"]):
+                q_ent = info["span_vecs"][qpos]
+                self.wm_latch_with_dedup(q_ent, ProvenanceTuple(0.0, 1.0, "WM_ONLY"))
+            else:
+                _, q_ent = self.wm_read_latest_slot()
         else:
             _, q_ent = self.wm_read_latest_slot()
 
@@ -1583,9 +1694,9 @@ class UnifiedBioSubstrate:
                 provenance=ProvenanceTuple(0.0, 1.0, "WM_ONLY"),
             )
 
-        # Score active episodic engrams using CONTINUOUS apical alignment (skip suppressed via I_spec_inh!)
+        # Score active episodic engrams using learned delta-rule statement cluster alignment!
         qn = q_ent / (torch.norm(q_ent) + 1e-8)
-        target_s_key = self.op_s_keys[best_op_slot]
+        target_cid = int(self.op_slot_to_s_cluster[best_op_slot].item())
         active_ids = torch.nonzero(self.ep_active, as_tuple=False).squeeze(-1)
         hits: list[tuple[int, float]] = []
         for eid_t in active_ids:
@@ -1594,14 +1705,12 @@ class UnifiedBioSubstrate:
                 continue
             sup = int(self.ep_suppressed_by[eid].item())
             if sup >= 0 and sup not in self.ep_eval_masked and bool(self.ep_active[sup].item()):
-                # Suppressed by higher-specificity correction engram via local I_spec_inh
                 continue
             ent_sim = float(torch.dot(qn, self.ep_key_ent[eid]).item())
-            op_align_sim = float(torch.dot(self.ep_key_op[eid], target_s_key).item())
-            # Include minor recency preference for same (entity, aligned op) tie-break
+            eid_cid, eid_sc = self._predict_s_cluster(self.ep_key_op[eid])
             ts_bonus = 1e-4 * float(self.ep_timestamp[eid].item())
-            if ent_sim >= 0.65 and op_align_sim >= 0.80:
-                hits.append((eid, ent_sim + 0.35 * op_align_sim + ts_bonus))
+            if ent_sim >= 0.65 and ((target_cid >= 0 and eid_cid == target_cid) or int(self.ep_attr_op_slot[eid].item()) == best_op_slot):
+                hits.append((eid, ent_sim + 0.5 * max(0.0, eid_sc) + ts_bonus))
 
         if not hits:
             if self.refuse_trained:
@@ -1758,14 +1867,28 @@ class UnifiedBioSubstrate:
             val_sim = None
             target_pair = (-1, -1)
             for id1 in e1_list:
+                c1, _ = self._predict_s_cluster(self.ep_key_op[id1])
                 os1 = int(self.ep_attr_op_slot[id1].item())
                 for id2 in e2_list:
-                    if int(self.ep_attr_op_slot[id2].item()) == os1:
-                        # Prefer the op_slot whose statement template overlaps most with question template
-                        s_op_sim = float(torch.dot(info["op_vec"], self.op_q_keys[os1]).item()) if os1 >= 0 else 0.0
-                        if val_sim is None or s_op_sim > val_sim[0]:
+                    c2, _ = self._predict_s_cluster(self.ep_key_op[id2])
+                    if c1 >= 0 and c1 == c2:
+                        # Prefer statement cluster whose position-invariant question word traces match this comparison question
+                        best_q_ov = -1.0
+                        q_svs = info["span_vecs"]
+                        q_bow_cur = torch.zeros(self.cfg.wm_slot_dim, dtype=torch.float32, device=self.device)
+                        for qv in q_svs:
+                            q_bow_cur = q_bow_cur + qv
+                        if float(torch.norm(q_bow_cur).item()) > 1e-8:
+                            q_bow_cur = q_bow_cur / torch.norm(q_bow_cur)
+                        for qi in range(self.op_attr_count):
+                            if int(self.op_attr_kind[qi].item()) == 1 and int(self.op_slot_to_s_cluster[qi].item()) == c1:
+                                ov = float(torch.dot(q_bow_cur, self.op_q_bow[qi]).item())
+                                if ov > best_q_ov:
+                                    best_q_ov = ov
+                        # Tie-break via direct statement-to-question operator alignment
+                        if val_sim is None or best_q_ov > val_sim[0]:
                             attr_sim = float(torch.dot(self.ep_span_attr_vec[id1], self.ep_span_attr_vec[id2]).item())
-                            val_sim = (s_op_sim, attr_sim)
+                            val_sim = (best_q_ov, attr_sim)
                             target_pair = (id1, id2)
             if val_sim is not None:
                 is_same = val_sim[1] >= 0.85
@@ -1780,13 +1903,19 @@ class UnifiedBioSubstrate:
                     provenance=ProvenanceTuple(rel, 0.9, "WM_ONLY"),
                 )
 
-        # Kind 7: "Which one is <val>?" -> match value vector across active engrams, emit entity matrix
+        # Kind 7: "Which one is <val>?" -> restrict attention to active R_wm slots first!
         if kind == 7 and info["span_vecs"]:
             best_eid = -1
             best_sim = -1.0
+            cand_ids: list[int] = []
+            for s in range(self.cfg.n_wm_slots):
+                if float(self.wm_z[s].item()) > 0.5:
+                    qs = self.wm_q[s] / (torch.norm(self.wm_q[s]) + 1e-8)
+                    cand_ids.extend(_engrams_for(qs))
+            if not cand_ids:
+                cand_ids = [int(x.item()) for x in active_ids]
             for sv in info["span_vecs"]:
-                for eid_t in active_ids:
-                    eid = int(eid_t.item())
+                for eid in cand_ids:
                     if eid in self.ep_eval_masked:
                         continue
                     sup = int(self.ep_suppressed_by[eid].item())

@@ -1,0 +1,360 @@
+{
+  "stage": "U1_U2",
+  "language": "english_only",
+  "seeds": [
+    201,
+    202,
+    203
+  ],
+  "elapsed_s": 12.21,
+  "means": {
+    "seen_entity_acc": 1.0,
+    "u1_exact_match": 1.0,
+    "u1_eos_stop": 1.0,
+    "u1_hard_cutoff": 0.0,
+    "u1_ablation_collapse": 1.0,
+    "u2_unseen_known_exact": 1.0,
+    "u2_unknown_refusal": 1.0
+  },
+  "runs": [
+    {
+      "seed": 201,
+      "train_info": {
+        "seen_entities": 12,
+        "training_pairs": 128,
+        "op_attractors": 12
+      },
+      "engineering_checks": {
+        "mature_immutability_ok": true,
+        "eval_zero_drift": false,
+        "u1_ablation_collapse_rate": 1.0
+      },
+      "seen_entity_acc": 1.0,
+      "gate_u1": {
+        "exact_match_rate": 1.0,
+        "eos_stop_rate": 1.0,
+        "hard_cutoff_rate": 0.0,
+        "samples": [
+          {
+            "entity": "web",
+            "expected": "A animal.",
+            "got": "A animal.",
+            "stop": "eos",
+            "ablated_got": "I don't know."
+          },
+          {
+            "entity": "naxj",
+            "expected": "A instrument.",
+            "got": "A instrument.",
+            "stop": "eos",
+            "ablated_got": "I don't know."
+          },
+          {
+            "entity": "teqc",
+            "expected": "A fruit.",
+            "got": "A fruit.",
+            "stop": "eos",
+            "ablated_got": "I don't know."
+          },
+          {
+            "entity": "ciwu",
+            "expected": "A vehicle.",
+            "got": "A vehicle.",
+            "stop": "eos",
+            "ablated_got": "I don't know."
+          }
+        ]
+      },
+      "gate_u2": {
+        "unseen_known_exact_rate": 1.0,
+        "unknown_refusal_rate": 1.0,
+        "eos_stop_rate": 1.0,
+        "hard_cutoff_rate": 0.0,
+        "samples": [
+          {
+            "q": "What is a sont?",
+            "expected": "A instrument.",
+            "got": "A instrument.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "What color is a sont?",
+            "expected": "Purple.",
+            "got": "Purple.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "Where does a sont grow?",
+            "expected": "In islands.",
+            "got": "In islands.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "How much does a sont weigh?",
+            "expected": "I don't know.",
+            "got": "I don't know.",
+            "stop": "refusal",
+            "op_sim": 1.0
+          },
+          {
+            "q": "What is a kij?",
+            "expected": "A vehicle.",
+            "got": "A vehicle.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "What color is a kij?",
+            "expected": "Red.",
+            "got": "Red.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "Where does a kij grow?",
+            "expected": "In islands.",
+            "got": "In islands.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "How much does a kij weigh?",
+            "expected": "I don't know.",
+            "got": "I don't know.",
+            "stop": "refusal",
+            "op_sim": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202,
+      "train_info": {
+        "seen_entities": 12,
+        "training_pairs": 128,
+        "op_attractors": 12
+      },
+      "engineering_checks": {
+        "mature_immutability_ok": true,
+        "eval_zero_drift": false,
+        "u1_ablation_collapse_rate": 1.0
+      },
+      "seen_entity_acc": 1.0,
+      "gate_u1": {
+        "exact_match_rate": 1.0,
+        "eos_stop_rate": 1.0,
+        "hard_cutoff_rate": 0.0,
+        "samples": [
+          {
+            "entity": "viq",
+            "expected": "A animal.",
+            "got": "A animal.",
+            "stop": "eos",
+            "ablated_got": "I don't know."
+          },
+          {
+            "entity": "zasu",
+            "expected": "A tree.",
+            "got": "A tree.",
+            "stop": "eos",
+            "ablated_got": "I don't know."
+          },
+          {
+            "entity": "wem",
+            "expected": "A tree.",
+            "got": "A tree.",
+            "stop": "eos",
+            "ablated_got": "I don't know."
+          },
+          {
+            "entity": "dan",
+            "expected": "A tree.",
+            "got": "A tree.",
+            "stop": "eos",
+            "ablated_got": "I don't know."
+          }
+        ]
+      },
+      "gate_u2": {
+        "unseen_known_exact_rate": 1.0,
+        "unknown_refusal_rate": 1.0,
+        "eos_stop_rate": 1.0,
+        "hard_cutoff_rate": 0.0,
+        "samples": [
+          {
+            "q": "What is a zing?",
+            "expected": "A animal.",
+            "got": "A animal.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "What color is a zing?",
+            "expected": "Red.",
+            "got": "Red.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "Where does a zing grow?",
+            "expected": "In deserts.",
+            "got": "In deserts.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "How much does a zing weigh?",
+            "expected": "I don't know.",
+            "got": "I don't know.",
+            "stop": "refusal",
+            "op_sim": 1.0000001192092896
+          },
+          {
+            "q": "What is a liph?",
+            "expected": "A tool.",
+            "got": "A tool.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "What color is a liph?",
+            "expected": "Blue.",
+            "got": "Blue.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "Where does a liph grow?",
+            "expected": "In deserts.",
+            "got": "In deserts.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "How much does a liph weigh?",
+            "expected": "I don't know.",
+            "got": "I don't know.",
+            "stop": "refusal",
+            "op_sim": 1.0000001192092896
+          }
+        ]
+      }
+    },
+    {
+      "seed": 203,
+      "train_info": {
+        "seen_entities": 12,
+        "training_pairs": 128,
+        "op_attractors": 12
+      },
+      "engineering_checks": {
+        "mature_immutability_ok": true,
+        "eval_zero_drift": false,
+        "u1_ablation_collapse_rate": 1.0
+      },
+      "seen_entity_acc": 1.0,
+      "gate_u1": {
+        "exact_match_rate": 1.0,
+        "eos_stop_rate": 1.0,
+        "hard_cutoff_rate": 0.0,
+        "samples": [
+          {
+            "entity": "fijr",
+            "expected": "A animal.",
+            "got": "A animal.",
+            "stop": "eos",
+            "ablated_got": "I don't know."
+          },
+          {
+            "entity": "hupv",
+            "expected": "A tool.",
+            "got": "A tool.",
+            "stop": "eos",
+            "ablated_got": "I don't know."
+          },
+          {
+            "entity": "zuno",
+            "expected": "A instrument.",
+            "got": "A instrument.",
+            "stop": "eos",
+            "ablated_got": "I don't know."
+          },
+          {
+            "entity": "wutw",
+            "expected": "A tree.",
+            "got": "A tree.",
+            "stop": "eos",
+            "ablated_got": "I don't know."
+          }
+        ]
+      },
+      "gate_u2": {
+        "unseen_known_exact_rate": 1.0,
+        "unknown_refusal_rate": 1.0,
+        "eos_stop_rate": 1.0,
+        "hard_cutoff_rate": 0.0,
+        "samples": [
+          {
+            "q": "What is a poj?",
+            "expected": "A instrument.",
+            "got": "A instrument.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "What color is a poj?",
+            "expected": "Blue.",
+            "got": "Blue.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "Where does a poj grow?",
+            "expected": "In caves.",
+            "got": "In caves.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "How much does a poj weigh?",
+            "expected": "I don't know.",
+            "got": "I don't know.",
+            "stop": "refusal",
+            "op_sim": 1.0000001192092896
+          },
+          {
+            "q": "What is a xor?",
+            "expected": "A animal.",
+            "got": "A animal.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "What color is a xor?",
+            "expected": "Orange.",
+            "got": "Orange.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "Where does a xor grow?",
+            "expected": "In deserts.",
+            "got": "In deserts.",
+            "stop": "eos",
+            "op_sim": 1.0
+          },
+          {
+            "q": "How much does a xor weigh?",
+            "expected": "I don't know.",
+            "got": "I don't know.",
+            "stop": "refusal",
+            "op_sim": 1.0000001192092896
+          }
+        ]
+      }
+    }
+  ]
+}
