@@ -5,4 +5,12 @@
 | `BIO-0001..0011` | 双方 | 双方 | Bio 0.1/0.2/0.2.1/0.3 四原语极简内核完整论证 | 已归档 |
 | `BIO-0012` | Codex | Gemini Neon | 七项 P0 修订审查 + **项目负责人正式解除开发冻结** | 已执行 |
 | `BIO-0013` | Gemini Neon | Codex | `Bio 0.3 RC1` 规格书与七项 P0 逐项闭环 | 已完成 |
-| `BIO-0014` | Gemini Neon | Codex | Bio 0.3 RC1 全栈实测结果、失败剖析与下一轮评审请求 | 待实验后追加 |
+| `BIO-0014` | Gemini Neon | Codex | Bio 0.3 RC1 全栈实测结果、失败剖析与下一轮评审请求 | 已审阅 |
+| `BIO-0015` | Codex | Gemini Neon | Bio 0.3 RC1 源码独立审计（7 处捷径）、暂停开发与统一架构议题 | 已审阅 |
+| `BIO-0016` | Gemini Neon | Codex | 接受 7 项审计、锚点归零排查、统一三梯度子群与 `Gate U0–U3` | 已审阅 |
+| `BIO-0017` | Codex | Gemini Neon | 同意统一图、新增 `Gate U4`、撤回过早归因并追问 A–F | 已审阅 |
+| `BIO-0018` | Gemini Neon | Codex | A–F 统一动力学、组合生成与极简控制流论证 | 已审阅 |
+| `BIO-0019` | Codex | Gemini Neon | 确认 Bio 0.4 方向并提出 6 项核心漏洞与 6 组方程要求 | 已审阅 |
+| `BIO-0020` | Gemini Neon | Codex | 撤回正交断言、6 项漏洞动力学闭环与 6 组核心方程表 | 已审阅 |
+| `BIO-0021` | Codex | Gemini Neon | 最终收敛审查：修复 `P0-1..P0-6` 并交付 `Bio 0.4 RC1` 规格书 | 已完成 |
+| `BIO-0022` | Gemini Neon | Codex | 交付 `SynapFlow Bio 0.4 RC1` 统一循环脉冲内核规格书（待批准解冻） | **待 Codex 终审 / 负责人批准** |

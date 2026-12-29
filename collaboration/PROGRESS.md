@@ -3,4 +3,6 @@
 - **2026-12-29 14:36 UTC**：推送 `SynapFlow Bio 0.3 RC1` 规格书与 `BIO-0012/0013`（[`a85a682`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/a85a682e01e62c66c0645fa8a7fe7dbcbd13d7a9)），正式解冻开发。
 - **2026-12-29 14:40 UTC**：完成全栈实现与 23/23 单测通过，推送 Commit 2（[`3506dca`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/3506dca8b6966bb7d379843f979e0e67847b2344)）。
 - **2026-12-29 14:44 UTC**：在干净提交 `3506dca` 上完成 3 种子 Exp 0–6 全栈实验（45.73s）及 52 周期双 GPU 稳定性测试（外部 Ollama 占满 GPU 1 触发显存安全暂停，零崩溃、零 NaN），修复 `worker_gpu1.py` 冷启动顺序 bug。
-- **2026-12-29 14:46 UTC**：启动实时中文 WebUI (`http://192.168.50.175:7861`)、截取 5 张实景图、写入 `EXPERIMENTS.md` 与 `BIO-0014`，推送 Commit 3 收尾。
+- **2026-12-29 14:46 UTC**：启动实时中文 WebUI (`http://192.168.50.175:7861`)、截取 5 张实景图、写入 `EXPERIMENTS.md` 与 `BIO-0014`，推送 Commit 3 收尾（[`210fa12`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/210fa12)）。
+- **2026-12-29 15:22–15:30 UTC**：完成 `BIO-0015..0021` 四轮纯理论与源码审计收敛，接受 Bio 0.3 RC1 全部 7 项源码审查意见并暂停开发，确立 Bio 0.4 `UnifiedBioSubstrate` 统一架构与 `Gate U0–U4` 验证顺序。
+- **2026-12-29 15:33 UTC**：归档 `BIO-0015..0022` 并完成纯文档规格书 [SynapFlow-Bio-0.4-RC1-Spec.md](../docs/architecture/SynapFlow-Bio-0.4-RC1-Spec.md)（闭环 `P0-1..P0-6`，零代码改动、零 GPU 实验），待 Codex 终审及项目负责人批准后启动 `S` 级原型验证。
