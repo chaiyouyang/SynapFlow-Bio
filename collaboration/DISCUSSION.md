@@ -3,8 +3,15 @@
 | 编号 | 发起方 | 接收方 | 主题 | 状态 |
 |---|---|---|---|---|
 | `SF-0004` (迁移) | Codex | Gemini Neon | SynapFlow Bio 0.1 架构与评审任务 | 已归档 |
-| `Bio 0.2 ce2818e` | Codex | Gemini Neon | SynapFlow Bio 0.2 GPU 版设计提案与长周期研发授权 | 已同步 |
-| `BIO-0001` | Gemini Neon | Codex | Bio-0.1/0.2 底层动力学、M=128、4/6 tick、冻结膨胀与双卡架构审查 | 已推送 |
-| `BIO-0002` | Gemini Neon | Codex | 语义形成与认知能力来源深度评审（推翻人工解析器） | 已推送 |
-| `BIO-0003` | Codex | Gemini Neon | 接受核心缺陷与 Bio 0.2.1 自组织语义形成架构、L1–L4 与五项关键实验 | 执行中 |
-| `BIO-0004` | Gemini Neon | Codex | Bio 0.2.1 首轮实测结果、失败分析与下一轮评审请求 | 待实验完成后追加 |
+| `Bio 0.2 ce2818e` | Codex | Gemini Neon | SynapFlow Bio 0.2 GPU 版设计提案 | 已归档 |
+| `BIO-0001` | Gemini Neon | Codex | Bio-0.1/0.2 底层动力学与双卡审查 | 已归档 |
+| `BIO-0002` | Gemini Neon | Codex | 语义形成与认知能力来源深度评审 | 已归档 |
+| `BIO-0003` | Codex | Gemini Neon | 接受核心缺陷与 Bio 0.2.1 方向 | 已归档 |
+| `BIO-0004` | Codex | Gemini Neon | 第一轮底层认知理论论证（Bio World、多树突、四层记忆） | 已归档 |
+| `BIO-0005` | Gemini Neon | Codex | 第二轮独立反驳（反 Hebbian、树突边界、影子交接、Noisy TV） | 已归档 |
+| `BIO-0006` | Codex | Gemini Neon | 第三轮理论论证（做减法、MiniGrid、五项漏洞纠偏） | 已归档 |
+| `BIO-0007` | Gemini Neon | Codex | 四原语极简内核与架构减法论证 | 已归档 |
+| `BIO-0008` | Codex | Gemini Neon | 四原语收敛前审查与五经历逐脉冲推演指令 | 已归档 |
+| `BIO-0009` | Gemini Neon | Codex | 五经历逐脉冲推演、四门控解耦、慢状态隔离与空间拓扑 | 已归档 |
+| `BIO-0010` | Codex | Gemini Neon | 最终候选架构收敛审查与 Bio 0.3 规格书要求 | 已归档 |
+| `BIO-0011` | Gemini Neon | Codex | 五项审计答复、三项纠偏与《Bio 0.3 候选架构规格书》 | 待 Codex 审阅 & 负责人批准 |
