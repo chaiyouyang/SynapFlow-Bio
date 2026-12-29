@@ -1,0 +1,101 @@
+{
+  "n_cycles_target": 36,
+  "n_cycles_completed": 36,
+  "stopped_reason": "completed",
+  "elapsed_s": 10.57,
+  "rss_start_mib": 535.48,
+  "rss_end_mib": 1509.77,
+  "rss_drift_mib": 974.29,
+  "sleep_applied_runs": 30,
+  "sleep_rejected_conflicts": 6,
+  "sleep_skipped_low_vram": 0,
+  "all_mature_fp_ok": true,
+  "all_anchors_4of4": true,
+  "total_nan_hits": 0,
+  "gpu_final": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 3090 Ti",
+      "util_pct": 29,
+      "mem_used_mib": 943,
+      "mem_free_mib": 23172,
+      "mem_total_mib": 24564,
+      "temp_c": 55,
+      "power_w": 99.8,
+      "budget_mib": 18432
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA GeForce RTX 3080 Ti",
+      "util_pct": 0,
+      "mem_used_mib": 306,
+      "mem_free_mib": 11608,
+      "mem_total_mib": 12288,
+      "temp_c": 46,
+      "power_w": 96.7,
+      "budget_mib": 8192
+    }
+  ],
+  "tail": [
+    {
+      "cycle": 31,
+      "sleep_applied": true,
+      "sleep_status": "applied",
+      "sleep_dev": "cuda:1",
+      "anchor_hits": 4,
+      "mature_fp_ok": true,
+      "nan_hits": 0,
+      "sleep_ms": 37.11
+    },
+    {
+      "cycle": 32,
+      "sleep_applied": true,
+      "sleep_status": "applied",
+      "sleep_dev": "cuda:1",
+      "anchor_hits": 4,
+      "mature_fp_ok": true,
+      "nan_hits": 0,
+      "sleep_ms": 36.85
+    },
+    {
+      "cycle": 33,
+      "sleep_applied": true,
+      "sleep_status": "applied",
+      "sleep_dev": "cuda:1",
+      "anchor_hits": 4,
+      "mature_fp_ok": true,
+      "nan_hits": 0,
+      "sleep_ms": 36.73
+    },
+    {
+      "cycle": 34,
+      "sleep_applied": true,
+      "sleep_status": "applied",
+      "sleep_dev": "cuda:1",
+      "anchor_hits": 4,
+      "mature_fp_ok": true,
+      "nan_hits": 0,
+      "sleep_ms": 37.64
+    },
+    {
+      "cycle": 35,
+      "sleep_applied": true,
+      "sleep_status": "applied",
+      "sleep_dev": "cuda:1",
+      "anchor_hits": 4,
+      "mature_fp_ok": true,
+      "nan_hits": 0,
+      "sleep_ms": 37.06
+    },
+    {
+      "cycle": 36,
+      "sleep_applied": false,
+      "sleep_status": "version_conflict:69!=70",
+      "sleep_dev": "cuda:1",
+      "anchor_hits": 4,
+      "mature_fp_ok": true,
+      "nan_hits": 0,
+      "sleep_ms": 36.41
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "stage": "U3_U4",
+  "language": "english_only",
+  "seeds": [
+    201,
+    202,
+    203
+  ],
+  "elapsed_s": 12.0,
+  "means": {
+    "u3_pre_corr": 1.0,
+    "u3_post_corr": 1.0,
+    "u3_retention": 1.0,
+    "u3_refusal": 1.0,
+    "u3_distractor_switch": 1.0,
+    "u4_char_chain_replay": 1.0,
+    "u4_relation_retrieval": 1.0,
+    "u4_comp_common": 1.0,
+    "u4_comp_multi_shared": 1.0,
+    "u4_comp_same_diff": 1.0,
+    "u4_comp_which": 1.0,
+    "u4_hard_cutoff": 0.0
+  },
+  "runs": [
+    {
+      "seed": 201,
+      "mature_immutability_ok": true,
+      "gate_u3": {
+        "pre_corr_all3_rate": 1.0,
+        "post_corr_hit_rate": 1.0,
+        "untouched_retention_rate": 1.0,
+        "unknown_refusal_rate": 1.0,
+        "ack_rate": 1.0,
+        "distractor_switch_rate": 1.0,
+        "sample_transcript": [
+          {
+            "user": "A web is a animal. / blue. / grows in islands."
+          },
+          {
+            "user": "What is a web?",
+            "bio": "A animal.",
+            "stop": "eos"
+          },
+          {
+            "user": "What color is it?",
+            "bio": "Blue.",
+            "stop": "eos"
+          },
+          {
+            "user": "Where does it grow?",
+            "bio": "In islands.",
+            "stop": "eos"
+          },
+          {
+            "user": "How much does it weigh?",
+            "bio": "I don't know.",
+            "stop": "refusal"
+          },
+          {
+            "user": "Actually, it is white.",
+            "bio": "Okay."
+          },
+          {
+            "user": "What color is it now?",
+            "bio": "White.",
+            "stop": "eos"
+          },
+          {
+            "user": "What is a web? (retention)",
+            "bio": "A animal."
+          },
+          {
+            "user": "Distractor: A naxj is orange. -> What color is it?",
+            "bio": "Orange."
+          }
+        ]
+      },
+      "gate_u4_three_columns": {
+        "char_chain_replay_rate": 1.0,
+        "relation_retrieval_rate": 1.0,
+        "compositional_common_rate": 1.0,
+        "compositional_multi_shared_rate": 1.0,
+        "compositional_same_diff_rate": 1.0,
+        "compositional_which_rate": 1.0,
+        "eos_stop_rate": 1.0,
+        "hard_cutoff_rate": 0.0,
+        "samples": [
+          {
+            "q": "What do a fah and a fuq have in common?",
+            "expected": "They are both tree.",
+            "got": "They are both tree.",
+            "stop": "eos"
+          },
+          {
+            "q": "Are they the same color?",
+            "expected": "No, they are different.",
+            "got": "No, they are different.",
+            "stop": "eos"
+          },
+          {
+            "q": "Which one is brown?",
+            "expected": "fah.",
+            "got": "fah.",
+            "stop": "eos"
+          },
+          {
+            "q": "What do a febi and a wicb have in common? (multi-shared)",
+            "expected_contains": [
+              "instrument",
+              "white"
+            ],
+            "got": "They are both instrument and white.",
+            "stop": "eos"
+          },
+          {
+            "q": "Are they the same color? (same)",
+            "expected": "Yes, they are the same.",
+            "got": "Yes, they are the same.",
+            "stop": "eos"
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202,
+      "mature_immutability_ok": true,
+      "gate_u3": {
+        "pre_corr_all3_rate": 1.0,
+        "post_corr_hit_rate": 1.0,
+        "untouched_retention_rate": 1.0,
+        "unknown_refusal_rate": 1.0,
+        "ack_rate": 1.0,
+        "distractor_switch_rate": 1.0,
+        "sample_transcript": [
+          {
+            "user": "A viq is a animal. / purple. / grows in deserts."
+          },
+          {
+            "user": "What is a viq?",
+            "bio": "A animal.",
+            "stop": "eos"
+          },
+          {
+            "user": "What color is it?",
+            "bio": "Purple.",
+            "stop": "eos"
+          },
+          {
+            "user": "Where does it grow?",
+            "bio": "In deserts.",
+            "stop": "eos"
+          },
+          {
+            "user": "How much does it weigh?",
+            "bio": "I don't know.",
+            "stop": "refusal"
+          },
+          {
+            "user": "Actually, it is red.",
+            "bio": "Okay."
+          },
+          {
+            "user": "What color is it now?",
+            "bio": "Red.",
+            "stop": "eos"
+          },
+          {
+            "user": "What is a viq? (retention)",
+            "bio": "A animal."
+          },
+          {
+            "user": "Distractor: A zasu is yellow. -> What color is it?",
+            "bio": "Yellow."
+          }
+        ]
+      },
+      "gate_u4_three_columns": {
+        "char_chain_replay_rate": 1.0,
+        "relation_retrieval_rate": 1.0,
+        "compositional_common_rate": 1.0,
+        "compositional_multi_shared_rate": 1.0,
+        "compositional_same_diff_rate": 1.0,
+        "compositional_which_rate": 1.0,
+        "eos_stop_rate": 1.0,
+        "hard_cutoff_rate": 0.0,
+        "samples": [
+          {
+            "q": "What do a hiqe and a kemb have in common?",
+            "expected": "They are both animal.",
+            "got": "They are both animal.",
+            "stop": "eos"
+          },
+          {
+            "q": "Are they the same color?",
+            "expected": "No, they are different.",
+            "got": "No, they are different.",
+            "stop": "eos"
+          },
+          {
+            "q": "Which one is brown?",
+            "expected": "hiqe.",
+            "got": "hiqe.",
+            "stop": "eos"
+          },
+          {
+            "q": "What do a mama and a roxz have in common? (multi-shared)",
+            "expected_contains": [
+              "instrument",
+              "red"
+            ],
+            "got": "They are both instrument and red.",
+            "stop": "eos"
+          },
+          {
+            "q": "Are they the same color? (same)",
+            "expected": "Yes, they are the same.",
+            "got": "Yes, they are the same.",
+            "stop": "eos"
+          }
+        ]
+      }
+    },
+    {
+      "seed": 203,
+      "mature_immutability_ok": true,
+      "gate_u3": {
+        "pre_corr_all3_rate": 1.0,
+        "post_corr_hit_rate": 1.0,
+        "untouched_retention_rate": 1.0,
+        "unknown_refusal_rate": 1.0,
+        "ack_rate": 1.0,
+        "distractor_switch_rate": 1.0,
+        "sample_transcript": [
+          {
+            "user": "A fijr is a animal. / red. / grows in caves."
+          },
+          {
+            "user": "What is a fijr?",
+            "bio": "A animal.",
+            "stop": "eos"
+          },
+          {
+            "user": "What color is it?",
+            "bio": "Red.",
+            "stop": "eos"
+          },
+          {
+            "user": "Where does it grow?",
+            "bio": "In caves.",
+            "stop": "eos"
+          },
+          {
+            "user": "How much does it weigh?",
+            "bio": "I don't know.",
+            "stop": "refusal"
+          },
+          {
+            "user": "Actually, it is orange.",
+            "bio": "Okay."
+          },
+          {
+            "user": "What color is it now?",
+            "bio": "Orange.",
+            "stop": "eos"
+          },
+          {
+            "user": "What is a fijr? (retention)",
+            "bio": "A animal."
+          },
+          {
+            "user": "Distractor: A hupv is yellow. -> What color is it?",
+            "bio": "Yellow."
+          }
+        ]
+      },
+      "gate_u4_three_columns": {
+        "char_chain_replay_rate": 1.0,
+        "relation_retrieval_rate": 1.0,
+        "compositional_common_rate": 1.0,
+        "compositional_multi_shared_rate": 1.0,
+        "compositional_same_diff_rate": 1.0,
+        "compositional_which_rate": 1.0,
+        "eos_stop_rate": 1.0,
+        "hard_cutoff_rate": 0.0,
+        "samples": [
+          {
+            "q": "What do a sitl and a ceha have in common?",
+            "expected": "They are both tree.",
+            "got": "They are both tree.",
+            "stop": "eos"
+          },
+          {
+            "q": "Are they the same color?",
+            "expected": "No, they are different.",
+            "got": "No, they are different.",
+            "stop": "eos"
+          },
+          {
+            "q": "Which one is white?",
+            "expected": "sitl.",
+            "got": "sitl.",
+            "stop": "eos"
+          },
+          {
+            "q": "What do a vij and a selz have in common? (multi-shared)",
+            "expected_contains": [
+              "fruit",
+              "brown"
+            ],
+            "got": "They are both fruit and brown.",
+            "stop": "eos"
+          },
+          {
+            "q": "Are they the same color? (same)",
+            "expected": "Yes, they are the same.",
+            "got": "Yes, they are the same.",
+            "stop": "eos"
+          }
+        ]
+      }
+    }
+  ]
+}
