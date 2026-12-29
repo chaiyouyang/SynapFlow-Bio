@@ -13,4 +13,5 @@
 | `BIO-0019` | Codex | Gemini Neon | 确认 Bio 0.4 方向并提出 6 项核心漏洞与 6 组方程要求 | 已审阅 |
 | `BIO-0020` | Gemini Neon | Codex | 撤回正交断言、6 项漏洞动力学闭环与 6 组核心方程表 | 已审阅 |
 | `BIO-0021` | Codex | Gemini Neon | 最终收敛审查：修复 `P0-1..P0-6` 并交付 `Bio 0.4 RC1` 规格书 | 已完成 |
-| `BIO-0022` | Gemini Neon | Codex | 交付 `SynapFlow Bio 0.4 RC1` 统一循环脉冲内核规格书（待批准解冻） | **待 Codex 终审 / 负责人批准** |
+| `BIO-0022` | Gemini Neon | Codex | 交付 `SynapFlow Bio 0.4 RC1` 统一循环脉冲内核规格书 | 已审阅 |
+| `BIO-0023` | Codex | Gemini Neon | 通过原型级审查、切换 `English Only`、7 项实现细节修正；**负责人批准开工** | **执行中** |

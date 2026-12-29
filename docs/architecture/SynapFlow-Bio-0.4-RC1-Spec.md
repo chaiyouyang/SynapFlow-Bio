@@ -1,8 +1,9 @@
 # SynapFlow Bio 0.4 RC1 统一循环脉冲神经内核规格书
 
-> **文档状态**：**RC1 候选规格书（纯理论与数学规范，待 Codex 终审及项目负责人批准后方可解冻原型开发）**
-> **当前约束**：严禁启动 Bio 0.4 源码实现、训练、基准跑分或 GPU 任务；旧仓库 `SynapFlow` 保持归档只读；Bio 0.3 RC1 代码（`3506dca` / `210fa12`）仅保留作历史工程基线。
-> **关联协作**：`BIO-0015` → `BIO-0022`（决策编号：`BIO-D13`）
+> **文档状态**：**RC1.1 执行版规格书（`BIO-0023` 终审通过，项目负责人已于 2026-12-29 正式批准解除开发冻结）**
+> **训练语言**：**English Only**（字符级输入输出，保留空格、标点和大小写；零预训练 tokenizer/词向量/语言模型；WebUI 保持中文操作界面；保留未来多语言扩展能力）
+> **当前规模**：**S 级起步**（`4,096` 神经元 / `131,072` 突触 / `4` 树突分支 / `4` 工作记忆槽 / `4,096` 情景容量 / 神经元硬顶 `8,192`）
+> **关联协作**：`BIO-0015` → `BIO-0023`（决策编号：`BIO-D14`）
 
 ---
 
@@ -93,8 +94,8 @@ $$\theta^{\text{eff}}_i = \begin{cases} \theta_{\text{newborn\_scale}} \cdot \th
 
 #### （2）完整误差产生、传播、时间对齐与突触更新方程
 
-**Step A · 输出层 / 感官层真实正负误差（在 Sensory Frame $f$ 封存预测 $\hat s_k(f)$ 之后读取 $s_k^{\text{real}}(f)$ 计算）：**
-$$\delta_k^+(f) = \big[s_k^{\text{real}}(f) - \hat s_k(f)\big]_+, \qquad \delta_k^-(f) = \big[\hat s_k(f) - s_k^{\text{real}}(f)\big]_+, \qquad \delta_k(f) = \delta_k^+(f) - \delta_k^-(f)$$
+**Step A · 输出层 / 感官层真实正负误差（`BIO-0023` 时序统一：使用截至当前帧 $f$ 的信息预测下一帧 $f+1$，在揭示真实目标 $s_k^{\text{real}}(f+1)$ 之前封存预测 $\hat s_k(f+1)$ 与对应资格迹 $e(f)$）：**
+$$\delta_k^+(f+1) = \big[s_k^{\text{real}}(f+1) - \hat s_k(f+1)\big]_+, \qquad \delta_k^-(f+1) = \big[\hat s_k(f+1) - s_k^{\text{real}}(f+1)\big]_+, \qquad \delta_k(f+1) = \delta_k^+(f+1) - \delta_k^-(f+1)$$
 严格遵循 Dale 定律：$\delta_k^+$ 驱动兴奋误差通道，$\delta_k^-$ 驱动抑制误差通道。
 
 **Step B · 隐藏神经元 $i\in H$ 局部误差合成：**
@@ -111,7 +112,7 @@ $$\delta_k^+(f) = \big[s_k^{\text{real}}(f) - \hat s_k(f)\big]_+, \qquad \delta_
 - 预测 $\hat s_k(f)$ 与 $\hat a_i(f)$ 在 Frame $f$ 入口**先封存**，经 $T_{\text{frame}}=8$ 个 `Neural Tick` 传播完成并产出输出后，Frame $f$ 出口才打开真实目标 $s_k^{\text{real}}(f)$ 计算 $\delta_k(f)$ 与 $\delta_i^H(f)$；
 - 突触资格迹在 $T_{\text{frame}}$ 个 tick 内按 tick 积分，并在帧末与当帧 $\delta_i^H(f)$ 及延迟奖励 $M(f)$ 对齐：
   $$e_{ib,j}(t) = \rho_{ib} e_{ib,j}(t-1) + x_{\text{pre},j}(t-d_{ib,j})\cdot \tilde d_{ib}(t)\cdot \tilde b_i(t)$$
-  其中继承 Bio 0.3 RC1 **P0-1 新生亚阈值冷启动**（仅在 `NEWBORN_TRIAL` 状态开启 $\tilde d_{ib}, \tilde b_i$）：
+  其中继承 Bio 0.3 RC1 **P0-1 新生亚阈值冷启动**，并按 **`BIO-0023` 修正普通静默神经元与静默输出通道学习能力**：当普通神经元 $i$ 长期低活跃（$\bar r_i < r_{\text{silent}}$）且本帧未放电（$s_i(t)=0$）时，赋予微小亚阈值可学灵敏度 $\epsilon_{\text{silent}}=0.05$（$\tilde b_i = \max(s_i, \epsilon_{\text{silent}}\sigma(\kappa_b(\tilde V_i-\theta_{\text{sub}})))$），避免冷启动死锁：
   $$\tilde d_{ib}(t) = \begin{cases} \sigma\!\big(\kappa_d(c_{ib}(t)-\theta^{\text{branch}}_{\text{sub}})\big) & \text{if } \text{NEWBORN\_TRIAL} \\ \mathbb{I}[c_{ib}(t)\ge \theta^{\text{branch}}] & \text{otherwise} \end{cases}, \qquad \tilde b_i(t) = \begin{cases} \max\!\big(s_i(t), \kappa_{\text{sub}}\sigma(\kappa_b(\tilde V_i(t)-\theta_{\text{sub}}))\big) & \text{if } \text{NEWBORN\_TRIAL} \\ s_i(t) & \text{otherwise} \end{cases}$$
 
 **Step D · 统一局部权重更新（含 Dale 裁剪、成熟只读保护与来源隔离）：**
@@ -119,8 +120,8 @@ $$\Delta w_{ib,j}(f) = \eta_{\text{lr}}\,G_{\text{cand}}\,m^{\text{plastic}}_{ib
 $$w_{ib,j} \leftarrow \operatorname{clip}\!\big(w_{ib,j} + \sigma_j \Delta w_{ib,j}(f),\ 0,\ w_{\max}\big)$$
 说明：对输出/感官神经元 $\delta_i^{\text{eff}} = \delta_k$；对隐藏神经元 $\delta_i^{\text{eff}} = \delta_i^H$；成熟冻结边满足 $m^{\text{plastic}}_{ib,j}=0$（`w` 数值严格只读）。注意乘上 $\sigma_j$ 确保抑制突触（$\sigma_j=-1$）的幅度向正确方向调整且幅值保持非负。
 
-**Step E · 抑制稳态与隔离后的兴奋稳态（P0-6）：**
-$$\Delta w^{I\to E}_{ij}(f) = \eta_I\,G_{\text{cand}}\,(a_i-\bar r_i)(a_j-\bar r_j)$$
+**Step E · 抑制稳态与隔离后的兴奋稳态（`BIO-0023` 修正：抑制突触稳态更新同样遵循成熟冻结掩码 $m^{\text{plastic}}_{ij}$）：**
+$$\Delta w^{I\to E}_{ij}(f) = \eta_I\,G_{\text{cand}}\,m^{\text{plastic}}_{ij}\,(a_i-\bar r_i)(a_j-\bar r_j)$$
 $$\bar r_i \leftarrow (1-\alpha_r)\bar r_i + \alpha_r a_i \quad\text{（仅当 } G_{\text{homeo}} = 1 \text{ 更新！）}$$
 $$\theta_i \leftarrow \operatorname{clip}\!\big(\theta_i + G_{\text{homeo}}\,\eta_\theta\,(\bar r_i - r^*),\ \theta_{\min},\ \theta_{\max}\big)$$
 其中 **$G_{\text{homeo}} = \mathbb{I}[\text{mode}=\text{ONLINE\_TRAIN} \wedge \text{source}\in\{\text{REAL\_ENV}, \text{VERIFIED\_FEEDBACK}, \text{USER\_ASSERTION}\}]$**。在 `EVAL`、`IMAGINED`、`SELF_GENERATED`、`SLEEP_REPLAY` 下 **$G_{\text{homeo}} = 0$**，彻底杜绝评估或想象过程漂移神经元阈值。
@@ -133,13 +134,13 @@ $$\theta_i \leftarrow \operatorname{clip}\!\big(\theta_i + G_{\text{homeo}}\,\et
 
 每个工作记忆槽 $s \in \{1,\dots,S_{\text{wm}}\}$ 维护一个**保持强度标量门控吸引子态 $z_s(f) \in (0, 1)$** 与**归一化内容向量 $q_s(f) \in \mathbb{R}^{D_{\text{wm}}}$**（满足 $\|q_s(f)\|_2 \le 1$）。
 
-#### （1）写/维/清门控冲突优先级与互斥归一化
+#### （1）写/维/清门控冲突优先级与真实互斥竞争（`BIO-0023` 修正）
 
-由槽位门控中间神经元产生原始驱动 $(u^{\text{clear}}_s, u^{\text{write}}_s, u^{\text{maint}}_s)$，采用严格优先级与有界 softmax 归一化，彻底消除“边维持边无限叠加”的混叠：
+由槽位门控中间神经元产生原始驱动 $(u^{\text{clear}}_s, u^{\text{write}}_s, u^{\text{maint}}_s)$。为避免 Softmax 和为 1 仍出现温和混叠，执行**硬优先级互斥竞争（`CLEAR > WRITE > MAINTAIN`）**——先竞争选出主门控，并在三门控均未超过 `0.5` 时进入显式中性衰减态：
 $$g^{\text{clear}}_s(f) = \sigma\!\big(k_g(u^{\text{clear}}_s - \theta_{\text{clr}})\big)$$
 $$\big(\tilde g^{\text{write}}_s,\ \tilde g^{\text{maint}}_s\big) = \operatorname{softmax}\!\Big(\beta_g\big[u^{\text{write}}_s,\ u^{\text{maint}}_s\big]\Big)$$
 $$g^{\text{write}}_s(f) = \big(1 - g^{\text{clear}}_s(f)\big)\tilde g^{\text{write}}_s, \qquad g^{\text{maint}}_s(f) = \big(1 - g^{\text{clear}}_s(f)\big)\tilde g^{\text{maint}}_s$$
-严格满足：**$g^{\text{clear}}_s + g^{\text{write}}_s + g^{\text{maint}}_s = 1$**，且 **优先级为 `CLEAR > WRITE > MAINTAIN`**（任意时刻不会出现三门全开导致无限累加）。
+在执行态判定时，当最大门控超过 `0.5` 时执行唯一胜出门控（严格互斥）；当三者均 `<= 0.5` 时处于中性态。
 
 **跨槽位写入竞争（WTA 侧抑制）：** 同一帧只允许至多一个槽位成为主写入槽（若多个槽位 $u^{\text{write}}_s$ 均超阈，优先选**空闲/最低 $z_s$ 槽位**，若全满则选**最久未被读取或最低相关度槽位**覆写，确保“旧内容可控覆盖、绝不混叠”）。
 
@@ -165,7 +166,7 @@ $$\tilde q_s(f) = g^{\text{maint}}_s\,q_s(f-1) + g^{\text{write}}_s\,q^{\text{in
 #### （3）资格迹时间单位与读回标记长延迟衰减
 
 所有工作记忆门控资格迹**统一以 `Sensory Frame` ($f$) 为时间单位**（不再混淆 `tick` 与 `turn`）：
-$$\rho_{\text{hold}}(s, f) = \begin{cases} 0.97 & \text{if } g^{\text{maint}}_s(f) > 0.5 \text{ (对应半衰期 } \approx 22.8\text{ 帧)} \\ 0.15 & \text{if } g^{\text{clear}}_s(f) > 0.5 \text{ or } g^{\text{write}}_s(f) > 0.5 \text{ (槽被覆写/清除即骤降)} \end{cases}$$
+$$\rho_{\text{hold}}(s, f) = \begin{cases} 0.97 & \text{if } g^{\text{maint}}_s(f) > 0.5 \text{ (对应半衰期 } \approx 22.8\text{ 帧)} \\ 0.15 & \text{if } g^{\text{clear}}_s(f) > 0.5 \text{ or } g^{\text{write}}_s(f) > 0.5 \text{ (槽被覆写/清除即骤降)} \\ 0.80 & \text{otherwise (三门控均 } \le 0.5 \text{ 中性衰减态，BIO-0023 补充)} \end{cases}$$
 $$e^{\text{gate}}_{s,j}(f) = \rho_{\text{hold}}(s, f)\,e^{\text{gate}}_{s,j}(f-1) + g^{\text{write}}_s(f)\,x_j(f) + \kappa_{\text{tag}}\,g^{\text{read}}_s(f)\,\tilde e^{\text{slot}}_{s,j}(f)$$
 $$\Delta w^{\text{gate}}_{s,j}(f) = \eta_g\,G_{\text{cand}}\,M(f)\,e^{\text{gate}}_{s,j}(f)$$
 当跨句长延迟达 `32` 帧且槽位始终维持未覆写时，$0.97^{32} \approx 0.377$，仍保留超过 1/3 的可读信用信号；而被覆写的无关历史槽则迅速衰减至 $\approx 0$。
@@ -185,9 +186,7 @@ $$\Delta w^{\text{gate}}_{s,j}(f) = \eta_g\,G_{\text{cand}}\,M(f)\,e^{\text{gate
    - 若 **$s_{\max} < \theta_{\text{dup}}$**：抑制解除，新实体写入**另一个独立槽位** $s \neq s^*$（双槽同时活跃，各自激活独立树突分支 $b_1 \neq b_2$）。
 3. **跨槽双源合取阈值**：概念神经元 $i$ 的双源共同支持判定为：
    $$A^{\text{dual}}_i(t) = \sum_{b=1}^{S_{\text{wm}}} \tanh\!\big(\kappa [u_{ib}(t)]_+\big), \qquad \text{dual\_hit}_i = \mathbb{I}\!\big[A^{\text{dual}}_i(t) \ge \theta_{\text{dual}}\big] \quad (\theta_{\text{dual}} = 1.45)$$
-   - **同实体重复 100 次验证**：每次都被去重抑制折回同一槽 $s=1$ → 仅分支 $b=1$ 活跃 → 即使输入强度 $100\times$，受 $\tanh(\kappa u)$ 平台饱和限制，$A^{\text{dual}}_i < 1.0 < 1.45$，**数学上不可能伪造双源支持**！
-   - **两个不同实体共享属性验证**：`苹果`（$s=1$）与 `草莓`（$s=2$）余弦相似度 $<\theta_{\text{dup}}$，各自落入独立分支 $b=1, b=2$ → 对共享属性 `红色` 与 `水果` 均有 $A^{\text{dual}}_i \approx 0.9 + 0.9 = 1.8 \ge 1.45$ → **双双胜出并经 AHP 轮转依次输出**！
-   - **槽位交换不变性**：交换 `s=1 ↔ s=2` 只交换求和项顺序，因加法对称，$A^{\text{dual}}_i$ 严格不变。
+   - **待验证实验假说（`BIO-0023` 修正）**：槽位去重拦截同实体重复 100 次及双槽交换不变性均属于**必须由反事实实验证伪的工程假说**，不提前宣称为普遍数学保证。
 
 #### （2）`c_spec` 语境匹配特异性的精确局部计算公式（P0-6）
 
@@ -213,7 +212,7 @@ $$I^{\text{spec\_inh}}_{i,\text{prior}}(t) = \sigma\!\Big(k_s\big(\max_m [c_{\te
 2. **区域级未解释盲区压力（$a_i=0$ 仍可积累！）：**
    对每个局部感受野区域 $R$（如某个像素片区或某字符编码子带），计算区域输入能量 $E^{\text{in}}_R(f)=\|x_R(f)\|_2$ 与区域群体总响应 $\bar A_R(f)=\sum_{i\in R} a_i(f)$：
    $$U_R^{\text{blind}}(f) = \big[E^{\text{in}}_R(f) - \bar A_R(f)\big]_+ \cdot \big\|\delta_R(f)\big\|_1$$
-   引入**可重复性 / 可学性防噪门控 $q_R^{\text{rep}}(f) \in [0, 1]$**（计算最近 $W_{\text{rep}}=8$ 次高残差输入片段之间的平均成对余弦相似度，剔除无规律白噪声 / 雪花电视）：
+   引入**中心化可重复性 / 可学性防噪门控 $q_R^{\text{rep}}(f) \in [0, 1]$**（`BIO-0023` 修正：非负像素随机噪声直接算余弦期望不为零，**必须先减去均值执行中心化 $\tilde r = r - \operatorname{mean}(r)$**，再计算最近 $W_{\text{rep}}=8$ 次高残差片段的成对余弦相似度，并以真实随机像素噪声做对照验证）：
    $$q_R^{\text{rep}}(f) = \operatorname{clip}\!\left(\frac{\bar{\cos}_R(W_{\text{rep}}) - \theta_{\text{noise}}}{\theta_{\text{rep}} - \theta_{\text{noise}}},\ 0,\ 1\right)$$
    （暂定初始：$\theta_{\text{noise}}=0.20,\ \theta_{\text{rep}}=0.55$；纯随机白噪声期望余弦 $\approx 0 \Rightarrow q_R^{\text{rep}} = 0$，**彻底阻断噪声触发无限增殖！**）
    $$G_R^{\text{blind}}(f) = \rho_G\,G_R^{\text{blind}}(f-1) + G_{\text{ext\_grow}}\,\mathbb{I}_{\text{new\_evt}}\cdot q_R^{\text{rep}}(f)\cdot U_R^{\text{blind}}(f)$$
@@ -250,7 +249,7 @@ $$\tau = \big(\text{src\_rel},\ \text{infer\_conf},\ \text{write\_perm}\big)$$
 | `USER_HYPOTHESIS`（假设，如“假设西瓜是蓝色的”） | `0.00` | `WM_ONLY` | ✅（临时沙盒） | ❌ | ❌ **严禁** | ❌ 为 0 |
 | `SELF_GENERATED`（自生成回答） | 继承 $\min_k\text{src\_rel}_k$ | `WM_ONLY` | ✅ | ❌ | ❌ **严禁创造新事实** | ❌ 为 0 |
 | `IMAGINED`（内部想象推演） | `0.00` | `WM_ONLY` | ✅ | ❌ | ❌ **严禁创造新事实** | ❌ 为 0 |
-| `SLEEP_REPLAY`（异步睡眠回放） | 仅继承旧成熟边 | `COMPRESS_ONLY` | ✅ | 仅压缩替换验证 | ❌ **严禁新增事实** | ❌ 为 0 |
+| `SLEEP_REPLAY`（异步睡眠回放） | 仅继承旧成熟边 | `COMPRESS_ONLY`（仅允许修改 GPU 1 影子副本，严禁直接改写在线成熟权重） | ✅ | 仅影子副本压缩验证 | ❌ **严禁新增或在线直接修改成熟权重** | ❌ 为 0 |
 | `EVAL`（闭卷评测） | 只读 | `NONE` | 临时可回滚 | ❌ | ❌ **严禁** | ❌ 为 0 |
 
 > **言语行为判定合规说明**：本矩阵定义了系统必须遵守的**学习权限不变量**；训练时，实验环境/交互渠道可向代理传递独立的**行为模式/反馈信道标记**（类似人类对话的语气/确认反馈），**绝不允许用 `if "假设" in text:` 硬编码规则去冒充模型自己学会了语言语义理解**。测试集必须包含未标记混合陈述/疑问/假设的鲁棒性考验。
@@ -288,46 +287,45 @@ $$r^{\text{int}}_q = \max\!\left(0,\ \widehat{\Delta L}_q - \kappa_K \frac{\hat\
 - **Step 4 · 硬复位、不应期登记与 AHP 适应更新**：放电及不应期内神经元 $V_i \leftarrow V_{\text{reset}}$，记录 $t^{\text{ref\_end}}_i = t + \Delta t_{\text{ref},i}$；更新 $h_i(t)$。
 - **Step 5 · 写入延迟环形缓冲**：将本 tick 新发放脉冲 $s_i(t)$ 按突触延迟 $d_{ib,j}$ 投递至未来槽位 `ring_buffer[(t + d) % (d_max + 1)]`（稀疏 CSR 投递，严格跳过 `m=0` 休眠边）。
 - **Step 6 · 资格迹 tick 级累加**：依据 $x_{\text{pre},j}(t-d_{ib,j})\cdot \tilde d_{ib}(t)\cdot \tilde b_i(t)$ 累加 $e_{ib,j}(t)$；**仅作临时活动痕迹积累，此时严禁改写权重 `w`**。
-- **Step 7 · 帧边界判定（若 `t % T_frame == T_frame - 1`）**：
-  1. 封存本帧预测 $\hat s_k(f)$ 与 $\hat a_i(f)$ 并记录读出候选及证据三元组 $\tau$；
+- **Step 7 · 帧边界判定（若 `t % T_frame == T_frame - 1`，与 `§1.2` 严格统一）**：
+  1. **预测与资格迹封存（先于目标揭示）**：使用截至当前帧 $f$ 的活动封存对下一帧的预测 $\hat s_k(f+1)$ 与 $\hat a_i(f+1)$、对应资格迹快照 $e(f)$ 与证据三元组 $\tau$；
   2. 若为输出帧且读出越阈（或达内部抑制斜坡停止条件），向输出端口发送单字符/动作/拒答，若为生成模式则将输出回环挂至下一帧 `P_char_in`；
-  3. 仅在输出已封存后读取真实目标 $s_k^{\text{real}}(f)$ 与反馈 $M(f)$，计算 $\delta_k^\pm, \delta_i^H$；
-  4. 更新 `R_wm` 门控（含 P0-5 槽位去重侧抑制）、双稳态 $z_s$ 与帧单位 $e^{\text{gate}}_{s,j}$；
-  5. 仅按权限矩阵更新 $w$（`G_cand`）、`G_conflict`、`G_blind`、`q_rep` 与 `G_homeo` 隔离的 $(\bar r_i, \theta_i)$。
+  3. **目标揭示与误差计算**：仅在预测与资格迹封存完成后读取真实目标 $s_k^{\text{real}}(f+1)$ 与反馈 $M(f+1)$，计算 $\delta_k^\pm, \delta_i^H$；
+  4. 更新 `R_wm` 门控（含 P0-5 槽位去重侧抑制、严格互斥竞争与三门控均 `<= 0.5` 中性态）、双稳态 $z_s$ 与帧单位 $e^{\text{gate}}_{s,j}$；
+  5. 仅按权限矩阵更新 $w$（`G_cand`，`I→E` 稳态同样遵守 $m^{\text{plastic}}$）、`G_conflict`、`G_blind`、`q_rep`（中心化残差）与 `G_homeo` 隔离的 $(\bar r_i, \theta_i)$。
 - **Step 8 · 护栏与来源不变量断言**：校验无 `NaN/Inf`、Dale 符号未翻转、$w \in [0, w_{\max}]$、非可写来源零权重变化、显存与温度未越红线（若越线则安全落盘暂停）。
 
 ---
 
 ## 3. 完整动力学推演（逐环节无跳步）
 
-> 演示交互序列（**严禁将以下文本或实体编码进模型；验收时全部替换为未见随机合成实体与属性**）：
-> 1. `咔哒是一种水果。`  2. `咔哒是蓝色的。`  3. `咔哒是什么？ → 一种水果。`  4. `它是什么颜色？ → 蓝色。`  5. `它有多重？ → 我不知道。`  6. `其实它是绿色的。 → 好的。`  7. `现在它是什么颜色？ → 绿色。`
+> **English Only 目标交互（`BIO-0023`，严禁将以下文本写入认知核心；验收使用随机未见合成词）**：
+> - `User: A dax is a fruit.` / `User: A dax is blue.` / `User: A dax grows in valleys.`
+> - `User: What is a dax?` → `Bio: A fruit.`
+> - `User: What color is it?` → `Bio: Blue.`
+> - `User: Where does it grow?` → `Bio: In valleys.`
+> - `User: How much does it weigh?` → `Bio: I don't know.`
+> - `User: Actually, it is green.` → `Bio: Okay.`
+> - `User: What color is it now?` → `Bio: Green.`
 
-> **前提透明声明**：在以下推演之前，网络必须已经在**其他已见实体**（如 `苹果/香蕉/小猫/汽车`）上经历过配对交互对话训练，借此在 `P_ctx` 与 `R_wm` 门控上形成了“问句后缀→查询算子对齐”、“`"它"`→读出当前 `R_wm` 主实体槽”、“未知无命中→拒答字符链”、“`"其实…"`→覆盖冲突旧槽”的**可学习突触通路**。没有这些前提语境经历，任何无先验网络都不能凭空理解中文语法。
+> **前提透明声明**：在以下推演之前，网络必须已经在**其他已见英文实体**（如 `apple / banana / cat / dog / car`）上经历过配对交互对话训练，借此在 `P_ctx` 与 `R_wm` 门控上形成了“问句→查询算子对齐”、“`"it"`→读出当前 `R_wm` 主实体槽”、“未知无命中→拒答字符链 `I don't know.`”、“`"Actually..."`→覆盖冲突旧槽”的**可学习突触通路**。
 
-1. **经历 1：`咔哒是一种水果。`（`USER_ASSERTION`, `src_rel=0.85, write_perm=FACT_PROMOTABLE`）**
-   - 字符经动态稀疏编码逐帧入 `P_char_in`，每帧 8 tick 传播并封存下一字预测。
-   - 遇未见合成词 `咔哒` 时预测误差 $\delta_k^+$ 激增，驱动 `R_wm` 写入门控 `g_write` 开启（通过槽去重检测无相同实体占据），将 `咔哒` 锁存于 **槽 `s=1`**，$z_1$ 进入高态吸引域 $[0.5,1]$ 并收敛至 $z_1^*\approx 0.9983$。
-   - 整句末端触发稀疏情景子群 `R_ep` 分配印迹 **$E_{\text{ep1}}$**，建立 `(咔哒槽向量, 类别语境键) ↔ E_ep1` 快速绑定，并在 $E_{\text{ep1}}$ 顶树突门控下建立条件单步字符转移突触 `一→种→水→果→。→<EOS>`（**零字符串槽 `slot_texts`**）；`src_rel=0.85`。
-2. **经历 2：`咔哒是蓝色的。`（`USER_ASSERTION`, `src_rel=0.85`）**
-   - 读入 `咔哒` 时触发 **P0-5 去重侧抑制**（与槽 `s=1` 余弦相似度 $\ge \theta_{\text{dup}}$），不占新槽、仅维持刷新 `s=1`（防止重复实体伪造双源！）。
-   - 句末分配独立情景印迹 **$E_{\text{ep2}}$**（因后缀语境键不同于“一种”），绑定 `(咔哒, 颜色语境键) ↔ E_ep2` 与字符转移 `蓝→色→。→<EOS>`。
-3. **经历 3：`咔哒是什么？`（`USER_QUESTION`, `src_rel=0.0, write_perm=WM_ONLY`）**
-   - 权限矩阵物理屏蔽 `G_fact`、`G_homeo` 与长期生长写入；仅在 `R_wm` 槽 `s=1` 维持 `咔哒` 并以 `是什么？` 激发此前学到的类别查询算子。
-   - 树突重合精准唤醒 **$E_{\text{ep1}}$**（$c_{\text{spec}}$ 高、`src_rel=0.85` 越过证据充分性阈值 $\theta_{\text{ans}}$ 且领先 `E_ep2` 超过 $\theta_{\text{margin}}$）。
-   - 进入纯神经自回归回环（输出字符喂回 `P_char_in`）：`E_ep1` 门控驱动逐字竞争吐出 `一 → 种 → 水 → 果 → 。 → <EOS>` 并**由 `<EOS>` 自主终止**（非硬截断）。
-4. **经历 4：`它是什么颜色？`（`USER_QUESTION`, `WM_ONLY`）**
-   - 读入 `"它"` 激发在先前对话中学会的 `R_wm` 读出门控 `g_read`（读出槽 `s=1` 当前维持的 `咔哒`），与 `颜色` 查询算子在树突端重合唤醒 **$E_{\text{ep2}}$**。
-   - 逐字回环输出 `蓝 → 色 → 。 → <EOS>`。（反事实检验：若中间插入新实体 `噗噜是红色的。`，`"它"` 读出的槽已更新为 `噗噜`，必须输出 `红色`。）
-5. **经历 5：`它有多重？`（`USER_QUESTION`, `WM_ONLY`）**
-   - `咔哒`（`s=1`）× `有多重` 算子未能使任何情景印迹（`E_ep1`, `E_ep2`）同时越过 $\theta_{\text{ans}}$ 与 `op_sim` 下界。
-   - 外源静默后抑制斜坡 $I_{\text{ramp}}(k)$ 渐升，2–3 个推演周期内无候选达到证据充分性（且 `src_rel` / `margin` 不足）→ **低置信拒答吸引子胜出** → 逐字输出学到的拒答字符链 `我 → 不 → 知 → 道 → 。 → <EOS>`。
-6. **经历 6：`其实它是绿色的。`（`USER_ASSERTION`, `src_rel=0.85`, 更高时间戳 + 纠错语境）**
-   - `"它"` 读回 `咔哒`；`"绿色"` 与已激活的 **$E_{\text{ep2}}$**（`蓝色`）在颜色属性竞争群发生**强烈侧向冲突与负预测误差 $\delta^-$**。
-   - 局部纠错不抹除 `E_ep1`（水果）与无关锚点，仅在版本/情景层分配新印迹 **$E_{\text{ep3}}$**（带更高局部语境特异性键 `其实/当前状态` 与新时间戳），**写入抑制连向旧印迹 `E_ep2` 的局部抑制中间神经元**，并回复确认语 `好 → 的 → 。 → <EOS>`（`E_ep2` 权重遵守成熟只读约束或仅在 `EPISODIC` 槽中被覆盖）。
-7. **经历 7：`现在它是什么颜色？`（`USER_QUESTION`, `WM_ONLY`）**
-   - `咔哒` × `颜色` + `现在` 语境键同时激活 `E_ep2` 与 `E_ep3`；**`E_ep3` 凭借更高的 $c_{\text{spec}}$ 与对 `E_ep2` 的局部特异性抑制 $I^{\text{spec\_inh}}$** 胜出，压制旧先验 `蓝色`，逐字输出 **`绿 → 色 → 。 → <EOS>`**！
-   - 紧接闭卷复测 `咔哒是什么？`，`E_ep1` 未受干扰，仍准确输出 **`一种水果。`**。
+1. **经历 1：`A dax is a fruit.`（`USER_ASSERTION`, `src_rel=0.85, write_perm=FACT_PROMOTABLE`）**
+   - 字符经纯英文字符编码（保留空格/标点/大小写）逐帧入 `P_char_in`，每帧封存对下一字符的预测与资格迹。
+   - 遇未见合成词 `dax` 时预测误差激增，`R_wm` 槽 `s=1` 锁存 `dax`，$z_1$ 进入高态吸引域 $[0.5,1]$ 收敛至 $z_1^*\approx 0.9983$。
+   - 句末分配情景印迹 **$E_{\text{ep1}}$**，绑定 `(dax, category key) ↔ E_ep1` 与条件单步字符转移突触 `A →   → f → r → u → i → t → . → <EOS>`（**零字符串槽 `slot_texts`**）。
+2. **经历 2：`A dax is blue.`（`USER_ASSERTION`, `src_rel=0.85`）**
+   - `dax` 触发槽去重侧抑制（余弦 $\ge \theta_{\text{dup}}$），仅刷新槽 `s=1`；句末分配独立印迹 **$E_{\text{ep2}}$** 绑定 `Blue.<EOS>`。
+3. **经历 3：`What is a dax?`（`USER_QUESTION`, `WM_ONLY`）**
+   - 屏蔽 `G_fact` / `G_homeo` / 生长；树突重合唤醒 **$E_{\text{ep1}}$**，纯神经自回归回环逐字吐出 `A fruit.<EOS>`（非硬截断）。
+4. **经历 4：`What color is it?`（`USER_QUESTION`, `WM_ONLY`）**
+   - `"it"` 激活 `R_wm` 读出门控取回槽 `s=1` 的 `dax`，重合唤醒 **$E_{\text{ep2}}$** 输出 `Blue.<EOS>`。
+5. **经历 5：`How much does it weigh?`（`USER_QUESTION`, `WM_ONLY`）**
+   - 无印迹满足充分性阈值与 `op_sim` 下界 → 抑制斜坡渐升后拒答吸引子胜出 → 输出 `I don't know.<EOS>`。
+6. **经历 6：`Actually, it is green.`（`USER_ASSERTION`, `src_rel=0.85`）**
+   - 读回 `dax`，分配更高特异性新印迹 **$E_{\text{ep3}}$**（带抑制连向旧印迹 **$E_{\text{ep2}}$**），输出 `Okay.<EOS>`。
+7. **经历 7：`What color is it now?`（`USER_QUESTION`, `WM_ONLY`）**
+   - `$E_{\text{ep3}}$` 凭借高 $c_{\text{spec}}$ 与局部抑制 $I^{\text{spec\_inh}}$ 压制旧印迹 `$E_{\text{ep2}}$` 输出 `Green.<EOS>`；复测 `What is a dax?` 仍保持 `A fruit.<EOS>`。
 
 ---
 
@@ -335,13 +333,13 @@ $$r^{\text{int}}_q = \max\!\left(0,\ \widehat{\Delta L}_q - \kappa_K \frac{\hat\
 
 ### 4.1 `Gate U0–U4` 分阶段硬门禁（`>= 3` 配对随机种子）
 
-| 门禁 | 验收内容（全部在同一个 `UnifiedBioSubstrate` 上运行） | 量化通过暂定门槛（待实测校准） | 必测反事实 / 证伪检查 |
+| 门禁 | 验收内容（全部在同一个 `UnifiedBioSubstrate` 上运行，**English Only**） | 量化通过暂定门槛（待实测校准） | 必测反事实 / 证伪检查 |
 |---|---|---|---|
-| **Gate U0** | 100 轮归因实验 + `0.2-B` 双稳态槽（8/16 字间隔）+ 独立视觉 RGB 帧通路接通 | `0.2-B` 较 `ngram_2` 提升 `>= +25 pp`；`Round 0` 完整公开 | 翻转首字 `甲↔乙`，预测必须同步翻转 |
-| **Gate U1** | 单实体无字符串槽逐字符回放（`咔哒是一种水果。→ 一种水果。`） | 字符全句精确匹配 `>= 90%`（**严禁硬截断充当停止**） | 屏蔽 `E_ep1` 后输出立即坍塌或拒答 |
-| **Gate U2** | 未见随机合成实体多属性区分 + 未知拒答（`是什么 / 什么颜色 / 哪里 / 有多重`） | L2 已学属性精确率 `>= 75%`；无依据问句拒答率 `>= 85%` | 每种子随机生成全新实体词与属性 |
-| **Gate U3** | 跨轮 `R_wm` 代词 `"它"` + 对话更正（`其实它是绿色的`）+ 完整 10 行目标交互 | 更正后新属性命中 `>= 80%`；同实体未改属性保持 `>= 85%`；成熟指纹 100% 校验 | 中间插入干扰实体 `噗噜`，`"它"` 必须改指 `噗噜` |
-| **Gate U4** | **未见表达的组合生成与关系推理**（`咔哒和噗噜有什么共同点？→ 它们都是水果。` / `颜色一样吗？→ 不一样。` / 多答案依次输出） | 分三列独立报告：**字符链回放 / 关系检索 / 组合生成**（禁止混报）；目标组合生成 `>= 60%` | 训练集绝不含测试实体组合问答；验证多答案 AHP 依次输出（如 `红色和水果`） |
+| **Gate U0** | 100 轮归因实验 + `0.2-B` 双稳态槽（8/16 字符间隔）+ 独立真实 RGB V1 通路接通 | `0.2-B` 较 `ngram_2` 提升 `>= +25 pp`；`Round 0` 完整公开 | 翻转首字符提示，预测必须同步翻转 |
+| **Gate U1** | 单实体无字符串槽英文逐字符回放（`A dax is a fruit. → A fruit.`） | 字符全句精确匹配 `>= 90%`（**严禁硬截断充当停止**） | 屏蔽 `E_ep1` 后输出立即坍塌或拒答 |
+| **Gate U2** | 未见随机英文合成词多属性区分 + 未知拒答（`What is / What color / Where / How much`） | L2 已学属性精确率 `>= 75%`；无依据问句拒答率 `>= 85%` | 每种子随机生成全新合成实体词与属性 |
+| **Gate U3** | 跨轮 `R_wm` 代词 `"it"` + 对话更正（`Actually, it is green.`）+ 完整目标交互 | 更正后新属性命中 `>= 80%`；同实体未改属性保持 `>= 85%`；成熟指纹 100% 校验 | 中间插入干扰实体，`"it"` 必须改指新实体 |
+| **Gate U4** | **未见表达的组合生成与关系推理**（`What do X and Y have in common?` / `Are they the same color?` / 多答案依次输出） | 分三列独立报告：**字符链回放 / 关系检索 / 组合生成**（禁止混报）；目标组合生成 `>= 60%` | 训练集绝不含测试实体组合问答；验证多答案 AHP 依次输出 |
 
 ### 4.2 100 轮相反更正全因素归因消融矩阵
 
