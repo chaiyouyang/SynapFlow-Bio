@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SynapFlow Bio 0.4 中文实验控制台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>SynapFlow Bio 0.4 <span class="badge">S 级统一脉冲内核</span></h1>
+      <p class="subtitle">纯英文字符级神经网络（零 Transformer / 零预训练 / 零全局反传 / 零 <code>slot_texts</code>）· 中文实时控制台</p>
+    </div>
+    <div class="header-meta">
+      <span id="fp-pill" class="pill">成熟指纹: --</span>
+      <span id="ver-pill" class="pill">版本: v--</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Left Column: English Dialogue & Controls -->
+    <section class="card span-2">
+      <div class="card-head">
+        <h2>英文神经交互控制台（真实逐字符自回归生成）</h2>
+        <div class="btn-row">
+          <button class="btn-ghost" onclick="runDaxDemo()">一键运行 dax 教学演示</button>
+          <button class="btn-ghost" onclick="resetWM()">清空工作记忆槽</button>
+        </div>
+      </div>
+
+      <div class="quick-bar">
+        <button onclick="fillInput('A dax is a fruit.', 'assertion')">陈述: fruit</button>
+        <button onclick="fillInput('A dax is blue.', 'assertion')">陈述: blue</button>
+        <button onclick="fillInput('A dax grows in valleys.', 'assertion')">陈述: valleys</button>
+        <button onclick="fillInput('What is a dax?', 'question')">问: What is?</button>
+        <button onclick="fillInput('What color is it?', 'question')">问: color (it)</button>
+        <button onclick="fillInput('Where does it grow?', 'question')">问: where (it)</button>
+        <button onclick="fillInput('How much does it weigh?', 'question')">问: 未知拒答</button>
+        <button onclick="fillInput('Actually, it is green.', 'assertion')">更正: green</button>
+        <button onclick="fillInput('What color is it now?', 'question')">问: now</button>
+        <button onclick="fillInput('A dax is yellow.', 'hypothesis')">假设沙盒（禁写）</button>
+      </div>
+
+      <div class="input-row">
+        <select id="mode-select">
+          <option value="assertion">USER_ASSERTION（事实陈述）</option>
+          <option value="question">USER_QUESTION（闭卷提问）</option>
+          <option value="hypothesis">USER_HYPOTHESIS（假设沙盒·禁写长期）</option>
+          <option value="quote">USER_QUOTE（引用转述·禁写长期）</option>
+        </select>
+        <input id="chat-input" type="text" placeholder="输入英文句子，例如: A dax is a fruit. 或 What is a dax?" />
+        <button class="btn-primary" onclick="sendChat()">发送</button>
+      </div>
+
+      <div id="dialogue-log" class="dialogue-log"></div>
+    </section>
+
+    <!-- Right Column: Live Substrate & WM Slots -->
+    <section class="card">
+      <h2>统一内核实时遥测</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><span class="k-label">活跃神经元</span><span id="k-neurons" class="k-val">--</span></div>
+        <div class="kpi"><span class="k-label">活跃突触</span><span id="k-synapses" class="k-val">--</span></div>
+        <div class="kpi"><span class="k-label">情景印迹槽</span><span id="k-ep" class="k-val">--</span></div>
+        <div class="kpi"><span class="k-label">纠错抑制次数</span><span id="k-corr" class="k-val">--</span></div>
+        <div class="kpi"><span class="k-label">新生招募/回收</span><span id="k-nb" class="k-val">--</span></div>
+        <div class="kpi"><span class="k-label">去重拦截次数</span><span id="k-dup" class="k-val">--</span></div>
+      </div>
+
+      <h3>4 槽双稳态工作记忆（R_wm）</h3>
+      <div id="wm-slots" class="wm-list"></div>
+
+      <h3>真实子群发放率（上一帧）</h3>
+      <div id="pop-rates" class="pop-bars"></div>
+    </section>
+
+    <!-- Bottom Row: Dual GPU, Sleep, Snapshots, Benchmarks -->
+    <section class="card">
+      <div class="card-head">
+        <h2>双 GPU 监控 &amp; 异步影子睡眠</h2>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="triggerSleep(false)">GPU 1 睡眠巩固</button>
+          <button class="btn-ghost" onclick="triggerSleep(true)">注入版本冲突测试</button>
+        </div>
+      </div>
+      <div id="gpu-list" class="gpu-list"></div>
+      <div id="sleep-status" class="status-box">影子睡眠待命（COMPRESS_ONLY，仅改影子副本）</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>快照版本管理 &amp; 回滚</h2>
+        <button class="btn-ghost" onclick="saveSnapshot()">保存快照</button>
+      </div>
+      <div id="snap-list" class="snap-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Gate U0–U4 真实基准汇总（3 种子）</h2>
+      <div id="bench-box" class="bench-box">加载中...</div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

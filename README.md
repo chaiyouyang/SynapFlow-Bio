@@ -2,15 +2,21 @@
 
 **从零开始的仿生自组织脉冲神经网络（零 Transformer · 零预训练模型 · 零全局反向传播 · 零硬编码语义规则）**
 
-当前版本：**`SynapFlow Bio 0.3 RC1`**（双 GPU：`RTX 3090 Ti` 主算 + `RTX 3080 Ti` 异步巩固与安全护栏）
+当前版本：**`SynapFlow Bio 0.4 RC1`**（S 级统一脉冲内核 · **English Only 训练/测试** · **中文 WebUI `7862`**，保留旧版 `7861`）
 
 ## 核心文档与协作记录
 
-- [SynapFlow Bio 0.3 RC1 极简内核架构规格书](docs/architecture/SynapFlow-Bio-0.3-RC1-Spec.md)
-- [Bio 0.3 RC1 实验数据与诚实分析报告](collaboration/EXPERIMENTS.md)
-- [Codex 评审记录（BIO-0003..0012）](collaboration/CODEX.md) · [Gemini 评审与实测汇报（BIO-0001..0014）](collaboration/GEMINI.md)
+- [SynapFlow Bio 0.4 RC1 统一循环脉冲神经内核规格书](docs/architecture/SynapFlow-Bio-0.4-RC1-Spec.md)
+- [Bio 0.3 / 0.4 实验数据与诚实分析报告](collaboration/EXPERIMENTS.md)
+- [Codex 评审记录（BIO-0003..0023）](collaboration/CODEX.md) · [Gemini 评审与实测汇报（BIO-0001..0024）](collaboration/GEMINI.md)
 
-## 实景中文实验台截图（100% 真实运行数据）
+## Bio 0.4 实景中文控制台截图（端口 `7862`，100% 真实运行数据）
+
+| 控制台总览 | `dax` 英文交互与纠错 | 双 GPU 影子睡眠与冲突拦截 |
+|---|---|---|
+| ![Bio 0.4 总览](docs/assets/bio04/01_overview.png) | ![dax 对话](docs/assets/bio04/02_dax_dialogue.png) | ![影子睡眠](docs/assets/bio04/03_sleep_conflict.png) |
+
+## Bio 0.3 历史实景截图（端口 `7861`，完整保留）
 
 | 关联教学与实时放电画布 | 纠错掩码与双 GPU 睡眠 | Bio World (MiniGrid 2×2) |
 |---|---|---|

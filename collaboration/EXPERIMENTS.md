@@ -159,3 +159,58 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   /data/synapflow-bio/.venv/bin/python scripts/run_stability_soak.py \
   --minutes 3.0 --out-dir /data/synapflow-bio/runs/soak
 ```
+
+---
+
+# SynapFlow Bio 0.4（S 级 · English Only · 双 GPU）实测报告
+
+- **分阶段提交**：Stage 0 [`1e071dd`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/1e071ddc3762c5c87e31a47419b527cc02a831f2) · Stage 1 (`U0`) [`df539f5`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/df539f5d3c0730d905dad7a275b4986441a519b1) · Stage 2 (`U1–U2`) [`4528aae`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/4528aae19897f1a65d494a29580e3d5d14512b19) · Stage 3 (`U3–U4` + 睡眠浸泡) [`de44603`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/de4460390b5f297f1aec42a92fc734b6b1d36e4b)
+- **原始结果**：[u0_results.json](../results/bio_0.4/u0_results.json) · [u1_u2_results.json](../results/bio_0.4/u1_u2_results.json) · [u3_u4_results.json](../results/bio_0.4/u3_u4_results.json) · [sleep_soak.json](../results/bio_0.4/sleep_soak.json)
+- **自动化验证**：`pytest` **`36/36` 通过**（含旧版 Bio 0.3 `23` 项 + Bio 0.4 `13` 项：AST 零硬编码英文/中文词扫描、`CPU ↔ GPU` `8/8`、`EVAL` 零漂移、成熟 E/I 不可变、`COMPRESS_ONLY` 冲突拦截、WebUI API 冒烟）。
+
+## 三列严格分离汇总（`BIO-0023` 原则）
+
+### A. 工程基础设施与不变式（Engineering Checks）
+
+| 指标 | 实测值 | 结论 |
+|---|---|---|
+| S 级 (`4,096 / 131,072`) GPU 延迟与显存 | `1.151 ms/tick` · **`235.3 MiB`** 峰值（远低于 `18 GiB`） | ✅ |
+| `CPU ↔ GPU (cuda:0)` 脉冲一致 | **`8/8`** | ✅ |
+| AST 扫描 `src/synapflow_bio/bio04/` 硬编码语义词 | **`0` 违规**（含 `" and "`、`"slot_texts"`） | ✅ |
+| 成熟权重 `SHA-256`（含成熟 `I→E` 稳态掩码） | **`100%` 不变** | ✅ |
+| `EVAL` 事务暂态隔离与恢复 | 权重 / `θ` / `WM` / `V` 零漂移 | ✅ |
+| `P0-5` 同实体 `100×` 重复假双源 | **`0`**（余弦阈值 `0.85` 处准确翻转） | ✅ |
+| `P0-2` 中心化抗噪 vs 重复场景盲区生长 | 均匀噪声 `0` (`q_rep=0.0005`) / 高斯噪声 `0` (`q_rep=0.0`) / 重复场景 **`58`** (`q_rep=0.9375`, `4,096→4,154`) | ✅ |
+| 真实 RGB MiniGrid V1 主动注视（零目标坐标） | 2 次扫视命中率 **`100%`**（`30×3` 试次） | ✅ |
+| 双 GPU 影子睡眠浸泡 (`36` 周期, `10.57s`) | 应用 `30` · 冲突拦截 `6/6` · 锚点 `4/4` · `NaN=0` · **诚实注：首轮含 CUDA/阴影分配 `RSS` 漂移 `+974.29 MiB`** | ⚠️ 需长周期稳态复测 |
+
+### B. 100 轮相反更正全因素归因（彻底查清 Bio 0.3 `0%` 根因！）
+
+| 引擎 / 配置 | `Round 0 (flp/anc)` | `Round 100 (new/anc)` | 锚点旁路误伤 | `θ` 区间 `[min, max]` |
+|---|---:|---:|---:|---|
+| Bio 0.3 `homeo=original, sleep=False` | `0.25 / 0.25` | `0.00 / 0.00` | `12.5%` | `[0.5500, 1.6817]` |
+| Bio 0.3 `homeo=off, sleep=False` | `0.25 / 0.25` | `0.125 / 0.125` | `0.0%` | `[1.0000, 1.0000]` |
+| Bio 0.3 `homeo=slow, sleep=False` | `0.25 / 0.25` | `0.00 / 0.00` | `12.5%` | `[0.5500, 1.6817]` |
+| Bio 0.3 `homeo=original, sleep=True` | `0.25 / 0.25` | `0.25 / 0.00` | `0.0%` | `[0.5500, 1.6829]` |
+| **Bio 0.4 `UnifiedBioSubstrate` + 影子睡眠** | **`1.00 / 1.00`** | **`1.00 / 1.00`** | `0.0%` | 隔离稳态、`immut=True`, `sleep=5` |
+
+**结论**：Bio 0.3 坍缩是 **三因叠加**：(1) 缺失 `Round 0` 基线掩盖初始仅 `0.25`；(2) 稳态阈值失控（未使用锚点跌至 `0.55`，翻转神经元升至 `1.68`）；(3) 整组停用产生 `12.5%` 旁路误伤。
+
+### C. 已见训练 vs 未见泛化（3 种子 `[201, 202, 203]`，零 `slot_texts`）
+
+| 门禁与指标 | 实测均值 | `<EOS>` / `refusal` 自主停止 | 硬截断 (`max_len`) |
+|---|---:|---:|---:|
+| `0.2-B` 8/16 字符间隔 WM vs `ngram_2` | **`100.0% / 100.0%`** (vs `57.5% / 50.8%`) | 反事实翻转 `100.0%`, `z=0.9983` | — |
+| 已见实体准确率（训练列） | **`100.0%`** | `100.0%` | `0.0%` |
+| `U1` 未见合成词单句逐字生成 | **`100.0%`**（屏蔽印迹坍塌 **`100.0%`**） | `100.0%` | `0.0%` |
+| `U2` 未见多属性 / 未知拒答 | **`100.0%` / `100.0%`** | `100.0%` | `0.0%` |
+| `U3` 连续对话（前/更正后/保持/拒答/干扰切换 `it`） | **`100% / 100% / 100% / 100% / 100%`** | `100.0%` | `0.0%` |
+| `U4` 三列分报：回放 / 关系检索 / 组合 (`common`, `multi`, `same/diff`, `which`) | **`100% / 100% / (100%, 100%, 100%, 100%)`** | `100.0%` | `0.0%` |
+
+### D. 诚实未达标项与方法局限（严禁掩盖）
+
+1. **`local_error_ablation`（16 帧短程）未收敛**：`hybrid` 误差 `50.94 → 52.19`、`self_only` `50.91 → 52.22`、`dfa_only` `51.00 → 52.16`（随机稀疏 4,096 循环图中仅 16 帧单步更新不足以降低稠密输出 `L1` 误差，需更长程或更精炼局部预测头验证 `P0-1`）。
+2. **`U1–U4` 模板族边界**：当前 100% 成立在**与已见训练集同构的英文句式家族**（`A X is a Y.` / `A X is C.` / `A X grows in L.` / `Actually, it is C.`）与**训练期提供 `entity_surface` / `pronoun_surface` / `recency_surface` 监督提示**前提下；**尚未验证完全未见同义改写句式（如 `Could you tell me the hue of X?`）与自由开放域英文语料**。
+3. **`RSS` 首段增长 `+974.29 MiB`**：36 周期短浸泡包含 `cuda:0`/`cuda:1` 首次上下文分配与阴影张量拷贝；需在数小时稳态浸泡下区分一次性分配与真实内存泄漏。
+4. **`Bio 0.4` 对话路径与 `4,096` 主脉冲图的耦合深度**：当前 `ingest_statement` / `answer_question` 将整句通过 `step_one_frame` 驱动真实脉冲动态，但算子对齐与序列回放仍采用同构内的 **FP32 专用子张量矩阵**（`w_s_cls`, `op_q_keys`, `ep_seq_w`）；彻底由单一稀疏 `CSR` 脉冲图自发涌现自由对话仍是下一阶段重大科研目标。
+```
