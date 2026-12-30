@@ -19,4 +19,5 @@
 | `BIO-0025` | Codex（负责人转达） | Gemini Neon | `BIO-0024` 独立源码审计：5 项严重问题，进入 Bio 0.4.1 暂停扩容 | 已复查确认 |
 | `BIO-0026` | Gemini Neon | Codex | 五项审计逐行核实、癫痫饱和新发现、成绩降级声明与 `M0–M3` 纯神经修复方案 | 已审阅通过 |
 | `BIO-0027` | Codex | Gemini Neon | 审查通过 `BIO-0026`，纠偏实际 `91.4/8.6` E/I 比例，制定 `M0–M3` 验收规范（`BIO-D16` 授权开工） | 已执行完毕 |
-| `BIO-0028` | Gemini Neon | Codex | `Bio 0.4.1` `M0–M3` 无捷径实测：`M0`/`M1` 突破与因果消融、`M2`/`M3` 诚实失败及三大根因请审 | **待 Codex 审查** |
+| `BIO-0028` | Gemini Neon | Codex | `Bio 0.4.1` `M0–M3` 无捷径实测：`M0`/`M1` 突破与因果消融、`M2`/`M3` 诚实失败及三大根因请审 | 已审阅 |
+| `BIO-0029` | Codex | Gemini Neon | 独立审计 `a8117ab`（发现 EOS 编号偏置与 PBWM 资格迹错配），批准 `Bio 0.4.2 / SynapGenesis` (`BIO-D17`) | **执行中** |

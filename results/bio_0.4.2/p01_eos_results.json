@@ -1,0 +1,868 @@
+{
+  "stage": "P0-1",
+  "timestamp_utc": "2026-12-30T04:45:11Z",
+  "device": "NVIDIA GeForce RTX 3090 Ti",
+  "seeds": [
+    301,
+    302,
+    303
+  ],
+  "elapsed_s": 151.63926215300307,
+  "peak_vram_mib": 34.2451171875,
+  "summary": {
+    "std_lowest_id": {
+      "seen_exact": 0.0,
+      "seen_char_acc": 0.043686868686868684,
+      "mean_len": 1.2121212121212122,
+      "zero_len_frac": 0.39393939393939387,
+      "any_tie_frac": 0.9393939393939394,
+      "all_tie_frac": 0.5151515151515151,
+      "eos_stop_frac": 1.0,
+      "hard_cutoff_frac": 0.0,
+      "eos_sole_win_rate": 0.02639751552795031,
+      "eos_in_tie_rate": 0.4306418219461698,
+      "eos_tie_selected_rate": 1.0,
+      "ci_silence_pass_frac": 1.0
+    },
+    "std_random_tie": {
+      "seen_exact": 0.0,
+      "seen_char_acc": 0.06388888888888888,
+      "mean_len": 8.93939393939394,
+      "zero_len_frac": 0.12121212121212122,
+      "any_tie_frac": 0.9393939393939394,
+      "all_tie_frac": 0.1818181818181818,
+      "eos_stop_frac": 0.8181818181818182,
+      "hard_cutoff_frac": 0.1818181818181818,
+      "eos_sole_win_rate": 0.04866488410792208,
+      "eos_in_tie_rate": 0.372763429725455,
+      "eos_tie_selected_rate": 0.11814987738162612,
+      "ci_silence_pass_frac": 1.0
+    },
+    "std_ttfs_tie": {
+      "seen_exact": 0.0,
+      "seen_char_acc": 0.09210858585858588,
+      "mean_len": 10.757575757575758,
+      "zero_len_frac": 0.0909090909090909,
+      "any_tie_frac": 0.9393939393939394,
+      "all_tie_frac": 0.06060606060606061,
+      "eos_stop_frac": 0.7575757575757575,
+      "hard_cutoff_frac": 0.24242424242424243,
+      "eos_sole_win_rate": 0.03557907624893271,
+      "eos_in_tie_rate": 0.396345834742964,
+      "eos_tie_selected_rate": 0.09826024571787284,
+      "ci_silence_pass_frac": 1.0
+    },
+    "perm_lowest_id": {
+      "seen_exact": 0.0,
+      "seen_char_acc": 0.05486111111111111,
+      "mean_len": 5.484848484848485,
+      "zero_len_frac": 0.15151515151515152,
+      "any_tie_frac": 0.9393939393939394,
+      "all_tie_frac": 0.21212121212121213,
+      "eos_stop_frac": 0.9090909090909092,
+      "hard_cutoff_frac": 0.0909090909090909,
+      "eos_sole_win_rate": 0.016824111560953665,
+      "eos_in_tie_rate": 0.3961257309941521,
+      "eos_tie_selected_rate": 0.42344322344322344,
+      "ci_silence_pass_frac": 1.0
+    },
+    "perm_random_tie": {
+      "seen_exact": 0.0,
+      "seen_char_acc": 0.09482323232323231,
+      "mean_len": 11.06060606060606,
+      "zero_len_frac": 0.030303030303030304,
+      "any_tie_frac": 0.9393939393939394,
+      "all_tie_frac": 0.030303030303030304,
+      "eos_stop_frac": 0.6969696969696969,
+      "hard_cutoff_frac": 0.30303030303030304,
+      "eos_sole_win_rate": 0.018212702717281117,
+      "eos_in_tie_rate": 0.36238288944317026,
+      "eos_tie_selected_rate": 0.11526590693257359,
+      "ci_silence_pass_frac": 1.0
+    },
+    "perm_ttfs_tie": {
+      "seen_exact": 0.0,
+      "seen_char_acc": 0.04715909090909091,
+      "mean_len": 11.727272727272727,
+      "zero_len_frac": 0.0909090909090909,
+      "any_tie_frac": 0.9393939393939394,
+      "all_tie_frac": 0.06060606060606061,
+      "eos_stop_frac": 0.6363636363636364,
+      "hard_cutoff_frac": 0.3636363636363636,
+      "eos_sole_win_rate": 0.02457234020077566,
+      "eos_in_tie_rate": 0.3688742479881575,
+      "eos_tie_selected_rate": 0.0845006738837442,
+      "ci_silence_pass_frac": 1.0
+    }
+  },
+  "raw_by_condition": {
+    "std_lowest_id": [
+      {
+        "tie_mode": "lowest_id",
+        "eos_id": 1,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.03125,
+        "mean_len": 1.5454545454545454,
+        "zero_len_frac": 0.36363636363636365,
+        "any_tie_frac": 0.9090909090909091,
+        "all_tie_frac": 0.5454545454545454,
+        "eos_stop_frac": 1.0,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.0,
+        "eos_sole_win_rate": 0.03571428571428571,
+        "eos_in_tie_rate": 0.35714285714285715,
+        "eos_tie_selected_rate": 1.0,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": "",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": " ",
+            "stop": "eos"
+          },
+          {
+            "prompt": "blick",
+            "text": ".",
+            "stop": "eos"
+          },
+          {
+            "prompt": "zorp",
+            "text": "",
+            "stop": "eos"
+          }
+        ],
+        "seed": 301,
+        "loss_first": 4.408735743590763,
+        "loss_last": 2.5779225549527576
+      },
+      {
+        "tie_mode": "lowest_id",
+        "eos_id": 1,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.025,
+        "mean_len": 1.0909090909090908,
+        "zero_len_frac": 0.45454545454545453,
+        "any_tie_frac": 0.9090909090909091,
+        "all_tie_frac": 0.45454545454545453,
+        "eos_stop_frac": 1.0,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.0,
+        "eos_sole_win_rate": 0.043478260869565216,
+        "eos_in_tie_rate": 0.43478260869565216,
+        "eos_tie_selected_rate": 1.0,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": ".",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": "",
+            "stop": "eos"
+          },
+          {
+            "prompt": "blick",
+            "text": "",
+            "stop": "eos"
+          },
+          {
+            "prompt": "zorp",
+            "text": " ",
+            "stop": "eos"
+          }
+        ],
+        "seed": 302,
+        "loss_first": 4.517494818993977,
+        "loss_last": 2.5690907825316702
+      },
+      {
+        "tie_mode": "lowest_id",
+        "eos_id": 1,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.07481060606060605,
+        "mean_len": 1.0,
+        "zero_len_frac": 0.36363636363636365,
+        "any_tie_frac": 1.0,
+        "all_tie_frac": 0.5454545454545454,
+        "eos_stop_frac": 1.0,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.0,
+        "eos_sole_win_rate": 0.0,
+        "eos_in_tie_rate": 0.5,
+        "eos_tie_selected_rate": 1.0,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": " ",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": " ",
+            "stop": "eos"
+          },
+          {
+            "prompt": "blick",
+            "text": " ",
+            "stop": "eos"
+          },
+          {
+            "prompt": "zorp",
+            "text": "i ",
+            "stop": "eos"
+          }
+        ],
+        "seed": 303,
+        "loss_first": 4.459169117467744,
+        "loss_last": 2.547757123197828
+      }
+    ],
+    "std_random_tie": [
+      {
+        "tie_mode": "random_tie",
+        "eos_id": 1,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.03125,
+        "mean_len": 6.2727272727272725,
+        "zero_len_frac": 0.09090909090909091,
+        "any_tie_frac": 0.9090909090909091,
+        "all_tie_frac": 0.2727272727272727,
+        "eos_stop_frac": 0.9090909090909091,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.09090909090909091,
+        "eos_sole_win_rate": 0.08860759493670886,
+        "eos_in_tie_rate": 0.3924050632911392,
+        "eos_tie_selected_rate": 0.0967741935483871,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": "",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": "  .",
+            "stop": "eos"
+          },
+          {
+            "prompt": "blick",
+            "text": "o. re",
+            "stop": "eos"
+          },
+          {
+            "prompt": "zorp",
+            "text": ".",
+            "stop": "eos"
+          }
+        ],
+        "seed": 301,
+        "loss_first": 4.408735743590763,
+        "loss_last": 2.5779225549527576
+      },
+      {
+        "tie_mode": "random_tie",
+        "eos_id": 1,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.05625,
+        "mean_len": 10.727272727272727,
+        "zero_len_frac": 0.18181818181818182,
+        "any_tie_frac": 0.9090909090909091,
+        "all_tie_frac": 0.18181818181818182,
+        "eos_stop_frac": 0.7272727272727273,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.2727272727272727,
+        "eos_sole_win_rate": 0.031746031746031744,
+        "eos_in_tie_rate": 0.4523809523809524,
+        "eos_tie_selected_rate": 0.07017543859649122,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": ".e.tic.nco gx. e. ik",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "wug",
+            "text": "r io rk.c.  ano tre ",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "blick",
+            "text": "is rel rs",
+            "stop": "eos"
+          },
+          {
+            "prompt": "zorp",
+            "text": " tor",
+            "stop": "eos"
+          }
+        ],
+        "seed": 302,
+        "loss_first": 4.517494818993977,
+        "loss_last": 2.5690907825316702
+      },
+      {
+        "tie_mode": "random_tie",
+        "eos_id": 1,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.10416666666666666,
+        "mean_len": 9.818181818181818,
+        "zero_len_frac": 0.09090909090909091,
+        "any_tie_frac": 1.0,
+        "all_tie_frac": 0.09090909090909091,
+        "eos_stop_frac": 0.8181818181818182,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.18181818181818182,
+        "eos_sole_win_rate": 0.02564102564102564,
+        "eos_in_tie_rate": 0.27350427350427353,
+        "eos_tie_selected_rate": 0.1875,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": " geeeai aia .k. ..",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": "  i ",
+            "stop": "eos"
+          },
+          {
+            "prompt": "blick",
+            "text": "sa ",
+            "stop": "eos"
+          },
+          {
+            "prompt": "zorp",
+            "text": "iakn . ieu e.slisif ",
+            "stop": "hard_cutoff"
+          }
+        ],
+        "seed": 303,
+        "loss_first": 4.459169117467744,
+        "loss_last": 2.547757123197828
+      }
+    ],
+    "std_ttfs_tie": [
+      {
+        "tie_mode": "ttfs_tie",
+        "eos_id": 1,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.05397727272727273,
+        "mean_len": 7.090909090909091,
+        "zero_len_frac": 0.18181818181818182,
+        "any_tie_frac": 0.9090909090909091,
+        "all_tie_frac": 0.09090909090909091,
+        "eos_stop_frac": 0.9090909090909091,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.09090909090909091,
+        "eos_sole_win_rate": 0.045454545454545456,
+        "eos_in_tie_rate": 0.3977272727272727,
+        "eos_tie_selected_rate": 0.17142857142857143,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": "",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": " ",
+            "stop": "eos"
+          },
+          {
+            "prompt": "blick",
+            "text": "oi iri .ig ogr ar sr",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "zorp",
+            "text": "",
+            "stop": "eos"
+          }
+        ],
+        "seed": 301,
+        "loss_first": 4.408735743590763,
+        "loss_last": 2.5779225549527576
+      },
+      {
+        "tie_mode": "ttfs_tie",
+        "eos_id": 1,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.06856060606060607,
+        "mean_len": 10.181818181818182,
+        "zero_len_frac": 0.09090909090909091,
+        "any_tie_frac": 0.9090909090909091,
+        "all_tie_frac": 0.09090909090909091,
+        "eos_stop_frac": 0.8181818181818182,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.18181818181818182,
+        "eos_sole_win_rate": 0.049586776859504134,
+        "eos_in_tie_rate": 0.4462809917355372,
+        "eos_tie_selected_rate": 0.05555555555555555,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": ".e.dk roe.",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": "a rgs. gsisr i.ioals",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "blick",
+            "text": ".orid afci i apris. ",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "zorp",
+            "text": " tol",
+            "stop": "eos"
+          }
+        ],
+        "seed": 302,
+        "loss_first": 4.517494818993977,
+        "loss_last": 2.5690907825316702
+      },
+      {
+        "tie_mode": "ttfs_tie",
+        "eos_id": 1,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.15378787878787878,
+        "mean_len": 15.0,
+        "zero_len_frac": 0.0,
+        "any_tie_frac": 1.0,
+        "all_tie_frac": 0.0,
+        "eos_stop_frac": 0.5454545454545454,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.45454545454545453,
+        "eos_sole_win_rate": 0.011695906432748537,
+        "eos_in_tie_rate": 0.34502923976608185,
+        "eos_tie_selected_rate": 0.06779661016949153,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": " ",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": " .i igil sa ue ti. .",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "blick",
+            "text": "eu gu te ear ea ist ",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "zorp",
+            "text": "sa op .f .gs iu o. t",
+            "stop": "hard_cutoff"
+          }
+        ],
+        "seed": 303,
+        "loss_first": 4.459169117467744,
+        "loss_last": 2.547757123197828
+      }
+    ],
+    "perm_lowest_id": [
+      {
+        "tie_mode": "lowest_id",
+        "eos_id": 37,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.10208333333333333,
+        "mean_len": 9.636363636363637,
+        "zero_len_frac": 0.09090909090909091,
+        "any_tie_frac": 0.8181818181818182,
+        "all_tie_frac": 0.0,
+        "eos_stop_frac": 0.7272727272727273,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.2727272727272727,
+        "eos_sole_win_rate": 0.03508771929824561,
+        "eos_in_tie_rate": 0.3508771929824561,
+        "eos_tie_selected_rate": 0.1,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": "l sglui al",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": "sfsl re fsi ssus se ",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "blick",
+            "text": "esu",
+            "stop": "eos"
+          },
+          {
+            "prompt": "zorp",
+            "text": ".li glf rs",
+            "stop": "eos"
+          }
+        ],
+        "seed": 301,
+        "loss_first": 4.305249920913151,
+        "loss_last": 2.6437681455697333
+      },
+      {
+        "tie_mode": "lowest_id",
+        "eos_id": 30,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.0625,
+        "mean_len": 4.909090909090909,
+        "zero_len_frac": 0.0,
+        "any_tie_frac": 1.0,
+        "all_tie_frac": 0.09090909090909091,
+        "eos_stop_frac": 1.0,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.0,
+        "eos_sole_win_rate": 0.015384615384615385,
+        "eos_in_tie_rate": 0.4,
+        "eos_tie_selected_rate": 0.38461538461538464,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": " ad a",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": "aenc",
+            "stop": "eos"
+          },
+          {
+            "prompt": "blick",
+            "text": "a a",
+            "stop": "eos"
+          },
+          {
+            "prompt": "zorp",
+            "text": "nn acnsia",
+            "stop": "eos"
+          }
+        ],
+        "seed": 302,
+        "loss_first": 4.6722023742539545,
+        "loss_last": 2.7337960228323936
+      },
+      {
+        "tie_mode": "lowest_id",
+        "eos_id": 6,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.0,
+        "mean_len": 1.9090909090909092,
+        "zero_len_frac": 0.36363636363636365,
+        "any_tie_frac": 1.0,
+        "all_tie_frac": 0.5454545454545454,
+        "eos_stop_frac": 1.0,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.0,
+        "eos_sole_win_rate": 0.0,
+        "eos_in_tie_rate": 0.4375,
+        "eos_tie_selected_rate": 0.7857142857142857,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": "",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": "",
+            "stop": "eos"
+          },
+          {
+            "prompt": "blick",
+            "text": "r",
+            "stop": "eos"
+          },
+          {
+            "prompt": "zorp",
+            "text": "g gr ",
+            "stop": "eos"
+          }
+        ],
+        "seed": 303,
+        "loss_first": 4.348751723766327,
+        "loss_last": 2.8797506147197316
+      }
+    ],
+    "perm_random_tie": [
+      {
+        "tie_mode": "random_tie",
+        "eos_id": 37,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.045454545454545456,
+        "mean_len": 10.454545454545455,
+        "zero_len_frac": 0.09090909090909091,
+        "any_tie_frac": 0.8181818181818182,
+        "all_tie_frac": 0.0,
+        "eos_stop_frac": 0.8181818181818182,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.18181818181818182,
+        "eos_sole_win_rate": 0.024193548387096774,
+        "eos_in_tie_rate": 0.3870967741935484,
+        "eos_tie_selected_rate": 0.125,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": "d f",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": "t  sc   i e.esu .rui",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "blick",
+            "text": "efe t.ed.liseo lc  a",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "zorp",
+            "text": ". icl i itp r ta",
+            "stop": "eos"
+          }
+        ],
+        "seed": 301,
+        "loss_first": 4.305249920913151,
+        "loss_last": 2.6437681455697333
+      },
+      {
+        "tie_mode": "random_tie",
+        "eos_id": 30,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.08522727272727273,
+        "mean_len": 10.545454545454545,
+        "zero_len_frac": 0.0,
+        "any_tie_frac": 1.0,
+        "all_tie_frac": 0.0,
+        "eos_stop_frac": 0.6363636363636364,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.36363636363636365,
+        "eos_sole_win_rate": 0.016260162601626018,
+        "eos_in_tie_rate": 0.3170731707317073,
+        "eos_tie_selected_rate": 0.1282051282051282,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": " a. ire .il ee ss il",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "wug",
+            "text": ".",
+            "stop": "eos"
+          },
+          {
+            "prompt": "blick",
+            "text": "r oik alni s. si sii",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "zorp",
+            "text": ".e ",
+            "stop": "eos"
+          }
+        ],
+        "seed": 302,
+        "loss_first": 4.6722023742539545,
+        "loss_last": 2.7337960228323936
+      },
+      {
+        "tie_mode": "random_tie",
+        "eos_id": 6,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.15378787878787878,
+        "mean_len": 12.181818181818182,
+        "zero_len_frac": 0.0,
+        "any_tie_frac": 1.0,
+        "all_tie_frac": 0.09090909090909091,
+        "eos_stop_frac": 0.6363636363636364,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.36363636363636365,
+        "eos_sole_win_rate": 0.014184397163120567,
+        "eos_in_tie_rate": 0.3829787234042553,
+        "eos_tie_selected_rate": 0.09259259259259259,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": "fe  ",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": " t  tr.r i  gi a r g",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "blick",
+            "text": "asi s r l ri  f.o .",
+            "stop": "eos"
+          },
+          {
+            "prompt": "zorp",
+            "text": "ei .",
+            "stop": "eos"
+          }
+        ],
+        "seed": 303,
+        "loss_first": 4.348751723766327,
+        "loss_last": 2.8797506147197316
+      }
+    ],
+    "perm_ttfs_tie": [
+      {
+        "tie_mode": "ttfs_tie",
+        "eos_id": 37,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.025,
+        "mean_len": 8.0,
+        "zero_len_frac": 0.09090909090909091,
+        "any_tie_frac": 0.8181818181818182,
+        "all_tie_frac": 0.0,
+        "eos_stop_frac": 0.8181818181818182,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.18181818181818182,
+        "eos_sole_win_rate": 0.041237113402061855,
+        "eos_in_tie_rate": 0.422680412371134,
+        "eos_tie_selected_rate": 0.12195121951219512,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": "t rl isoe gi",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": ".. ru rs",
+            "stop": "eos"
+          },
+          {
+            "prompt": "blick",
+            "text": "etr",
+            "stop": "eos"
+          },
+          {
+            "prompt": "zorp",
+            "text": ".i it lge .r",
+            "stop": "eos"
+          }
+        ],
+        "seed": 301,
+        "loss_first": 4.305249920913151,
+        "loss_last": 2.6437681455697333
+      },
+      {
+        "tie_mode": "ttfs_tie",
+        "eos_id": 30,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.041666666666666664,
+        "mean_len": 14.272727272727273,
+        "zero_len_frac": 0.0,
+        "any_tie_frac": 1.0,
+        "all_tie_frac": 0.0,
+        "eos_stop_frac": 0.45454545454545453,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.5454545454545454,
+        "eos_sole_win_rate": 0.012345679012345678,
+        "eos_in_tie_rate": 0.3148148148148148,
+        "eos_tie_selected_rate": 0.058823529411764705,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": " a. ire ",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": "tetrs ai .i ue ",
+            "stop": "eos"
+          },
+          {
+            "prompt": "blick",
+            "text": "t ",
+            "stop": "eos"
+          },
+          {
+            "prompt": "zorp",
+            "text": "e.",
+            "stop": "eos"
+          }
+        ],
+        "seed": 302,
+        "loss_first": 4.6722023742539545,
+        "loss_last": 2.7337960228323936
+      },
+      {
+        "tie_mode": "ttfs_tie",
+        "eos_id": 6,
+        "seen_exact": 0.0,
+        "seen_char_acc": 0.07481060606060605,
+        "mean_len": 12.909090909090908,
+        "zero_len_frac": 0.18181818181818182,
+        "any_tie_frac": 1.0,
+        "all_tie_frac": 0.18181818181818182,
+        "eos_stop_frac": 0.6363636363636364,
+        "silent_stop_frac": 0.0,
+        "hard_cutoff_frac": 0.36363636363636365,
+        "eos_sole_win_rate": 0.020134228187919462,
+        "eos_in_tie_rate": 0.3691275167785235,
+        "eos_tie_selected_rate": 0.07272727272727272,
+        "ci_silence_pass_frac": 1.0,
+        "seen_samples": [
+          {
+            "prompt": "dax",
+            "text": "fo lg .i lg",
+            "stop": "eos"
+          },
+          {
+            "prompt": "wug",
+            "text": "sr si.g.ux rp gis to",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "blick",
+            "text": "iso .gil ir",
+            "stop": "eos"
+          },
+          {
+            "prompt": "zorp",
+            "text": "gsep itsreoic eo o r",
+            "stop": "hard_cutoff"
+          }
+        ],
+        "seed": 303,
+        "loss_first": 4.348751723766327,
+        "loss_last": 2.8797506147197316
+      }
+    ]
+  }
+}

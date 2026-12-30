@@ -17,4 +17,8 @@
 | Bio 0.4.1 `M0` | 单路径 `spike_hist`、E/I 比例配对消融、AST 反作弊、43/43 单测 | Gemini Neon | ✅ 已推送 (`5c78e1d`) |
 | Bio 0.4.1 `M1` | e-prop 五组消融 + 6 因果消融（含 `v1_untuned` 与 `v2_tuned`） | Gemini Neon | ✅ 已推送 (`6736fa9`) |
 | Bio 0.4.1 `M2` | 自主 PBWM 四组消融 + 线索翻转反事实（保留 `v1`/`v2` 失败） | Gemini Neon | ❌ 未通过（`7301633` 策略坍缩） |
-| Bio 0.4.1 `M3` | 纯放电自回归英文生成 4 列指标 + `theta=1e6` CI 审计与 `BIO-0028` | Gemini Neon | ⚠️ 序列未通过（CI 审计 100%，待审） |
+| Bio 0.4.1 `M3` | 纯放电自回归英文生成 4 列指标 + `theta=1e6` CI 审计与 `BIO-0028` | Gemini Neon | ✅ 已审阅 (`a8117ab` / `BIO-0029`) |
+| Bio 0.4.2 `P0-1` | `bio042/` 核心 (`56/56` 单测) + 同快照 `<EOS>` 编号偏置 6 组配对对照 | Gemini Neon | ✅ 完成（证实 `tie_sel 1.000→0.098`） |
+| Bio 0.4.2 `P0-3` | 群体编码 `k∈{1,4,8}` × WTA × 输出稳态（等预算 + 扩容诊断） | Gemini Neon | 🔄 `cuda:0` 运行中 |
+| Bio 0.4.2 `P0-2` | 修复 on-policy 4 动作 PBWM + 低维瓶颈 + TD-critic（独立 `shuffle_rng`） | Gemini Neon | 🔄 `cuda:1` 运行中 |
+| Bio 0.4.2 `P0-4 / P0-5` | `M1` 均衡/泛化/真生长消融 + 英文 L1–L7 渐进训练与 `BIO-0030` | Gemini Neon | ⏳ 待 `P0-3` 完成后启动 |
