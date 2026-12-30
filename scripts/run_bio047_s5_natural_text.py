@@ -130,11 +130,14 @@ def _eval_sherlock_2x2(
 
     # Keep r_bar_fast aligned with trained Alice r_bar
     net.r_bar_fast.copy_(net.r_bar)
+    base_scope = str(net.cfg.fast_hebbian_scope)
     base_snap = net.snapshot_full_state()
 
     for fh_on in (False, True):
         for cont in (False, True):
             key = f"fast_{'ON' if fh_on else 'OFF'}__state_{'continuous' if cont else 'reset'}"
+            if net.cfg.fast_hebbian_scope != base_scope:
+                net.set_fast_hebbian_mode("off", scope=base_scope)
             net.restore_full_state(base_snap)
             if fh_on:
                 net.set_fast_hebbian_mode("delayed", scope="ctx_rec_plus_c2o", write_phase="input_only")
@@ -157,6 +160,8 @@ def _eval_sherlock_2x2(
                 "w_long_drift_l2": w_drift,
                 "fast_write_count": int(r2["fast_write_count"]),  # type: ignore[arg-type]
             }
+    if net.cfg.fast_hebbian_scope != base_scope:
+        net.set_fast_hebbian_mode("off", scope=base_scope)
     net.restore_full_state(base_snap)
     return out
 
@@ -247,10 +252,24 @@ def main() -> None:
     print("Alice-train-only n-gram baselines:", json.dumps({k: {m: round(v["bpc"], 4) for m, v in d.items()} for k, d in baselines.items()}), flush=True)
 
     t0 = time.time()
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     rows: list[dict[str, object]] = []
     for arm in args.arms:
         for seed in args.seeds:
             rows.append(run_arm_seed(arm, seed, args.device, corpora, t_frame=args.t_frame, n_passes=args.n_passes))
+            # Save partial progress after every completed seed
+            partial = {
+                "corpus_lens": {k: len(v) for k, v in corpora.items()},
+                "baseline_fit_split": "alice_train_ONLY",
+                "ngram_baselines": baselines,
+                "seeds": args.seeds,
+                "arms": args.arms,
+                "elapsed_sec": float(time.time() - t0),
+                "rows": rows,
+                "complete": False,
+            }
+            out_path.write_text(json.dumps(partial, indent=2), encoding="utf-8")
 
     summary: dict[str, object] = {}
     for arm in args.arms:
