@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.7 — SynapGenesis (2026-12-30) — `BIO-0047` / `BIO-D26` 整章跌破 4.0 BPC、跨书 *Sherlock* 迁移与 Fast Hebbian 全面因果审计
+- 新增隔离包 `src/synapflow_bio/bio047/`（同步/延迟 Fast Hebbian Binding，`mask_c2o=24,240` / `ctx_rec_plus_c2o=42,472` 独立账本、Dale 符号与 `W_long` 冻结不可变、零目标注入；严格四集合互斥睡眠 CI 校验与 `k=1/3/6` 吸引子链；真实动力学 `P_ctx` 状态交换；余弦学习率衰减与整章评测辅助）；全量 **`pytest 89/89 passed`**，零语料入库。
+- **Stage 5 3 种子整章 *Alice* + *Sherlock Holmes* (`#1661`) `2×2` 跨书迁移**：`cosine_lr` 均值达 **`val_full=3.9861 BPC`（完整第 XI 章首次跌破 `4.0`，`-0.487` vs `unigram`）**、`held_full=4.0434`、跨书 *Sherlock* `95,177` 字符（冻结 `W_long` `drift=0.0`）达 **`4.2259 BPC`**（`-0.220` vs *Alice*-train `unigram`，`-0.089` vs `const_low_lr`）；`region_adapt_cosine` 获最低在线加权 `3.9768 BPC`。
+- **Stage 3 `[701..710]` 严格配对与 `[501..510]` 历史复测**：`fast_hebbian_only` 将全新 `[701..710]` `Level_C` 从 `0.150 (0/10)` 拉升至 **`0.400 (3/10)`**、`Level_D_bal` 从 `0.100` 拉升至 **`0.250`**；历史 `[501..510]` `Level_C` 达 **`0.650 (4/10, s=506 unseen=1.00)`**。因果消融 `disable_fast_exact` 不降反平/略升，**诚实定位增益源于训练期 `W_long` 脚手架效应**。
+- **Stage 2B 分叉点诊断与真实因果 `P_ctx` 状态交换**：`fast_hebbian_only` 在 `Level_D_diag` 与 `Level_D_bal` 均胜 `preT_no_wm`（`+5 pp`, `cmw +0.15`, `swap_flip +0.05`，打破 `blue 11/20→2/20` 坍缩）；`scheduled_rollout_only` 与 `combined` 均退化（`0.10–0.15`）。
+- **Stage 2A 200 场景即时绑定（诚实未通过）**：零样本与课程后 `eta_h ∈ {0.45, 2.0, 5.0}`（130 组 / 26,000 场景）全臂 `2AFC=0.491–0.511`，排除步长过小假设，定位为前/后突触内容与角色对齐瓶颈。
+- **Stage 1/4 严格四集合互斥睡眠 + `k=1/3/6`（诚实未通过）**：`no_replay` `0.56→0.16→0.00`；`cued_k1/k3/k6` 全部 `p3=0.00` 且错误轨迹率从 `0.043 → 0.283 → 0.660`；`raw_text_replay` 保持 `p3=0.40` 但覆盖清空 `SET_ADDED=0.00`。提交 **`BIO-0048`**。
+
 ## v0.4.6 — SynapGenesis (2026-12-30) — `BIO-0043` / `BIO-D24` 四实体突破、区域自适应兴奋性与 *Alice* 自然文本双遍通读
 - 新增隔离包 `src/synapflow_bio/bio046/`（`P_ep` 全零硬拒写与 `<90%` 无效守卫、解耦 `2×2` WM 策略×内容、可学习残差 `α_wm` 局部敏感度近似与 `zero_evolving` 对照、`region_adaptive` 慢速兴奋性 `b_R` 与 `theta` 正交开关、BPC / n-gram 基线与紧凑检查点）；消除每 tick 9 处 CUDA `.item()` 阻塞（提速 `1.35×`）；全量 **`pytest 82/82 passed`**。
 - **Stage 1B（20 种子历史配对 `[401..410]+[301..310]`）**：`pre_centered_elig` 单因素将 `Level_D_diagnostic` 从 **`0/80 (0.000, tf=0.679)` → `23/80 (0.288, tf=0.907)`**，`Level_B` 升至 **`0.775 (11/20)`**，`Level_C` 升至 **`0.500 (5/20)`**；同快照 `preT_soft_wm` 首次在全部 4 等级优于推理期 `disable_wm`（`+7.5 ~ +20.0 pp`）。

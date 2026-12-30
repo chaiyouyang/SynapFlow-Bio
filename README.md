@@ -4,24 +4,23 @@
 
 SynapFlow Bio 是一个从零训练的循环脉冲神经网络研究项目。我们将底层仿生学习算法命名为 **SynapGenesis（突触创生）**。研究的核心问题是，网络能否通过局部突触更新学会预测英文字符，在干扰中保留信息，并用自身的放电活动生成新序列？
 
-**当前进度 · Bio 0.4.6 · SynapGenesis · S 级**　[Bio 0.4.6 数据](results/bio_0.4.6/) · [算法实现](src/synapflow_bio/bio046/substrate.py) · [复现 Bio 0.4.6](#复现-bio-046) · [研发日志](collaboration/PROGRESS.md)
+**当前进度 · Bio 0.4.7 · SynapGenesis · S 级**　[Bio 0.4.7 数据](results/bio_0.4.7/) · [算法实现](src/synapflow_bio/bio047/substrate.py) · [复现 Bio 0.4.7](#复现-bio-047) · [研发日志](collaboration/PROGRESS.md)
 
-> **Bio 0.4.6 最新突破（`pytest 82/82 passed`，严格 `4,096 / 131,072`、零预训练 / 零 Transformer / 零 BPTT）**：
-> - **四实体突破与全新独立 `[501..510]` 验收**：开启 `pre_centered_elig` 在历史 20 种子将 `Level_D_diagnostic` 从 `0/80 → 23/80 (0.288, tf=0.907)`，`Level_B` 飙升 `+50 pp` 至 **`0.775 (11/20)`**；全新未触碰 `[501..510]` 达成 **`Level_A=0.950 (9/10)`、`Level_C=0.550 (4/10)`、`Level_D=0.300 (12/40, seed=509 命中 3/4)`**，并**首次精确生成 13–15 字符 `"and"` 组合句**（`seen_and_exact=0.050, tf=0.835`）。
-> - **独立自然英文文本 *Alice's Adventures in Wonderland*（`T0–T5`，零语料入库）**：低学习率（`0.05/0.010`）下连续阅读整本小说双遍（`241,970` 字符，**峰值显存 `26.6 MiB`**），在线达 **`3.897 BPC (28.1%)`**、未见 Ch.11 **`val=3.980`**、未见 Ch.12 **`held=4.144`**（领先 `unigram 4.486` 达 **`-0.342 BPC`**），短提示涌现 `'Alice '→'the locked'`。
-> - **`P_ep` 静默修复与区域自适应兴奋性 `b_R`**：纯自然传播 `ep_L4_lowbg_006` 获 `cov=1.00, rank=18.32, LOO=94.0%`；`region_adaptive` 自主将 `b_ep` 升至 `0.133`（`ep_nz 0.534→0.977`）；`global_zero__theta_OFF tf4=0.893`。
-> - **诚实未通过项**：`gap=16` 长延迟 WM 与冻结权重即时绑定（`0.417–0.483`）未突破；四槽功能独立性未成立（`comp_write MI=0.779≈rand=0.779`）；门禁后单帧睡眠仍为 `p3=0.00`（需升级为多步时序回放）。
+> **Bio 0.4.7 最新突破（`pytest 89/89 passed`，基础预算 `4,096 / 131,072`、快权重独立账本 `24,240`/`42,472`、零预训练 / 零 Transformer / 零 BPTT / 零语料入库）**：
+> - **整章未见小说首次跌破 `4.0 BPC` + *Sherlock Holmes* 跨书迁移（3 种子 `601–603`）**：仅通过余弦学习率衰减，`cosine_lr` 在**完整未见 *Alice* Ch.XI (`10,317` 字)** 均值达 **`3.9861 BPC`（`-0.487` vs `unigram 4.4731`）**、Ch.XII (`11,559` 字) **`4.0434 BPC`**；冻结 `W_long` 零样本迁移至完全不同作者的 *Sherlock Holmes* (`#1661` Ch.1+2 **`95,177` 字**) 达 **`4.2259 BPC`（`-0.220` vs *Alice*-train `unigram`）**。
+> - **全新 `[701..710]` 配对与历史 `[501..510]` 复测**：`fast_hebbian_only` 将 `[701..710]` `Level_C` 从 `0.150 (0/10)` 提至 **`0.400 (3/10)`**、`Level_D_bal` 从 `0.100` 提至 **`0.250`**；历史 `[501..510]` `Level_C` 达 **`0.650 (4/10, s=506 unseen=1.00)`**。因果消融（`disable_fast_exact`）诚实定位增益来自训练期 `W_long` 脚手架效应而非测试期快记忆读取。
+> - **诚实未通过项**：200 场景即时知识绑定 `eta_h ∈ {0.45, 2.0, 5.0}` 全平躺 `2AFC=0.491–0.511`（定位内容对齐瓶颈）；严格四集合互斥 `k=1/3/6` 吸引子链睡眠全 `p3=0.00` 且错误轨迹率随 `k` 升至 `0.660`；`Scheduled Local Rollout` 退化；`AND held=0.000`。
 
 ## 研究进度
 
 | 阶段 | 需要回答的问题 | 公开进度 |
 |---|---|---|
-| **Bio 0.4.6 `S1/S5`** | `pre_centered_elig` 能否突破 4 实体与 `"and"` 组合？ | ✅ **重大突破**（`[501..510] A=95%, C=55%, D=30%`, 首次精确 `"and"`） |
-| **Bio 0.4.6 自然文本** | 4,096 神经元能否从整本真实英文小说自主学习规律？ | ✅ **重大突破**（*Alice* `T5`: `online=3.897, val=3.980, held=4.144 BPC`） |
-| **Bio 0.4.6 `S2/S3/S4`** | `2×2` WM / `α_wm`、`P_ep` 静默修复与 `b_R × theta`？ | ✅ **诊断闭环**（`ep_L4 LOO=94%`, `b_R ep_nz=0.977`, 单帧睡眠未通过） |
-| **Bio 0.4.5 `S1–S5`** | 零背景相变、软泄漏门控与双队列 20 种子（`seed=407` 里程碑） | ✅ 已归档（`BIO-0041`, `85/100`） |
-| **Bio 0.4.4 `P0-1..6`** | 64 模板零重叠探针、等预算重组与 `bg_drive=0.0` 初次发现 | ✅ 已归档（`BIO-0036` / `BIO-0037` 审计修正已并入 0.4.5） |
-| **Bio 0.4.1–0.4.3** | 单路径延迟、E/I 校准、`<EOS>` 偏置、`k=8` 群体编码与连续 `L1–L5` | ✅ 已归档 |
+| **Bio 0.4.7 自然文本** | 整章未见小说能否 `<4.0`？跨书 *Sherlock* 能否迁移？ | ✅ **突破**（`Ch.XI=3.9861`, `Ch.XII=4.0434`, *Sherlock* `4.2259`） |
+| **Bio 0.4.7 `S2B/S3`** | Fast Hebbian 与 Rollout 能否提升 `Level C/D`？ | 🟡 **部分突破**（`[701..710] C 15%→40%`, `[501..510] C=65%`, 训练期脚手架） |
+| **Bio 0.4.7 `S2A`** | 零目标注入纯脉冲 Hebbian 能否做 2AFC 即时绑定？ | 🔴 **未通过**（`eta_h=0.45/2/5` 全 `2AFC=0.49–0.51`） |
+| **Bio 0.4.7 `S1/S4`** | 严格四集合互斥下 `k=1/3/6` 睡眠能否抗遗忘？ | 🔴 **未通过**（全 `p3=0.00`, `k=6 ft=0.660`） |
+| **Bio 0.4.6 `S1/S5`** | `pre_centered_elig` 能否突破 4 实体与 `"and"` 组合？ | ✅ 已归档（`[501..510] A=95%, C=55%, D=30%`, `BIO-0045` `88/100`） |
+| **Bio 0.4.1–0.4.5** | 单路径延迟、E/I 校准、`<EOS>`、`k=8`、`bg=0.0` 与 `seed=407` | ✅ 已归档 |
 
 S 级固定使用 **4,096 个神经元、131,072 条初始突触**。当前优先验证学习机制，暂停扩容和旧版 U3/U4 对话评测。动态生长、长期记忆以及在线运行时的异步巩固仍是后续研究目标。
 
@@ -100,6 +99,20 @@ M1 需要区分以下五组，尤其要比较完整训练与只训练输出层�
 - **`P0-3` 5 组严格生长对照**（[`19061ca`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/19061cacab2b83846258c64a8e81cc5ff1609ca9)，5 种子）：`A_fixed_131k=0.567±0.131`、`B_fixed_133.76k=0.608±0.097`、`C_random=0.625±0.087`、`D_supervised=0.692±0.111`、`E_autonomous=0.608±0.042`（零目标标签，方差减半但均值持平 `B`）。
 - **`P0-4` `2×2` 成熟保护 × 回放**（[`e5afee3`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/e5afee381c4c0236e7debc08165a801e6f64e98f)，5 种子）：`replay_only` `anchor=0.94→0.94→0.94, upd_new=1.00→0.94, old_answer_residual=0.00`；`protect_only` 单用 `anchor_p2=0.02` 且略降新知识获取率（`0.78` vs `none=1.00`）。
 - **`P0-5/P0-6` 10 配对种子单网连续学习**（[p05_continual_results.json](results/bio_0.4.3/p05_continual_results.json)）：同一持续网络 `CONT L1–L5`（`ab → abc → cat → cats → a cat`）达成 **`10/10 (100.0%, tie=0.000)`**；`INDP L6`（`a cat →  is red.`）达成 **`2/10 (20.0%, pfx=4.5±3.0/8.0)`**（`301`/`310` 精确命中，另 `306` 输出 `' is red. red.'`）；`CONT L6` 与 `L7` 仍为 `0/10`。
+
+## 复现 Bio 0.4.7
+
+```bash
+python -m pytest -q   # 89 passed（含四集合互斥 CI 守卫、mask_c2o=24,240、Dale/冻结、因果 P_ctx 状态交换与 2AFC 核查）
+
+python scripts/run_bio047_s1_s4_sleep.py --device cuda:1 --seeds 201 202 203 204 205
+python scripts/run_bio047_s2_fast_binding.py --device cuda:0 --regime both --seeds 201 202 203 204 205
+python scripts/run_bio047_s2_etah_sweep.py --device cuda:0 --eta-hs 2.0 5.0 --seeds 201 202 203 204 205
+python scripts/run_bio047_s2_bifurcation.py --device cuda:1 --seeds 201 202 203 204 205
+python scripts/run_bio047_s3_final.py --device cuda:0 --fast-mode delayed --fast-scope ctx_rec_plus_c2o --seeds 701 702 703 704 705 706 707 708 709 710
+# 公版小说 alice_*.txt 与 sherlock_ch1/2.txt 需先放入 /data/synapflow-bio/corpora/（严禁提交至 Git）
+python scripts/run_bio047_s5_natural_text.py --device cuda:1 --arms const_low_lr cosine_lr region_adapt_cosine --seeds 601 602 603
+```
 
 ## 复现 Bio 0.4.6
 

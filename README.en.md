@@ -4,24 +4,23 @@
 
 SynapFlow Bio is a recurrent spiking neural network trained from scratch. We call its learning algorithm **SynapGenesis**. Our research asks whether local synaptic updates can teach the network to predict English characters, retain information through distractions, and generate new sequences from its own spikes.
 
-**Bio 0.4.6 · SynapGenesis · Scale S** · [Bio 0.4.6 Data](results/bio_0.4.6/) · [Implementation](src/synapflow_bio/bio046/substrate.py) · [Reproduce Bio 0.4.6](#reproduce-bio-046) · [Development log](collaboration/PROGRESS.md)
+**Bio 0.4.7 · SynapGenesis · Scale S** · [Bio 0.4.7 Data](results/bio_0.4.7/) · [Implementation](src/synapflow_bio/bio047/substrate.py) · [Reproduce Bio 0.4.7](#reproduce-bio-047) · [Development log](collaboration/PROGRESS.md)
 
-> **Bio 0.4.6 breakthroughs (`pytest 82/82 passed`, strict `4,096 / 131,072`, zero pretrained / Transformer / BPTT)**:
-> - **4-entity breakthrough & brand-new `[501..510]` cohort**: Enabling `pre_centered_elig` alone lifted `Level_D_diagnostic` from `0/80 → 23/80 (0.288, tf=0.907)` and `Level_B` to **`0.775 (11/20)`** across 20 historical seeds. Brand-new untouched `[501..510]` reached **`Level_A=0.950 (9/10)`, `Level_C=0.550 (4/10)`, `Level_D=0.300 (12/40, seed=509 3/4)`**, and achieved the **first-ever exact 13–15 char `"and"` composition sentences** (`seen_and_exact=0.050, tf=0.835`).
-> - **Natural Text *Alice's Adventures in Wonderland* (`T0–T5`, corpus strictly outside git)**: With lower LR (`0.05/0.010`), 2 full passes (`241,970` chars, **peak VRAM `26.6 MiB`**) reached **`online=3.897 BPC (28.1%)`**, unseen Ch.11 **`val=3.980`**, unseen Ch.12 **`held=4.144`** (**`-0.342 BPC` below unigram `4.486`**), and emergent `'Alice '→'the locked'`.
-> - **`P_ep` silence solved & region-adaptive `b_R`**: Pure natural propagation `ep_L4_lowbg_006` achieved `cov=1.00, rank=18.32, LOO=94.0%` (`same_last_cos=0.533` vs direct shortcut `0.801`); `region_adaptive` autonomously raised `b_ep=0.133` (`ep_nz 0.534→0.977`).
-> - **Honest unsolved items**: `gap=16` WM and frozen-weight fast binding (`0.417–0.483`) remain unsolved; 4-slot functional specialization failed (`comp_write MI=0.779≈rand=0.779`); gated single-frame sleep stayed at `p3=0.00`.
+> **Bio 0.4.7 highlights (`pytest 89/89 passed`, base `4,096 / 131,072`, separate fast-weight ledger `24,240`/`42,472`, zero pretrained / Transformer / BPTT / corpus in git)**:
+> - **Full unseen novel chapter breaks `4.0 BPC` + cross-book *Sherlock Holmes* transfer (3 seeds `601–603`)**: Pure `cosine_lr` decay lowered the 3-seed mean on **full unseen *Alice* Ch. XI (`10,317` chars)** to **`3.9861 BPC` (`-0.487` vs `unigram 4.4731`)** and Ch. XII (`11,559` chars) to **`4.0434 BPC`**. Under frozen `W_long` (`drift=0.0`), zero-shot transfer to **full *Sherlock Holmes* (`#1661` Ch. 1+2, `95,177` chars)** reached **`4.2259 BPC` (`-0.220` vs *Alice*-train `unigram`)**.
+> - **Brand-new `[701..710]` paired & historical `[501..510]` verification**: `fast_hebbian_only` lifted `[701..710]` `Level_C` from `0.150 (0/10) → 0.400 (3/10)` and `Level_D_bal` from `0.100 → 0.250`; historical `[501..510]` `Level_C` reached **`0.650 (4/10, s=506 unseen=1.00)`**. Causal ablation (`disable_fast_exact`) honestly attributes these gains to **training-time `W_long` scaffolding**, not test-time fast recall.
+> - **Honest unsolved items**: 200-scenario fast binding stayed flat at `2AFC=0.491–0.511` across `eta_h ∈ {0.45, 2.0, 5.0}` (content-alignment bottleneck); strict 4-set disjoint `k=1/3/6` attractor-chain sleep stayed at `p3=0.00` while `false_traj_rate` rose to `0.660`; `Scheduled Local Rollout` regressed; `AND held=0.000`.
 
 ## Research progress
 
 | Stage | Research question | Current evidence |
 |---|---|---|
-| **Bio 0.4.6 `S1/S5`** | Can `pre_centered_elig` unlock 4-entity & `"and"` generation? | ✅ **Breakthrough** (`[501..510] A=95%, C=55%, D=30%`, first exact `"and"`) |
-| **Bio 0.4.6 Natural Text** | Can 4,096 neurons learn from a full real English novel? | ✅ **Breakthrough** (*Alice* `T5`: `online=3.897, val=3.980, held=4.144 BPC`) |
-| **Bio 0.4.6 `S2/S3/S4`** | `2×2` WM / `α_wm`, `P_ep` silence repair & `b_R × theta`? | ✅ **Diagnosed** (`ep_L4 LOO=94%`, `b_R ep_nz=0.977`, single-frame sleep fail) |
-| **Bio 0.4.5 `S1–S5`** | Zero-bg transition, soft-leak WM & 20-seed `seed=407` milestone | ✅ Archived (`BIO-0041`, `85/100`) |
-| **Bio 0.4.4 `P0-1..6`** | 64-template probe, fixed-budget rewiring & `bg_drive=0.0` discovery | ✅ Archived (`BIO-0036` / `BIO-0037` audit fixes folded into 0.4.5) |
-| **Bio 0.4.1–0.4.3** | Single-path delay, E/I balance, `<EOS>` bias, `k=8` pop coding, `L1–L5` | ✅ Archived |
+| **Bio 0.4.7 Natural Text** | Can a full unseen chapter break `4.0`? Does it transfer to *Sherlock*? | ✅ **Breakthrough** (`Ch.XI=3.9861`, `Ch.XII=4.0434`, *Sherlock* `4.2259`) |
+| **Bio 0.4.7 `S2B/S3`** | Do Fast Hebbian & Rollout improve `Level C/D`? | 🟡 **Partial** (`[701..710] C 15%→40%`, `[501..510] C=65%`, train scaffolding) |
+| **Bio 0.4.7 `S2A`** | Can zero-target Hebbian solve 2AFC fast binding? | 🔴 **Failed** (`eta_h=0.45/2/5` all `2AFC=0.49–0.51`) |
+| **Bio 0.4.7 `S1/S4`** | Does `k=1/3/6` sleep retain disjoint anchors? | 🔴 **Failed** (`p3=0.00`, `k=6 ft=0.660`) |
+| **Bio 0.4.6 `S1/S5`** | Can `pre_centered_elig` unlock 4-entity & `"and"` generation? | ✅ Archived (`[501..510] A=95%, C=55%, D=30%`, `BIO-0045` `88/100`) |
+| **Bio 0.4.1–0.4.5** | Single-path delay, E/I balance, `<EOS>`, `k=8`, `bg=0.0`, `seed=407` | ✅ Archived |
 
 Scale S starts with **4,096 neurons and 131,072 synapses**. Scaling and the earlier U3/U4 dialogue tests are on hold while we evaluate learning. Structural growth, long-term memory, and asynchronous consolidation during online operation remain research goals.
 
@@ -100,6 +99,20 @@ With the 80/20 split, calibration and an inhibitory gain of 1.0 reduced overlap.
 - **`P0-3` 5-group growth control** ([`19061ca`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/19061cacab2b83846258c64a8e81cc5ff1609ca9), 5 seeds): `A_fixed_131k=0.567±0.131`, `B_fixed_133.76k=0.608±0.097`, `C_random=0.625±0.087`, `D_supervised=0.692±0.111`, `E_autonomous=0.608±0.042` (zero target label; halves variance, ties `B` mean).
 - **`P0-4` 2×2 mature freezing × replay** ([`e5afee3`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/e5afee381c4c0236e7debc08165a801e6f64e98f), 5 seeds): `replay_only` gave `anchor=0.94→0.94→0.94, upd_new=1.00→0.94, old_answer_residual=0.00`; `protect_only` alone gave `anchor_p2=0.02` and reduced new-fact plasticity (`0.78` vs `none=1.00`).
 - **`P0-5/P0-6` 10-seed continual single-network study** ([p05_continual_results.json](results/bio_0.4.3/p05_continual_results.json)): one persistent network (`CONT`) achieved **`10/10 (100.0%, tie=0.000)` on `L1–L5`** (`ab → abc → cat → cats → a cat`); `INDP L6` (`a cat →  is red.`) reached **`2/10 (20.0%, pfx=4.5±3.0/8.0)`** (`301`/`310` exact, `306` `' is red. red.'`); `CONT L6` and `L7` remained `0/10`.
+
+## Reproduce Bio 0.4.7
+
+```bash
+python -m pytest -q   # 89 passed (4-set disjointness CI, mask_c2o=24,240, Dale/frozen, causal P_ctx swap, 2AFC)
+
+python scripts/run_bio047_s1_s4_sleep.py --device cuda:1 --seeds 201 202 203 204 205
+python scripts/run_bio047_s2_fast_binding.py --device cuda:0 --regime both --seeds 201 202 203 204 205
+python scripts/run_bio047_s2_etah_sweep.py --device cuda:0 --eta-hs 2.0 5.0 --seeds 201 202 203 204 205
+python scripts/run_bio047_s2_bifurcation.py --device cuda:1 --seeds 201 202 203 204 205
+python scripts/run_bio047_s3_final.py --device cuda:0 --fast-mode delayed --fast-scope ctx_rec_plus_c2o --seeds 701 702 703 704 705 706 707 708 709 710
+# Place public-domain alice_*.txt & sherlock_ch1/2.txt in /data/synapflow-bio/corpora/ (never commit text to git)
+python scripts/run_bio047_s5_natural_text.py --device cuda:1 --arms const_low_lr cosine_lr region_adapt_cosine --seeds 601 602 603
+```
 
 ## Reproduce Bio 0.4.6
 

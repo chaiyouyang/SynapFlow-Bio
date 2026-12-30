@@ -1,0 +1,984 @@
+{
+  "corpus_lens": {
+    "alice_train": 120985,
+    "alice_val": 10317,
+    "alice_heldout": 11559,
+    "sherlock_ch1": 46139,
+    "sherlock_ch2": 49038
+  },
+  "baseline_fit_split": "alice_train_ONLY",
+  "ngram_baselines": {
+    "alice_val": {
+      "unigram": {
+        "bpc": 4.473072886537439,
+        "acc": 0.1819327323834448
+      },
+      "bigram": {
+        "bpc": 3.4273376946106584,
+        "acc": 0.3223148507173323
+      },
+      "trigram": {
+        "bpc": 2.8387403323744973,
+        "acc": 0.46534173533688805
+      }
+    },
+    "alice_heldout": {
+      "unigram": {
+        "bpc": 4.474049657520973,
+        "acc": 0.18202266632061598
+      },
+      "bigram": {
+        "bpc": 3.4614731890377564,
+        "acc": 0.31484685931822115
+      },
+      "trigram": {
+        "bpc": 2.9036596344286854,
+        "acc": 0.4489919529289608
+      }
+    },
+    "sherlock_ch1": {
+      "unigram": {
+        "bpc": 4.441467274684553,
+        "acc": 0.1847677669650404
+      },
+      "bigram": {
+        "bpc": 3.5996461505699626,
+        "acc": 0.27786206597598506
+      },
+      "trigram": {
+        "bpc": 3.261804558243592,
+        "acc": 0.3767041636864122
+      }
+    },
+    "sherlock_ch2": {
+      "unigram": {
+        "bpc": 4.449146823328269,
+        "acc": 0.1857335127860027
+      },
+      "bigram": {
+        "bpc": 3.6087394621854045,
+        "acc": 0.2766482452026021
+      },
+      "trigram": {
+        "bpc": 3.2367969370645127,
+        "acc": 0.3820254506892895
+      }
+    }
+  },
+  "seeds": [
+    601,
+    602,
+    603
+  ],
+  "arms": [
+    "region_adapt_cosine"
+  ],
+  "elapsed_sec": 10394.559606075287,
+  "summary": {
+    "region_adapt_cosine": {
+      "n_seeds": 3,
+      "p2_online_weighted_bpc_mean": 3.9768366428702002,
+      "p2_online_weighted_bpc_ci95": [
+        3.9504331948136024,
+        4.003944522382498
+      ],
+      "p2_window_min_bpc_mean": 3.6836566844422247,
+      "p2_alice_val_frozen_full_bpc_mean": 4.007998813023586,
+      "p2_alice_heldout_frozen_full_bpc_mean": 4.0514027282141765,
+      "p2_alice_heldout_frozen_full_bpc_ci95": [
+        4.008001361408323,
+        4.098047608579682
+      ],
+      "sherlock_2x2": {
+        "fast_OFF__state_reset": 4.237592095770014,
+        "fast_OFF__state_continuous": 4.237751907783306,
+        "fast_ON__state_reset": 4.254875443437503,
+        "fast_ON__state_continuous": 4.255177369691146
+      }
+    }
+  },
+  "rows": [
+    {
+      "arm": "region_adapt_cosine",
+      "seed": 601,
+      "t_frame": 8,
+      "n_passes": 2,
+      "elapsed_sec": 3552.7435541152954,
+      "peak_vram_bytes": 27531776,
+      "passes": [
+        {
+          "n_chars": 120984,
+          "full_pass_weighted_online_bpc": 4.128563909534399,
+          "full_pass_weighted_online_acc": 0.24766911327117636,
+          "short_window_min_bpc": 3.7363624650906138,
+          "short_window_max_bpc": 5.542059678627374,
+          "segments": [
+            {
+              "start": 0,
+              "end": 20000,
+              "bpc": 4.522660434350756,
+              "acc": 0.19785
+            },
+            {
+              "start": 20000,
+              "end": 40000,
+              "bpc": 4.194389060129831,
+              "acc": 0.23625
+            },
+            {
+              "start": 40000,
+              "end": 60000,
+              "bpc": 4.08058614240623,
+              "acc": 0.25085
+            },
+            {
+              "start": 60000,
+              "end": 80000,
+              "bpc": 3.9913382510576767,
+              "acc": 0.2641
+            },
+            {
+              "start": 80000,
+              "end": 100000,
+              "bpc": 3.987360417454726,
+              "acc": 0.2715
+            },
+            {
+              "start": 100000,
+              "end": 120000,
+              "bpc": 3.984549269251932,
+              "acc": 0.26665
+            },
+            {
+              "start": 120000,
+              "end": 120984,
+              "bpc": 4.34197615659451,
+              "acc": 0.22357723577235772
+            }
+          ],
+          "region_diag": {
+            "P_ctx_fast": {
+              "firing_rate": 0.021643968299031258,
+              "r_bar": 0.03362782299518585,
+              "silent_frac": 0.8618677258491516,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.02500000037252903
+            },
+            "P_ctx_slow": {
+              "firing_rate": 0.015564202331006527,
+              "r_bar": 0.02661830186843872,
+              "silent_frac": 0.887159526348114,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.019999999552965164
+            },
+            "P_wm": {
+              "firing_rate": 0.025390625,
+              "r_bar": 0.0386771485209465,
+              "silent_frac": 0.826171875,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.029999999329447746
+            },
+            "P_ep": {
+              "firing_rate": 0.025146484375,
+              "r_bar": 0.035729654133319855,
+              "silent_frac": 0.82421875,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.029999999329447746
+            },
+            "P_char_out": {
+              "firing_rate": 0.028774751350283623,
+              "r_bar": 0.03357503563165665,
+              "silent_frac": 0.7957920432090759,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.03999999910593033
+            }
+          },
+          "alice_val_frozen_full": {
+            "n_chars": 10316,
+            "bpc": 4.059144283944216,
+            "acc": 0.2653160139588988,
+            "window_min_bpc": 3.9315363402054873
+          },
+          "alice_heldout_frozen_full": {
+            "n_chars": 11558,
+            "bpc": 4.101972710675636,
+            "acc": 0.2651842879390898,
+            "window_min_bpc": 3.964837772555155
+          }
+        },
+        {
+          "n_chars": 120984,
+          "full_pass_weighted_online_bpc": 3.9504331948136024,
+          "full_pass_weighted_online_acc": 0.26834953382265425,
+          "short_window_min_bpc": 3.655679996579286,
+          "short_window_max_bpc": 4.322898561551521,
+          "segments": [
+            {
+              "start": 0,
+              "end": 20000,
+              "bpc": 4.002379993035745,
+              "acc": 0.25835
+            },
+            {
+              "start": 20000,
+              "end": 40000,
+              "bpc": 4.000178635274452,
+              "acc": 0.2649
+            },
+            {
+              "start": 40000,
+              "end": 60000,
+              "bpc": 3.925613378338147,
+              "acc": 0.2682
+            },
+            {
+              "start": 60000,
+              "end": 80000,
+              "bpc": 3.8996387657202787,
+              "acc": 0.27245
+            },
+            {
+              "start": 80000,
+              "end": 100000,
+              "bpc": 3.9330662816565156,
+              "acc": 0.27605
+            },
+            {
+              "start": 100000,
+              "end": 120000,
+              "bpc": 3.921308070317425,
+              "acc": 0.27285
+            },
+            {
+              "start": 120000,
+              "end": 120984,
+              "bpc": 4.365352799266284,
+              "acc": 0.21341463414634146
+            }
+          ],
+          "region_diag": {
+            "P_ctx_fast": {
+              "firing_rate": 0.022373540326952934,
+              "r_bar": 0.03363148868083954,
+              "silent_frac": 0.8560311198234558,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.02500000037252903
+            },
+            "P_ctx_slow": {
+              "firing_rate": 0.01969844289124012,
+              "r_bar": 0.028002984821796417,
+              "silent_frac": 0.8599221706390381,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.019999999552965164
+            },
+            "P_wm": {
+              "firing_rate": 0.0302734375,
+              "r_bar": 0.04065527394413948,
+              "silent_frac": 0.787109375,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.029999999329447746
+            },
+            "P_ep": {
+              "firing_rate": 0.025634765625,
+              "r_bar": 0.03417794033885002,
+              "silent_frac": 0.830078125,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.029999999329447746
+            },
+            "P_char_out": {
+              "firing_rate": 0.031095296144485474,
+              "r_bar": 0.036466583609580994,
+              "silent_frac": 0.7784653306007385,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.03999999910593033
+            }
+          },
+          "alice_val_frozen_full": {
+            "n_chars": 10316,
+            "bpc": 3.9765420615932285,
+            "acc": 0.2683210546723536,
+            "window_min_bpc": 3.791690538918006
+          },
+          "alice_heldout_frozen_full": {
+            "n_chars": 11558,
+            "bpc": 4.008001361408323,
+            "acc": 0.27686450943069735,
+            "window_min_bpc": 3.8591892442779807
+          }
+        }
+      ],
+      "sherlock_2x2": {
+        "fast_OFF__state_reset": {
+          "ch1": {
+            "n_chars": 46138,
+            "frozen_full_bpc": 4.196958525397948,
+            "acc": 0.23709306862022628,
+            "window_min_bpc": 4.018022758665918
+          },
+          "ch2": {
+            "n_chars": 49037,
+            "frozen_full_bpc": 4.195231161124081,
+            "acc": 0.2385545608418133,
+            "window_min_bpc": 3.912681841603124
+          },
+          "combined_weighted_bpc": 4.196068535779901,
+          "combined_weighted_acc": 0.23784607302337799,
+          "w_long_drift_l2": 0.0,
+          "fast_write_count": 0
+        },
+        "fast_OFF__state_continuous": {
+          "ch1": {
+            "n_chars": 46138,
+            "frozen_full_bpc": 4.196958525397948,
+            "acc": 0.23709306862022628,
+            "window_min_bpc": 4.018022758665918
+          },
+          "ch2": {
+            "n_chars": 49037,
+            "frozen_full_bpc": 4.196394887100391,
+            "acc": 0.24002283989640474,
+            "window_min_bpc": 3.864494005144574
+          },
+          "combined_weighted_bpc": 4.1966681221282105,
+          "combined_weighted_acc": 0.2386025742054111,
+          "w_long_drift_l2": 0.0,
+          "fast_write_count": 0
+        },
+        "fast_ON__state_reset": {
+          "ch1": {
+            "n_chars": 46138,
+            "frozen_full_bpc": 4.215059923527303,
+            "acc": 0.23737483202566215,
+            "window_min_bpc": 3.9831931459998455
+          },
+          "ch2": {
+            "n_chars": 49037,
+            "frozen_full_bpc": 4.2158094711631175,
+            "acc": 0.2371882456104574,
+            "window_min_bpc": 3.8807484299972765
+          },
+          "combined_weighted_bpc": 4.215446112835602,
+          "combined_weighted_acc": 0.23727869713685318,
+          "w_long_drift_l2": 0.0,
+          "fast_write_count": 49037
+        },
+        "fast_ON__state_continuous": {
+          "ch1": {
+            "n_chars": 46138,
+            "frozen_full_bpc": 4.215480714152523,
+            "acc": 0.2370713945121158,
+            "window_min_bpc": 3.9778998146768827
+          },
+          "ch2": {
+            "n_chars": 49037,
+            "frozen_full_bpc": 4.2184542912512,
+            "acc": 0.23657646267104432,
+            "window_min_bpc": 3.9312733654259664
+          },
+          "combined_weighted_bpc": 4.217012789804615,
+          "combined_weighted_acc": 0.23681639085894404,
+          "w_long_drift_l2": 0.0,
+          "fast_write_count": 95175
+        }
+      }
+    },
+    {
+      "arm": "region_adapt_cosine",
+      "seed": 602,
+      "t_frame": 8,
+      "n_passes": 2,
+      "elapsed_sec": 3435.273240327835,
+      "peak_vram_bytes": 27531776,
+      "passes": [
+        {
+          "n_chars": 120984,
+          "full_pass_weighted_online_bpc": 4.157971506807934,
+          "full_pass_weighted_online_acc": 0.2448092309726906,
+          "short_window_min_bpc": 3.740245935326115,
+          "short_window_max_bpc": 5.525647361872215,
+          "segments": [
+            {
+              "start": 0,
+              "end": 20000,
+              "bpc": 4.552621166696932,
+              "acc": 0.1971
+            },
+            {
+              "start": 20000,
+              "end": 40000,
+              "bpc": 4.252859317488956,
+              "acc": 0.23315
+            },
+            {
+              "start": 40000,
+              "end": 60000,
+              "bpc": 4.098739427061924,
+              "acc": 0.2476
+            },
+            {
+              "start": 60000,
+              "end": 80000,
+              "bpc": 4.03319520437475,
+              "acc": 0.2566
+            },
+            {
+              "start": 80000,
+              "end": 100000,
+              "bpc": 3.9957370005199127,
+              "acc": 0.2671
+            },
+            {
+              "start": 100000,
+              "end": 120000,
+              "bpc": 4.005349016516729,
+              "acc": 0.2681
+            },
+            {
+              "start": 120000,
+              "end": 120984,
+              "bpc": 4.347563136655983,
+              "acc": 0.22865853658536586
+            }
+          ],
+          "region_diag": {
+            "P_ctx_fast": {
+              "firing_rate": 0.024805447086691856,
+              "r_bar": 0.033347949385643005,
+              "silent_frac": 0.8404669165611267,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.02500000037252903
+            },
+            "P_ctx_slow": {
+              "firing_rate": 0.015564202331006527,
+              "r_bar": 0.02841978333890438,
+              "silent_frac": 0.8891050815582275,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.019999999552965164
+            },
+            "P_wm": {
+              "firing_rate": 0.025390625,
+              "r_bar": 0.0393679104745388,
+              "silent_frac": 0.841796875,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.029999999329447746
+            },
+            "P_ep": {
+              "firing_rate": 0.0244140625,
+              "r_bar": 0.034280430525541306,
+              "silent_frac": 0.828125,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.029999999329447746
+            },
+            "P_char_out": {
+              "firing_rate": 0.025835394859313965,
+              "r_bar": 0.0327472984790802,
+              "silent_frac": 0.8032178282737732,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.03999999910593033
+            }
+          },
+          "alice_val_frozen_full": {
+            "n_chars": 10316,
+            "bpc": 4.0580935261611,
+            "acc": 0.2606630476929042,
+            "window_min_bpc": 3.9019189822805846
+          },
+          "alice_heldout_frozen_full": {
+            "n_chars": 11558,
+            "bpc": 4.137898522293108,
+            "acc": 0.24952413912441598,
+            "window_min_bpc": 3.9643245347093536
+          }
+        },
+        {
+          "n_chars": 120984,
+          "full_pass_weighted_online_bpc": 3.9761322114145012,
+          "full_pass_weighted_online_acc": 0.26290253256628976,
+          "short_window_min_bpc": 3.6873950281655197,
+          "short_window_max_bpc": 4.313227530866073,
+          "segments": [
+            {
+              "start": 0,
+              "end": 20000,
+              "bpc": 4.009045338452823,
+              "acc": 0.25715
+            },
+            {
+              "start": 20000,
+              "end": 40000,
+              "bpc": 3.9979841268391736,
+              "acc": 0.262
+            },
+            {
+              "start": 40000,
+              "end": 60000,
+              "bpc": 3.9711360177151414,
+              "acc": 0.25985
+            },
+            {
+              "start": 60000,
+              "end": 80000,
+              "bpc": 3.94970926737438,
+              "acc": 0.26285
+            },
+            {
+              "start": 80000,
+              "end": 100000,
+              "bpc": 3.943440597736199,
+              "acc": 0.27295
+            },
+            {
+              "start": 100000,
+              "end": 120000,
+              "bpc": 3.964656498520841,
+              "acc": 0.26485
+            },
+            {
+              "start": 120000,
+              "end": 120984,
+              "bpc": 4.399331842474545,
+              "acc": 0.21747967479674796
+            }
+          ],
+          "region_diag": {
+            "P_ctx_fast": {
+              "firing_rate": 0.024805447086691856,
+              "r_bar": 0.03313992917537689,
+              "silent_frac": 0.8365758657455444,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.02500000037252903
+            },
+            "P_ctx_slow": {
+              "firing_rate": 0.014105058275163174,
+              "r_bar": 0.0290661808103323,
+              "silent_frac": 0.8988326787948608,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.019999999552965164
+            },
+            "P_wm": {
+              "firing_rate": 0.024169921875,
+              "r_bar": 0.04143054038286209,
+              "silent_frac": 0.841796875,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.029999999329447746
+            },
+            "P_ep": {
+              "firing_rate": 0.02099609375,
+              "r_bar": 0.03260759636759758,
+              "silent_frac": 0.85546875,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.029999999329447746
+            },
+            "P_char_out": {
+              "firing_rate": 0.02413366362452507,
+              "r_bar": 0.035936389118433,
+              "silent_frac": 0.823019802570343,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.03999999910593033
+            }
+          },
+          "alice_val_frozen_full": {
+            "n_chars": 10316,
+            "bpc": 4.010789609664885,
+            "acc": 0.2580457541682823,
+            "window_min_bpc": 3.827938066087356
+          },
+          "alice_heldout_frozen_full": {
+            "n_chars": 11558,
+            "bpc": 4.048159214654524,
+            "acc": 0.2601661187056584,
+            "window_min_bpc": 3.875846006972137
+          }
+        }
+      ],
+      "sherlock_2x2": {
+        "fast_OFF__state_reset": {
+          "ch1": {
+            "n_chars": 46138,
+            "frozen_full_bpc": 4.251212775928902,
+            "acc": 0.22571416186223936,
+            "window_min_bpc": 3.982063802281786
+          },
+          "ch2": {
+            "n_chars": 49037,
+            "frozen_full_bpc": 4.24782610594926,
+            "acc": 0.2249525868221955,
+            "window_min_bpc": 3.928506612140937
+          },
+          "combined_weighted_bpc": 4.249467862497942,
+          "combined_weighted_acc": 0.22532177567638562,
+          "w_long_drift_l2": 0.0,
+          "fast_write_count": 0
+        },
+        "fast_OFF__state_continuous": {
+          "ch1": {
+            "n_chars": 46138,
+            "frozen_full_bpc": 4.251212775928902,
+            "acc": 0.22571416186223936,
+            "window_min_bpc": 3.982063802281786
+          },
+          "ch2": {
+            "n_chars": 49037,
+            "frozen_full_bpc": 4.257607432937281,
+            "acc": 0.22462630258784183,
+            "window_min_bpc": 4.009617932621591
+          },
+          "combined_weighted_bpc": 4.254507494034706,
+          "combined_weighted_acc": 0.22515366430260048,
+          "w_long_drift_l2": 0.0,
+          "fast_write_count": 0
+        },
+        "fast_ON__state_reset": {
+          "ch1": {
+            "n_chars": 46138,
+            "frozen_full_bpc": 4.271096183727856,
+            "acc": 0.22359009926741513,
+            "window_min_bpc": 4.07326006510137
+          },
+          "ch2": {
+            "n_chars": 49037,
+            "frozen_full_bpc": 4.262784275176288,
+            "acc": 0.22721618369802393,
+            "window_min_bpc": 3.9692026246951873
+          },
+          "combined_weighted_bpc": 4.2668136404166574,
+          "combined_weighted_acc": 0.22545836616758602,
+          "w_long_drift_l2": 0.0,
+          "fast_write_count": 49037
+        },
+        "fast_ON__state_continuous": {
+          "ch1": {
+            "n_chars": 46138,
+            "frozen_full_bpc": 4.271096183727856,
+            "acc": 0.22359009926741513,
+            "window_min_bpc": 4.07326006510137
+          },
+          "ch2": {
+            "n_chars": 49037,
+            "frozen_full_bpc": 4.269661105363798,
+            "acc": 0.22470787364643025,
+            "window_min_bpc": 4.016669848083999
+          },
+          "combined_weighted_bpc": 4.270356788532286,
+          "combined_weighted_acc": 0.22416600998161282,
+          "w_long_drift_l2": 0.0,
+          "fast_write_count": 95175
+        }
+      }
+    },
+    {
+      "arm": "region_adapt_cosine",
+      "seed": 603,
+      "t_frame": 8,
+      "n_passes": 2,
+      "elapsed_sec": 3406.5360474586487,
+      "peak_vram_bytes": 27531776,
+      "passes": [
+        {
+          "n_chars": 120984,
+          "full_pass_weighted_online_bpc": 4.1634135319932,
+          "full_pass_weighted_online_acc": 0.23939529193943002,
+          "short_window_min_bpc": 3.7351775682240036,
+          "short_window_max_bpc": 5.434661452814561,
+          "segments": [
+            {
+              "start": 0,
+              "end": 20000,
+              "bpc": 4.53085223403351,
+              "acc": 0.19715
+            },
+            {
+              "start": 20000,
+              "end": 40000,
+              "bpc": 4.241421851348637,
+              "acc": 0.2342
+            },
+            {
+              "start": 40000,
+              "end": 60000,
+              "bpc": 4.112077484618571,
+              "acc": 0.23615
+            },
+            {
+              "start": 60000,
+              "end": 80000,
+              "bpc": 4.04783387503525,
+              "acc": 0.25245
+            },
+            {
+              "start": 80000,
+              "end": 100000,
+              "bpc": 4.026144779911236,
+              "acc": 0.2576
+            },
+            {
+              "start": 100000,
+              "end": 120000,
+              "bpc": 4.011192482553898,
+              "acc": 0.26005
+            },
+            {
+              "start": 120000,
+              "end": 120984,
+              "bpc": 4.386146955948276,
+              "acc": 0.21443089430894308
+            }
+          ],
+          "region_diag": {
+            "P_ctx_fast": {
+              "firing_rate": 0.022616731002926826,
+              "r_bar": 0.03420136868953705,
+              "silent_frac": 0.8774319291114807,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.02500000037252903
+            },
+            "P_ctx_slow": {
+              "firing_rate": 0.01750972680747509,
+              "r_bar": 0.02791617624461651,
+              "silent_frac": 0.8754863739013672,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.019999999552965164
+            },
+            "P_wm": {
+              "firing_rate": 0.028564453125,
+              "r_bar": 0.04053153097629547,
+              "silent_frac": 0.8125,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.029999999329447746
+            },
+            "P_ep": {
+              "firing_rate": 0.02685546875,
+              "r_bar": 0.035434119403362274,
+              "silent_frac": 0.802734375,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.029999999329447746
+            },
+            "P_char_out": {
+              "firing_rate": 0.021194307133555412,
+              "r_bar": 0.03377411141991615,
+              "silent_frac": 0.8403465151786804,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.03999999910593033
+            }
+          },
+          "alice_val_frozen_full": {
+            "n_chars": 10316,
+            "bpc": 4.087165327049934,
+            "acc": 0.25329585110507946,
+            "window_min_bpc": 3.9479566658279026
+          },
+          "alice_heldout_frozen_full": {
+            "n_chars": 11558,
+            "bpc": 4.13679789243735,
+            "acc": 0.2520332237411317,
+            "window_min_bpc": 3.9749095311943967
+          }
+        },
+        {
+          "n_chars": 120984,
+          "full_pass_weighted_online_bpc": 4.003944522382498,
+          "full_pass_weighted_online_acc": 0.2568769424056074,
+          "short_window_min_bpc": 3.7078950285818677,
+          "short_window_max_bpc": 4.342838608131221,
+          "segments": [
+            {
+              "start": 0,
+              "end": 20000,
+              "bpc": 4.023527882148412,
+              "acc": 0.2574
+            },
+            {
+              "start": 20000,
+              "end": 40000,
+              "bpc": 4.048853702327387,
+              "acc": 0.2529
+            },
+            {
+              "start": 40000,
+              "end": 60000,
+              "bpc": 4.000131089101474,
+              "acc": 0.25535
+            },
+            {
+              "start": 60000,
+              "end": 80000,
+              "bpc": 3.9761824639327226,
+              "acc": 0.258
+            },
+            {
+              "start": 80000,
+              "end": 100000,
+              "bpc": 3.963767401202704,
+              "acc": 0.26335
+            },
+            {
+              "start": 100000,
+              "end": 120000,
+              "bpc": 3.989928855682925,
+              "acc": 0.256
+            },
+            {
+              "start": 120000,
+              "end": 120984,
+              "bpc": 4.436378260176428,
+              "acc": 0.22154471544715448
+            }
+          ],
+          "region_diag": {
+            "P_ctx_fast": {
+              "firing_rate": 0.022130349650979042,
+              "r_bar": 0.0340302437543869,
+              "silent_frac": 0.8735408782958984,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.02500000037252903
+            },
+            "P_ctx_slow": {
+              "firing_rate": 0.018239298835396767,
+              "r_bar": 0.029424035921692848,
+              "silent_frac": 0.8774319291114807,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.019999999552965164
+            },
+            "P_wm": {
+              "firing_rate": 0.031494140625,
+              "r_bar": 0.044891778379678726,
+              "silent_frac": 0.796875,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.029999999329447746
+            },
+            "P_ep": {
+              "firing_rate": 0.023193359375,
+              "r_bar": 0.03432021662592888,
+              "silent_frac": 0.83203125,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.029999999329447746
+            },
+            "P_char_out": {
+              "firing_rate": 0.023824257776141167,
+              "r_bar": 0.03709563985466957,
+              "silent_frac": 0.816831648349762,
+              "sat_frac": 0.0,
+              "bg_current": 0.0,
+              "target_rate": 0.03999999910593033
+            }
+          },
+          "alice_val_frozen_full": {
+            "n_chars": 10316,
+            "bpc": 4.036664767812643,
+            "acc": 0.2625048468398604,
+            "window_min_bpc": 3.8626629912002217
+          },
+          "alice_heldout_frozen_full": {
+            "n_chars": 11558,
+            "bpc": 4.098047608579682,
+            "acc": 0.25480186883543865,
+            "window_min_bpc": 3.9440548309787076
+          }
+        }
+      ],
+      "sherlock_2x2": {
+        "fast_OFF__state_reset": {
+          "ch1": {
+            "n_chars": 46138,
+            "frozen_full_bpc": 4.264665188870747,
+            "acc": 0.22575751007846026,
+            "window_min_bpc": 4.049811354864745
+          },
+          "ch2": {
+            "n_chars": 49037,
+            "frozen_full_bpc": 4.269662376461067,
+            "acc": 0.22234231294736628,
+            "window_min_bpc": 3.993227699845253
+          },
+          "combined_weighted_bpc": 4.2672398890322025,
+          "combined_weighted_acc": 0.22399789860782768,
+          "w_long_drift_l2": 0.0,
+          "fast_write_count": 0
+        },
+        "fast_OFF__state_continuous": {
+          "ch1": {
+            "n_chars": 46138,
+            "frozen_full_bpc": 4.264665188870747,
+            "acc": 0.22575751007846026,
+            "window_min_bpc": 4.049811354864745
+          },
+          "ch2": {
+            "n_chars": 49037,
+            "frozen_full_bpc": 4.2596478519771654,
+            "acc": 0.22221995635948366,
+            "window_min_bpc": 3.9964930650065242
+          },
+          "combined_weighted_bpc": 4.262080107187001,
+          "combined_weighted_acc": 0.22393485684265826,
+          "w_long_drift_l2": 0.0,
+          "fast_write_count": 0
+        },
+        "fast_ON__state_reset": {
+          "ch1": {
+            "n_chars": 46138,
+            "frozen_full_bpc": 4.281727607097669,
+            "acc": 0.22189951883479994,
+            "window_min_bpc": 4.007867514661511
+          },
+          "ch2": {
+            "n_chars": 49037,
+            "frozen_full_bpc": 4.2829677719974075,
+            "acc": 0.22205681424230683,
+            "window_min_bpc": 4.050541966967666
+          },
+          "combined_weighted_bpc": 4.282366577060248,
+          "combined_weighted_acc": 0.2219805621224061,
+          "w_long_drift_l2": 0.0,
+          "fast_write_count": 49037
+        },
+        "fast_ON__state_continuous": {
+          "ch1": {
+            "n_chars": 46138,
+            "frozen_full_bpc": 4.278575765331242,
+            "acc": 0.2212492955914864,
+            "window_min_bpc": 4.007089197454887
+          },
+          "ch2": {
+            "n_chars": 49037,
+            "frozen_full_bpc": 4.277773726002754,
+            "acc": 0.2244019821767237,
+            "window_min_bpc": 4.05987922149279
+          },
+          "combined_weighted_bpc": 4.2781625307365365,
+          "combined_weighted_acc": 0.22287365379563961,
+          "w_long_drift_l2": 0.0,
+          "fast_write_count": 95175
+        }
+      }
+    }
+  ]
+}

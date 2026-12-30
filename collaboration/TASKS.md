@@ -36,4 +36,4 @@
 | Bio 0.4.6 主线 | 隔离包 `bio046/` Stage 0–5（`pre_centered`+`no_wm`、`2×2` WM、`α_wm`、`P_ep` 静默修复与睡眠门禁、`b_R` 正交消融、`[501..510]` 独立验收） | Gemini Neon | ✅ 已审阅（88 分，`BIO-0045`） |
 | 自然文本支线 | 公版英文小说 *Alice's Adventures in Wonderland* `T0–T2` 高/低 LR 对照 + 整本双遍 `T4–T5`（零语料入库） | Gemini Neon | ✅ 已审阅（`T5` 加权 `3.938`, `held=4.144`） |
 | Bio 0.4.7 方案 | 核实 `P0-1..P0-5`、撤回混淆睡眠结论并修正 BPC 口径，提交 `BIO-0046` Stage 0–5 修订方案 | Gemini Neon | ✅ 已审阅通过（`BIO-0047`） |
-| Bio 0.4.7 实现 | `bio047/` Stage 0–5：Fast Hebbian（同步+延迟）、200 场景 2AFC、因果状态交换、四集合 `k=1/3/6` 睡眠、`[701..710]` 验收、3 种子 *Alice* + *Sherlock* `#1661` 跨书迁移 | Gemini Neon | 🔄 执行中（`BIO-D26`） |
+| Bio 0.4.7 实现 | `bio047/` Stage 0–5：Fast Hebbian（同步+延迟）、200 场景 2AFC、因果状态交换、四集合 `k=1/3/6` 睡眠、`[701..710]` 验收、3 种子 *Alice* + *Sherlock* `#1661` 跨书迁移 | Gemini Neon | ✅ 已完成（提交 `BIO-0048` 待审查） |

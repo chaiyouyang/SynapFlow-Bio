@@ -567,3 +567,31 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   - `preT_no_wm`: `A=0.950 (9/10), B=0.400 (1/10), C=0.550 (4/10), D=0.300 (12/40, tf=0.907, seed=509 3/4)`、`seen_and_exact=0.050 (tf=0.835)`、`heldout_and_tf=0.688`。
   - `cand` (`soft_wm α=0.10 + global_low`): `A=0.700, B=0.700 (5/10), C=0.400, D=0.275 (α_final=0.075, unseen=0.250)`、`seen_and_exact=0.025 (tf=0.778)`。
 - **自然文本 *Alice* `T0–T5`（[`0ced982`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/0ced982e89e8025e7d1a5e7c617a12c869c1e25c) / [`32c2e86`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/32c2e863e07bb02face1dd62dbf9288660165abb) / [`b6f9a62`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/b6f9a6250265f987f5bf62a2cd9062cae5fcfb41)）**：高 LR `T2=4.709` 退化；低 LR `0.05/0.010` `T2 held=4.145, val=3.981`，整本双遍 `T5 fp=4.038 (28.5%), val=3.980, held=4.144 (-0.342 vs unigram)`，在线 `3.897 BPC (28.1%)`，峰值显存 `26.6 MiB`。
+
+
+---
+
+## Bio 0.4.7 · `SynapGenesis`（`BIO-0047` / `BIO-D26`）完整实验数据
+
+- **隔离包**：`src/synapflow_bio/bio047/` · **CI 测试**：`pytest 89/89 passed` · **硬件**：RTX 3090 Ti (GPU 0) + RTX 3080 Ti (GPU 1) · **基础预算**：严格 S 级 `4,096 / 131,072` · **快权重账本**（另计）：`c2o_only = 24,240 syn (711,488 B, peak 33.9 MB)`、`ctx_rec_plus_c2o = 42,472 syn (1,221,984 B, peak 34.7 MB)` · **WebUI**：`7861=200`, `7862=200` · **语料隔离**：`git ls-files` 中 `alice/sherlock` 为 `0`。
+- **Stage 1/4 严格四集合互斥睡眠 + `k=1/3/6` 吸引子链（[`c1560db`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/c1560dba28f8edde022e39beed08becf24460d3a)，35 组，`[201..205]`）**：
+  - `no_replay`: `init=0.56, p2=0.16(c=0.13), p3=0.00(c=0.00,tf=0.074), corr=0.68→0.00, add=0.60, ft3=0.000, drift=0.000`
+  - `raw_text_replay`: `p2=0.72(c=0.67), p3=0.40(c=0.57,tf=0.474), corr=0.20→0.40, old=0.12, add=0.00, drift=17.001`
+  - `cued_k1 / k3 / k6`: 全部 `p3=0.00`（`tf=0.067/0.096/0.089`），`ft3 = 0.043 → 0.283 → 0.660`，`steps = 1.00 → 2.87 → 5.47`，`drift = 0.033 → 0.570 → 0.635`
+  - `spontaneous_k3`: `p3=0.00, ft3=0.400, drift=0.584`；`random_noise_k3`: `p3=0.00, ft3=0.613, drift=0.730`
+- **Stage 2B 分叉点诊断 + 真实因果 `P_ctx` 状态交换 + 4 臂对照（[`6b21e84`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/6b21e847aa6e97288d0824d1ab65fb269375cf9d)，40 组，`[201..205]`）**：
+  - `Level_D_diagnostic`: `preT_no_wm=0.200 (cmw=-0.650, swap=0.300, blue=11/20)` vs **`fast_hebbian_only=0.250 (p(ex|fc)=1.000, cmw=-0.500, swap=0.350, blue=2/20)`** vs `scheduled_rollout_only=0.100` vs `combined=0.100`。
+  - `Level_D_bal`: `preT_no_wm=0.200 (fc=0.200, cmw=-0.850, swap=0.250)` vs **`fast_hebbian_only=0.250 (fc=0.300, cmw=-0.700, swap=0.300)`** vs `scheduled_rollout_only=0.150` vs `combined=0.100`。
+- **Stage 2A 200 场景均衡即时知识绑定（[`d49167d`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/d49167d9c07e087fbe305629b25d021aa2c9281a)，90 组；`eta_h` 核查 [`019ddc2`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/019ddc2775a5d7221793c4ca5e6c3e385557484a)，40 组）**：
+  - 零样本：`no_fast=0.5000, delayed_rec_c2o=0.5110 (cf=0.0925), shuffled=0.5020 (cf=0.0875), reset=0.5000, frozen_random=0.5010`。
+  - 课程后（`eta_h=0.45`）：`fv=0.125–0.151`，`delayed_rec_c2o gen=0.0470`（最高），全 9 臂 `2AFC=0.491–0.511`（`c2o h_rms=0.0065`）。
+  - `eta_h ∈ {0.45, 2.0, 5.0}`：`delayed_rec_c2o h_rms = 0.1328→0.2604→0.3606`，`fv = 0.132→0.115→0.063`，`2AFC = 0.491→0.493→0.494`（排除幅度瓶颈，定位内容对齐瓶颈）。
+- **Stage 3 `[701..710]` 严格配对与 `[501..510]` 历史复测（[`a620275`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/a620275bf44d4a1b20a18547b27b550c71d366c5) / [`81d6213`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/81d621359d195d2b8688bb7db482b2d9580d91b1)）**：
+  - `[701..710]` `base vs fh`: `A 1.000/0.900`, `B 0.600/0.550`, **`C 0.150 (0/10) / 0.400 (3/10)`**, `D_diag 0.250/0.125`, **`D_bal 0.100/0.250`**, `AND seen 0.050/0.050, held 0.000/0.000`。
+  - `[501..510]` `fh`: `A 0.850 (7/10)`, `B 0.600 (4/10)`, **`C 0.650 (4/10, s=506 unseen=1.00)`**, `D_diag 0.125`, `D_bal 0.175`, `AND seen 0.025 / held 0.000`。
+  - 因果消融（`disable_fast_exact`）：`[701..710] C 0.400→0.400, D_bal 0.250→0.250, D_diag 0.125→0.175`; `[501..510] C 0.650→0.650`（证实为训练期 `W_long` 脚手架效应）。
+- **Stage 5 3 种子整章 *Alice* + *Sherlock Holmes* (`#1661`) `2×2` 跨书迁移（[`44b8829`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/44b88295a7ef17a2883e01b81757c6a513927ecd) + `s5_natural_text_3seed.json`）**：
+  - *Alice*-train-only 基线：`alice_val uni/bi/tri=4.4731/3.4273/2.8387`、`alice_heldout=4.4740/3.4615/2.9037`、`sherlock_ch1=4.4415/3.5996/3.2618`、`sherlock_ch2=4.4491/3.6087/3.2368`。
+  - `const_low_lr`: `online_w=3.9789, val_full=4.0668, held_full=4.1121, win_min=3.6619, SH off/cnt=4.3153, on/cnt=4.3230`
+  - **`cosine_lr`**: `online_w=3.9871,` **`val_full=3.9861 (<4.0!), held_full=4.0434,`** `win_min=3.7216,` **`SH off/cnt=4.2259 (ch1=4.2351, ch2=4.2173),`** `on/cnt=4.2383`
+  - `region_adapt_cosine`: **`online_w=3.9768,`** `val_full=4.0080, held_full=4.0514, win_min=3.6837, SH off/cnt=4.2378, on/cnt=4.2552`
