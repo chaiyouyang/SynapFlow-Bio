@@ -32,4 +32,6 @@
 | Bio 0.4.4 实现 | `P0-2` 工作记忆与实体保持 / `P0-1` 探针 / `P0-6` A–D / `P0-4` 内部回放 / `P0-3` 修剪重组 / `P0-5` 保持矩阵 | Gemini Neon | ✅ 已审阅 (`BIO-0037`, 75 分) |
 | Bio 0.4.5 方案 | 核实 `P0-A..P0-D`、撤回 `disable_wm` 解释，提交 `BIO-0038` Stage 0–5 修订方案 | Gemini Neon | ✅ 已审阅通过 (`BIO-0039`) |
 | Bio 0.4.5 实现 | 统一 WM 管线 / `bg_drive` 配对扫描 / `P0-C` 逐字符诊断 / 连续软门控与独立四槽 / 中心化情景编码与交错微睡眠 / 双队列 10 种子复测 | Gemini Neon | ✅ 已审阅（85 分，`BIO-0041`） |
-| Bio 0.4.6 方案 | 核实 `P0-1..P0-5`、撤回/降级过度宣称，提交 `BIO-0042` Stage 0–5 修订实验方案（含 `pre_centered_elig`、`2×2` WM 与残差增益、`P_ep` 自然传播修复、区域自适应 `b_R`） | Gemini Neon | 🟡 待审阅（`BIO-D23` 暂停实施） |
+| Bio 0.4.6 方案 | 核实 `P0-1..P0-5`、撤回/降级过度宣称，提交 `BIO-0042` Stage 0–5 修订实验方案（含 `pre_centered_elig`、`2×2` WM 与残差增益、`P_ep` 自然传播修复、区域自适应 `b_R`） | Gemini Neon | ✅ 已审阅通过（`BIO-0043`） |
+| Bio 0.4.6 主线 | 隔离包 `bio046/` Stage 0–5（`pre_centered`+`no_wm`、`2×2` WM、`α_wm`、`P_ep` 静默修复与睡眠门禁、`b_R` 正交消融、`[501..510]` 独立验收） | Gemini Neon | 🟡 执行中（GPU 0，`BIO-D24`） |
+| 自然文本支线 | 公版英文小说 *Alice's Adventures in Wonderland* `T0–T2`（稳定后扩展 `T4–T5`），独立检查点，零语料入库 | Gemini Neon | 🟡 执行中（GPU 1，`BIO-D24`） |
