@@ -1,5 +1,7 @@
 # SynapFlow Bio
 
+**简体中文** | [English](README.en.md)
+
 SynapFlow Bio 是一个从零训练的循环脉冲神经网络研究项目。我们将底层仿生学习算法命名为 **SynapGenesis（突触创生）**。研究的核心问题是，网络能否通过局部突触更新学会预测英文字符，在干扰中保留信息，并用自身的放电活动生成新序列？
 
 **当前进度 · Bio 0.4.1 · S 级**　[实验数据](results/bio_0.4.1/m0_results.json) · [算法实现](src/synapflow_bio/bio041/substrate.py) · [复现方法](#复现-m0) · [研发日志](collaboration/PROGRESS.md)
