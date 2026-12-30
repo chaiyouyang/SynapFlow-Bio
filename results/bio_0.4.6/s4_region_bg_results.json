@@ -1,0 +1,3377 @@
+{
+  "stage": "S4_region_adaptive_excitability",
+  "timestamp_utc": "2026-12-30T13:30:35Z",
+  "device": "NVIDIA GeForce RTX 3080 Ti",
+  "elapsed_s": 6903.436684839995,
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "summary": {
+    "global_zero__theta_OFF": {
+      "tf_4sent_mean": 0.8926829268292682,
+      "tf_4sent_std": 0.03962945563237054,
+      "level_c_mean": 0.6,
+      "ep_nonzero_frac_mean": 0.5336723163841808,
+      "ep_firing_rate_mean": 0.0009114583372138441,
+      "ep_silent_frac_mean": 0.9890625,
+      "unseen_probe_off4": 0.353125,
+      "unseen_probe_off8": 0.265625,
+      "b_final_mean": {
+        "P_ctx_fast": 0.0,
+        "P_ctx_slow": 0.0,
+        "P_wm": 0.0,
+        "P_ep": 0.0,
+        "P_char_out": 0.0
+      },
+      "b_osc_mean": 0.0,
+      "eval_freeze_all_ok": true
+    },
+    "global_zero__theta_ON": {
+      "tf_4sent_mean": 0.8585365853658538,
+      "tf_4sent_std": 0.049746531839929616,
+      "level_c_mean": 0.4,
+      "ep_nonzero_frac_mean": 0.5880979284369114,
+      "ep_firing_rate_mean": 0.001139322979724966,
+      "ep_silent_frac_mean": 0.986328125,
+      "unseen_probe_off4": 0.3375,
+      "unseen_probe_off8": 0.278125,
+      "b_final_mean": {
+        "P_ctx_fast": 0.0,
+        "P_ctx_slow": 0.0,
+        "P_wm": 0.0,
+        "P_ep": 0.0,
+        "P_char_out": 0.0
+      },
+      "b_osc_mean": 0.0,
+      "eval_freeze_all_ok": true
+    },
+    "global_low_003__theta_OFF": {
+      "tf_4sent_mean": 0.8585365853658538,
+      "tf_4sent_std": 0.04729443763333004,
+      "level_c_mean": 0.6,
+      "ep_nonzero_frac_mean": 0.9843691148775895,
+      "ep_firing_rate_mean": 0.008821614645421505,
+      "ep_silent_frac_mean": 0.895703125,
+      "unseen_probe_off4": 0.415625,
+      "unseen_probe_off8": 0.265625,
+      "b_final_mean": {
+        "P_ctx_fast": 0.029999999329447746,
+        "P_ctx_slow": 0.029999999329447746,
+        "P_wm": 0.029999999329447746,
+        "P_ep": 0.029999999329447746,
+        "P_char_out": 0.029999999329447746
+      },
+      "b_osc_mean": 0.0,
+      "eval_freeze_all_ok": true
+    },
+    "global_low_003__theta_ON": {
+      "tf_4sent_mean": 0.878048780487805,
+      "tf_4sent_std": 0.04627723405124458,
+      "level_c_mean": 0.7,
+      "ep_nonzero_frac_mean": 0.9846327683615819,
+      "ep_firing_rate_mean": 0.00882161483168602,
+      "ep_silent_frac_mean": 0.897265625,
+      "unseen_probe_off4": 0.39375,
+      "unseen_probe_off8": 0.25625,
+      "b_final_mean": {
+        "P_ctx_fast": 0.029999999329447746,
+        "P_ctx_slow": 0.029999999329447746,
+        "P_wm": 0.029999999329447746,
+        "P_ep": 0.029999999329447746,
+        "P_char_out": 0.029999999329447746
+      },
+      "b_osc_mean": 0.0,
+      "eval_freeze_all_ok": true
+    },
+    "region_fixed__theta_OFF": {
+      "tf_4sent_mean": 0.8682926829268294,
+      "tf_4sent_std": 0.03962945563237054,
+      "level_c_mean": 0.6,
+      "ep_nonzero_frac_mean": 1.0,
+      "ep_firing_rate_mean": 0.01845703162252903,
+      "ep_silent_frac_mean": 0.787109375,
+      "unseen_probe_off4": 0.3125,
+      "unseen_probe_off8": 0.26875,
+      "b_final_mean": {
+        "P_ctx_fast": 0.019999999552965164,
+        "P_ctx_slow": 0.019999999552965164,
+        "P_wm": 0.03999999910593033,
+        "P_ep": 0.07999999821186066,
+        "P_char_out": 0.0
+      },
+      "b_osc_mean": 0.0,
+      "eval_freeze_all_ok": true
+    },
+    "region_fixed__theta_ON": {
+      "tf_4sent_mean": 0.8829268292682928,
+      "tf_4sent_std": 0.0284436677797332,
+      "level_c_mean": 0.6,
+      "ep_nonzero_frac_mean": 1.0,
+      "ep_firing_rate_mean": 0.02031250037252903,
+      "ep_silent_frac_mean": 0.765234375,
+      "unseen_probe_off4": 0.38125,
+      "unseen_probe_off8": 0.2875,
+      "b_final_mean": {
+        "P_ctx_fast": 0.019999999552965164,
+        "P_ctx_slow": 0.019999999552965164,
+        "P_wm": 0.03999999910593033,
+        "P_ep": 0.07999999821186066,
+        "P_char_out": 0.0
+      },
+      "b_osc_mean": 0.0,
+      "eval_freeze_all_ok": true
+    },
+    "region_adaptive_all__theta_OFF": {
+      "tf_4sent_mean": 0.853658536585366,
+      "tf_4sent_std": 0.03449301371641695,
+      "level_c_mean": 0.7,
+      "ep_nonzero_frac_mean": 0.9766101694915255,
+      "ep_firing_rate_mean": 0.03212890736758709,
+      "ep_silent_frac_mean": 0.63515625,
+      "unseen_probe_off4": 0.35625,
+      "unseen_probe_off8": 0.25625,
+      "b_final_mean": {
+        "P_ctx_fast": 0.003687223978340626,
+        "P_ctx_slow": 0.0030905655585229397,
+        "P_wm": 0.02137301452457905,
+        "P_ep": 0.13335802853107454,
+        "P_char_out": 0.12774814963340758
+      },
+      "b_osc_mean": 0.03413847444346174,
+      "eval_freeze_all_ok": true
+    },
+    "region_adaptive_all__theta_ON": {
+      "tf_4sent_mean": 0.853658536585366,
+      "tf_4sent_std": 0.02181529734146138,
+      "level_c_mean": 0.6,
+      "ep_nonzero_frac_mean": 0.977099811676083,
+      "ep_firing_rate_mean": 0.0317057304084301,
+      "ep_silent_frac_mean": 0.6359375,
+      "unseen_probe_off4": 0.353125,
+      "unseen_probe_off8": 0.24375,
+      "b_final_mean": {
+        "P_ctx_fast": 0.0053313862765207885,
+        "P_ctx_slow": 0.014845192618668079,
+        "P_wm": 0.02891744077205658,
+        "P_ep": 0.13233542740345,
+        "P_char_out": 0.14059750139713287
+      },
+      "b_osc_mean": 0.03111410090117715,
+      "eval_freeze_all_ok": true
+    },
+    "region_adaptive_no_out__theta_OFF": {
+      "tf_4sent_mean": 0.878048780487805,
+      "tf_4sent_std": 0.030851489367496415,
+      "level_c_mean": 0.4,
+      "ep_nonzero_frac_mean": 0.976497175141243,
+      "ep_firing_rate_mean": 0.03111979365348816,
+      "ep_silent_frac_mean": 0.6453125,
+      "unseen_probe_off4": 0.353125,
+      "unseen_probe_off8": 0.2625,
+      "b_final_mean": {
+        "P_ctx_fast": 0.0055105216335505245,
+        "P_ctx_slow": 0.004422614723443985,
+        "P_wm": 0.021728000976145266,
+        "P_ep": 0.1337262809276581,
+        "P_char_out": 0.0
+      },
+      "b_osc_mean": 0.026077222262974827,
+      "eval_freeze_all_ok": true
+    },
+    "region_adaptive_no_out__theta_ON": {
+      "tf_4sent_mean": 0.8585365853658538,
+      "tf_4sent_std": 0.06434588272328254,
+      "level_c_mean": 0.4,
+      "ep_nonzero_frac_mean": 0.9767608286252354,
+      "ep_firing_rate_mean": 0.03118489757180214,
+      "ep_silent_frac_mean": 0.640625,
+      "unseen_probe_off4": 0.396875,
+      "unseen_probe_off8": 0.25,
+      "b_final_mean": {
+        "P_ctx_fast": 0.007615563739091158,
+        "P_ctx_slow": 0.018084916286170483,
+        "P_wm": 0.029718431085348128,
+        "P_ep": 0.13278681337833403,
+        "P_char_out": 0.0
+      },
+      "b_osc_mean": 0.02452826155582443,
+      "eval_freeze_all_ok": true
+    }
+  },
+  "raw": {
+    "global_zero__theta_OFF": [
+      {
+        "seed": 201,
+        "tf_4sent": 0.9512195121951219,
+        "level_c_exact": 1.0,
+        "ep_nonzero_step_frac": 0.6099811676082862,
+        "unseen_probe": {
+          "4": 0.34375,
+          "8": 0.25,
+          "12": 0.265625,
+          "16": 0.265625
+        },
+        "b_final": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.024967575445771217,
+            "r_bar": 0.02374919131398201,
+            "silent_frac": 0.8657587766647339,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.017996108159422874,
+            "r_bar": 0.016514291986823082,
+            "silent_frac": 0.8424124717712402,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.017578125,
+            "r_bar": 0.018489724025130272,
+            "silent_frac": 0.84765625,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0009765625,
+            "r_bar": 0.0010462694335728884,
+            "silent_frac": 0.98828125,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.021658414974808693,
+            "r_bar": 0.021368548274040222,
+            "silent_frac": 0.8254950642585754,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 202,
+        "tf_4sent": 0.9024390243902439,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.4935969868173258,
+        "unseen_probe": {
+          "4": 0.359375,
+          "8": 0.25,
+          "12": 0.203125,
+          "16": 0.28125
+        },
+        "b_final": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.030966276302933693,
+            "r_bar": 0.025165114551782608,
+            "silent_frac": 0.838521420955658,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.017996108159422874,
+            "r_bar": 0.018005451187491417,
+            "silent_frac": 0.8365758657455444,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.01611328125,
+            "r_bar": 0.018588006496429443,
+            "silent_frac": 0.861328125,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0009765625,
+            "r_bar": 0.0011972670909017324,
+            "silent_frac": 0.98828125,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.021452145650982857,
+            "r_bar": 0.02206808142364025,
+            "silent_frac": 0.8254950642585754,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 203,
+        "tf_4sent": 0.8292682926829268,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.5527306967984934,
+        "unseen_probe": {
+          "4": 0.390625,
+          "8": 0.296875,
+          "12": 0.25,
+          "16": 0.21875
+        },
+        "b_final": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.030966278165578842,
+            "r_bar": 0.02592547982931137,
+            "silent_frac": 0.8365758657455444,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.015564202331006527,
+            "r_bar": 0.01847170479595661,
+            "silent_frac": 0.8540856242179871,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.02099609375,
+            "r_bar": 0.02025712840259075,
+            "silent_frac": 0.85546875,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0009765625,
+            "r_bar": 0.0013066967949271202,
+            "silent_frac": 0.98828125,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.023308580741286278,
+            "r_bar": 0.021651921793818474,
+            "silent_frac": 0.8118811845779419,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 204,
+        "tf_4sent": 0.8780487804878049,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.47344632768361583,
+        "unseen_probe": {
+          "4": 0.359375,
+          "8": 0.265625,
+          "12": 0.296875,
+          "16": 0.21875
+        },
+        "b_final": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.023508431389927864,
+            "r_bar": 0.02244909107685089,
+            "silent_frac": 0.8599221706390381,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.013942931778728962,
+            "r_bar": 0.016023730859160423,
+            "silent_frac": 0.8735408782958984,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0201822929084301,
+            "r_bar": 0.0182847511023283,
+            "silent_frac": 0.853515625,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0006510416860692203,
+            "r_bar": 0.0008710842812433839,
+            "silent_frac": 0.9921875,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.022896038368344307,
+            "r_bar": 0.02180788293480873,
+            "silent_frac": 0.801980197429657,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 205,
+        "tf_4sent": 0.9024390243902439,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.5386064030131826,
+        "unseen_probe": {
+          "4": 0.3125,
+          "8": 0.265625,
+          "12": 0.265625,
+          "16": 0.21875
+        },
+        "b_final": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.023832684382796288,
+            "r_bar": 0.025516437366604805,
+            "silent_frac": 0.8735408782958984,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.013132295571267605,
+            "r_bar": 0.017036346718668938,
+            "silent_frac": 0.8774319291114807,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0177408866584301,
+            "r_bar": 0.019453436136245728,
+            "silent_frac": 0.8515625,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0009765625,
+            "r_bar": 0.001237733755260706,
+            "silent_frac": 0.98828125,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.02124587632715702,
+            "r_bar": 0.022169556468725204,
+            "silent_frac": 0.8217821717262268,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      }
+    ],
+    "global_zero__theta_ON": [
+      {
+        "seed": 201,
+        "tf_4sent": 0.8780487804878049,
+        "level_c_exact": 0.0,
+        "ep_nonzero_step_frac": 0.6591337099811676,
+        "unseen_probe": {
+          "4": 0.3125,
+          "8": 0.265625,
+          "12": 0.28125,
+          "16": 0.234375
+        },
+        "b_final": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.02626459300518036,
+            "r_bar": 0.024595387279987335,
+            "silent_frac": 0.8463035225868225,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.015239949338138103,
+            "r_bar": 0.01496194303035736,
+            "silent_frac": 0.8677042722702026,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.02001953125,
+            "r_bar": 0.020060298964381218,
+            "silent_frac": 0.83203125,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0016276042442768812,
+            "r_bar": 0.0015870018396526575,
+            "silent_frac": 0.98046875,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.014335809275507927,
+            "r_bar": 0.015274841338396072,
+            "silent_frac": 0.8626237511634827,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 202,
+        "tf_4sent": 0.926829268292683,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.5510357815442561,
+        "unseen_probe": {
+          "4": 0.296875,
+          "8": 0.328125,
+          "12": 0.203125,
+          "16": 0.265625
+        },
+        "b_final": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03258754685521126,
+            "r_bar": 0.025602875277400017,
+            "silent_frac": 0.8093385100364685,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.012483787722885609,
+            "r_bar": 0.01577923260629177,
+            "silent_frac": 0.8774319291114807,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.01790364645421505,
+            "r_bar": 0.02002362348139286,
+            "silent_frac": 0.845703125,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0013020833721384406,
+            "r_bar": 0.0014498347882181406,
+            "silent_frac": 0.984375,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.015779703855514526,
+            "r_bar": 0.015511948615312576,
+            "silent_frac": 0.853960394859314,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 203,
+        "tf_4sent": 0.8780487804878049,
+        "level_c_exact": 1.0,
+        "ep_nonzero_step_frac": 0.5962335216572505,
+        "unseen_probe": {
+          "4": 0.375,
+          "8": 0.234375,
+          "12": 0.21875,
+          "16": 0.28125
+        },
+        "b_final": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03080415166914463,
+            "r_bar": 0.026148127391934395,
+            "silent_frac": 0.8229572176933289,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.013132295571267605,
+            "r_bar": 0.01606554538011551,
+            "silent_frac": 0.8696498274803162,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0224609375,
+            "r_bar": 0.020831361413002014,
+            "silent_frac": 0.833984375,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0017903647385537624,
+            "r_bar": 0.0014820300275459886,
+            "silent_frac": 0.978515625,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.014954620972275734,
+            "r_bar": 0.015349816530942917,
+            "silent_frac": 0.8650990128517151,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 204,
+        "tf_4sent": 0.8292682926829268,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.5370998116760829,
+        "unseen_probe": {
+          "4": 0.359375,
+          "8": 0.28125,
+          "12": 0.234375,
+          "16": 0.265625
+        },
+        "b_final": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.02302205003798008,
+            "r_bar": 0.02303745225071907,
+            "silent_frac": 0.8482490181922913,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.011186770163476467,
+            "r_bar": 0.014035838656127453,
+            "silent_frac": 0.887159526348114,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0205078125,
+            "r_bar": 0.019324276596307755,
+            "silent_frac": 0.857421875,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.00016276042151730508,
+            "r_bar": 0.0011182217858731747,
+            "silent_frac": 0.998046875,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.015160891227424145,
+            "r_bar": 0.01527981273829937,
+            "silent_frac": 0.8514851331710815,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 205,
+        "tf_4sent": 0.7804878048780488,
+        "level_c_exact": 0.0,
+        "ep_nonzero_step_frac": 0.5969868173258004,
+        "unseen_probe": {
+          "4": 0.34375,
+          "8": 0.28125,
+          "12": 0.265625,
+          "16": 0.28125
+        },
+        "b_final": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.02512970194220543,
+            "r_bar": 0.025449980050325394,
+            "silent_frac": 0.8463035225868225,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.012483787722885609,
+            "r_bar": 0.014890450984239578,
+            "silent_frac": 0.8754863739013672,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.01936849020421505,
+            "r_bar": 0.01999814063310623,
+            "silent_frac": 0.841796875,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0008138021221384406,
+            "r_bar": 0.001643502153456211,
+            "silent_frac": 0.990234375,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.015985973179340363,
+            "r_bar": 0.015153481625020504,
+            "silent_frac": 0.8564356565475464,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      }
+    ],
+    "global_low_003__theta_OFF": [
+      {
+        "seed": 201,
+        "tf_4sent": 0.8536585365853658,
+        "level_c_exact": 1.0,
+        "ep_nonzero_step_frac": 0.9962335216572504,
+        "unseen_probe": {
+          "4": 0.546875,
+          "8": 0.296875,
+          "12": 0.265625,
+          "16": 0.234375
+        },
+        "b_final": [
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.028210116550326347,
+            "r_bar": 0.0286446213722229,
+            "silent_frac": 0.8463035225868225,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.026913100853562355,
+            "r_bar": 0.024668553844094276,
+            "silent_frac": 0.7801556587219238,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.02815755270421505,
+            "r_bar": 0.029024025425314903,
+            "silent_frac": 0.771484375,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.00830078125,
+            "r_bar": 0.007083460688591003,
+            "silent_frac": 0.904296875,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.02268976904451847,
+            "r_bar": 0.02347075194120407,
+            "silent_frac": 0.8217821717262268,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 202,
+        "tf_4sent": 0.8780487804878049,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.9824858757062147,
+        "unseen_probe": {
+          "4": 0.296875,
+          "8": 0.25,
+          "12": 0.234375,
+          "16": 0.25
+        },
+        "b_final": [
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03842412307858467,
+            "r_bar": 0.03005593828856945,
+            "silent_frac": 0.8151751160621643,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.026588845998048782,
+            "r_bar": 0.02697749063372612,
+            "silent_frac": 0.7626459002494812,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0286458358168602,
+            "r_bar": 0.029984839260578156,
+            "silent_frac": 0.755859375,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0107421875,
+            "r_bar": 0.008036642335355282,
+            "silent_frac": 0.873046875,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.026815183460712433,
+            "r_bar": 0.024539221078157425,
+            "silent_frac": 0.806930661201477,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 203,
+        "tf_4sent": 0.7804878048780488,
+        "level_c_exact": 0.0,
+        "ep_nonzero_step_frac": 0.9883239171374765,
+        "unseen_probe": {
+          "4": 0.453125,
+          "8": 0.296875,
+          "12": 0.1875,
+          "16": 0.28125
+        },
+        "b_final": [
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03420881927013397,
+            "r_bar": 0.03052961453795433,
+            "silent_frac": 0.8190661668777466,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.025940336287021637,
+            "r_bar": 0.027370350435376167,
+            "silent_frac": 0.7918288111686707,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0380859375,
+            "r_bar": 0.031197266653180122,
+            "silent_frac": 0.716796875,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.01025390625,
+            "r_bar": 0.008334489539265633,
+            "silent_frac": 0.87890625,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.024752475321292877,
+            "r_bar": 0.02372024767100811,
+            "silent_frac": 0.8155940175056458,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 204,
+        "tf_4sent": 0.8536585365853658,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.9781544256120527,
+        "unseen_probe": {
+          "4": 0.390625,
+          "8": 0.265625,
+          "12": 0.234375,
+          "16": 0.296875
+        },
+        "b_final": [
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.030479896813631058,
+            "r_bar": 0.026872137561440468,
+            "silent_frac": 0.8093385100364685,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.02399481274187565,
+            "r_bar": 0.024236243218183517,
+            "silent_frac": 0.7957198619842529,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.03173828125,
+            "r_bar": 0.028591636568307877,
+            "silent_frac": 0.751953125,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.006510416977107525,
+            "r_bar": 0.00653355335816741,
+            "silent_frac": 0.921875,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.026402641087770462,
+            "r_bar": 0.02406381070613861,
+            "silent_frac": 0.8007425665855408,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 205,
+        "tf_4sent": 0.926829268292683,
+        "level_c_exact": 1.0,
+        "ep_nonzero_step_frac": 0.9766478342749529,
+        "unseen_probe": {
+          "4": 0.390625,
+          "8": 0.21875,
+          "12": 0.234375,
+          "16": 0.265625
+        },
+        "b_final": [
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.029993517324328423,
+            "r_bar": 0.03006235510110855,
+            "silent_frac": 0.838521420955658,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.023508431389927864,
+            "r_bar": 0.025228895246982574,
+            "silent_frac": 0.7859922051429749,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0322265625,
+            "r_bar": 0.030226893723011017,
+            "silent_frac": 0.7421875,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.00830078125,
+            "r_bar": 0.008114798925817013,
+            "silent_frac": 0.900390625,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.024855611845850945,
+            "r_bar": 0.02495046891272068,
+            "silent_frac": 0.8032178282737732,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      }
+    ],
+    "global_low_003__theta_ON": [
+      {
+        "seed": 201,
+        "tf_4sent": 0.926829268292683,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.9969868173258004,
+        "unseen_probe": {
+          "4": 0.46875,
+          "8": 0.25,
+          "12": 0.25,
+          "16": 0.21875
+        },
+        "b_final": [
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.0296692606061697,
+            "r_bar": 0.029063880443572998,
+            "silent_frac": 0.8229572176933289,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.02091439627110958,
+            "r_bar": 0.02170766517519951,
+            "silent_frac": 0.8132295608520508,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0279947929084301,
+            "r_bar": 0.029294677078723907,
+            "silent_frac": 0.7734375,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.00911458395421505,
+            "r_bar": 0.008031788282096386,
+            "silent_frac": 0.896484375,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.016295380890369415,
+            "r_bar": 0.01629064790904522,
+            "silent_frac": 0.8452970385551453,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 202,
+        "tf_4sent": 0.926829268292683,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.984180790960452,
+        "unseen_probe": {
+          "4": 0.359375,
+          "8": 0.296875,
+          "12": 0.296875,
+          "16": 0.265625
+        },
+        "b_final": [
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03712711110711098,
+            "r_bar": 0.03016788139939308,
+            "silent_frac": 0.7976653575897217,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.02204928733408451,
+            "r_bar": 0.022954784333705902,
+            "silent_frac": 0.7957198619842529,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.02978515625,
+            "r_bar": 0.03060333803296089,
+            "silent_frac": 0.748046875,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.010416666977107525,
+            "r_bar": 0.008487300015985966,
+            "silent_frac": 0.876953125,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.016811056062579155,
+            "r_bar": 0.016780680045485497,
+            "silent_frac": 0.8452970385551453,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 203,
+        "tf_4sent": 0.8780487804878049,
+        "level_c_exact": 1.0,
+        "ep_nonzero_step_frac": 0.9903954802259887,
+        "unseen_probe": {
+          "4": 0.375,
+          "8": 0.234375,
+          "12": 0.265625,
+          "16": 0.234375
+        },
+        "b_final": [
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03469520062208176,
+            "r_bar": 0.030231572687625885,
+            "silent_frac": 0.7957198619842529,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.02188715897500515,
+            "r_bar": 0.023712623864412308,
+            "silent_frac": 0.8132295608520508,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.03369140625,
+            "r_bar": 0.03055514022707939,
+            "silent_frac": 0.75390625,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.01025390625,
+            "r_bar": 0.008938178420066833,
+            "silent_frac": 0.884765625,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.017842410132288933,
+            "r_bar": 0.016666311770677567,
+            "silent_frac": 0.8316831588745117,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 204,
+        "tf_4sent": 0.8536585365853658,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.9807909604519774,
+        "unseen_probe": {
+          "4": 0.375,
+          "8": 0.234375,
+          "12": 0.296875,
+          "16": 0.25
+        },
+        "b_final": [
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.029345007613301277,
+            "r_bar": 0.026981588453054428,
+            "silent_frac": 0.8210116624832153,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.018968870863318443,
+            "r_bar": 0.020436963066458702,
+            "silent_frac": 0.8307393193244934,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0304361991584301,
+            "r_bar": 0.028331223875284195,
+            "silent_frac": 0.7734375,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.00634765625,
+            "r_bar": 0.007105354219675064,
+            "silent_frac": 0.923828125,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.01650165021419525,
+            "r_bar": 0.01649635285139084,
+            "silent_frac": 0.844059407711029,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 205,
+        "tf_4sent": 0.8048780487804879,
+        "level_c_exact": 1.0,
+        "ep_nonzero_step_frac": 0.9708097928436912,
+        "unseen_probe": {
+          "4": 0.390625,
+          "8": 0.265625,
+          "12": 0.296875,
+          "16": 0.171875
+        },
+        "b_final": [
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746,
+          0.029999999329447746
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.029993517324328423,
+            "r_bar": 0.02971831150352955,
+            "silent_frac": 0.8287937641143799,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.02059014141559601,
+            "r_bar": 0.021637842059135437,
+            "silent_frac": 0.7996109127998352,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0340169295668602,
+            "r_bar": 0.029535839334130287,
+            "silent_frac": 0.736328125,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.007975260727107525,
+            "r_bar": 0.008398473262786865,
+            "silent_frac": 0.904296875,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.015264026820659637,
+            "r_bar": 0.016349976882338524,
+            "silent_frac": 0.8564356565475464,
+            "sat_frac": 0.0,
+            "bg_current": 0.029999999329447746,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      }
+    ],
+    "region_fixed__theta_OFF": [
+      {
+        "seed": 201,
+        "tf_4sent": 0.8780487804878049,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 1.0,
+        "unseen_probe": {
+          "4": 0.328125,
+          "8": 0.3125,
+          "12": 0.265625,
+          "16": 0.25
+        },
+        "b_final": [
+          0.019999999552965164,
+          0.019999999552965164,
+          0.03999999910593033,
+          0.07999999821186066,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.026913100853562355,
+            "r_bar": 0.02753726951777935,
+            "silent_frac": 0.8560311198234558,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.025453956797719002,
+            "r_bar": 0.02297391928732395,
+            "silent_frac": 0.7957198619842529,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0343424454331398,
+            "r_bar": 0.03229266405105591,
+            "silent_frac": 0.7109375,
+            "sat_frac": 0.0,
+            "bg_current": 0.03999999910593033,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.01595052145421505,
+            "r_bar": 0.015949398279190063,
+            "silent_frac": 0.818359375,
+            "sat_frac": 0.0,
+            "bg_current": 0.07999999821186066,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.02423679642379284,
+            "r_bar": 0.023116471245884895,
+            "silent_frac": 0.8205445408821106,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 202,
+        "tf_4sent": 0.8048780487804879,
+        "level_c_exact": 0.0,
+        "ep_nonzero_step_frac": 1.0,
+        "unseen_probe": {
+          "4": 0.234375,
+          "8": 0.265625,
+          "12": 0.25,
+          "16": 0.25
+        },
+        "b_final": [
+          0.019999999552965164,
+          0.019999999552965164,
+          0.03999999910593033,
+          0.07999999821186066,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03712710738182068,
+            "r_bar": 0.028959279879927635,
+            "silent_frac": 0.811284065246582,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.02723735384643078,
+            "r_bar": 0.02549980953335762,
+            "silent_frac": 0.7587548494338989,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0364583358168602,
+            "r_bar": 0.03382168337702751,
+            "silent_frac": 0.69140625,
+            "sat_frac": 0.0,
+            "bg_current": 0.03999999910593033,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.01953125,
+            "r_bar": 0.01928872801363468,
+            "silent_frac": 0.78125,
+            "sat_frac": 0.0,
+            "bg_current": 0.07999999821186066,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.027743401005864143,
+            "r_bar": 0.024362916126847267,
+            "silent_frac": 0.8007425665855408,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 203,
+        "tf_4sent": 0.926829268292683,
+        "level_c_exact": 1.0,
+        "ep_nonzero_step_frac": 1.0,
+        "unseen_probe": {
+          "4": 0.390625,
+          "8": 0.265625,
+          "12": 0.234375,
+          "16": 0.296875
+        },
+        "b_final": [
+          0.019999999552965164,
+          0.019999999552965164,
+          0.03999999910593033,
+          0.07999999821186066,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03307392820715904,
+            "r_bar": 0.029697077348828316,
+            "silent_frac": 0.8307393193244934,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.025616083294153214,
+            "r_bar": 0.026367390528321266,
+            "silent_frac": 0.7801556587219238,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0398763045668602,
+            "r_bar": 0.03398120775818825,
+            "silent_frac": 0.689453125,
+            "sat_frac": 0.0,
+            "bg_current": 0.03999999910593033,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.02229817770421505,
+            "r_bar": 0.01977411098778248,
+            "silent_frac": 0.740234375,
+            "sat_frac": 0.0,
+            "bg_current": 0.07999999821186066,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.02464934065937996,
+            "r_bar": 0.02407519705593586,
+            "silent_frac": 0.8143564462661743,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 204,
+        "tf_4sent": 0.8780487804878049,
+        "level_c_exact": 1.0,
+        "ep_nonzero_step_frac": 1.0,
+        "unseen_probe": {
+          "4": 0.328125,
+          "8": 0.265625,
+          "12": 0.21875,
+          "16": 0.234375
+        },
+        "b_final": [
+          0.019999999552965164,
+          0.019999999552965164,
+          0.03999999910593033,
+          0.07999999821186066,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.02966926246881485,
+            "r_bar": 0.025890307500958443,
+            "silent_frac": 0.8132295608520508,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.02399481274187565,
+            "r_bar": 0.022549139335751534,
+            "silent_frac": 0.7898832559585571,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0380859375,
+            "r_bar": 0.03145314380526543,
+            "silent_frac": 0.69140625,
+            "sat_frac": 0.0,
+            "bg_current": 0.03999999910593033,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.01692708395421505,
+            "r_bar": 0.016584908589720726,
+            "silent_frac": 0.796875,
+            "sat_frac": 0.0,
+            "bg_current": 0.07999999821186066,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.025165017694234848,
+            "r_bar": 0.02338898740708828,
+            "silent_frac": 0.8044554591178894,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 205,
+        "tf_4sent": 0.8536585365853658,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 1.0,
+        "unseen_probe": {
+          "4": 0.28125,
+          "8": 0.234375,
+          "12": 0.234375,
+          "16": 0.28125
+        },
+        "b_final": [
+          0.019999999552965164,
+          0.019999999552965164,
+          0.03999999910593033,
+          0.07999999821186066,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03064202331006527,
+            "r_bar": 0.029111111536622047,
+            "silent_frac": 0.8307393193244934,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.022535668686032295,
+            "r_bar": 0.023518795147538185,
+            "silent_frac": 0.7801556587219238,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0372721366584301,
+            "r_bar": 0.03354936093091965,
+            "silent_frac": 0.708984375,
+            "sat_frac": 0.0,
+            "bg_current": 0.03999999910593033,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.017578125,
+            "r_bar": 0.017683671787381172,
+            "silent_frac": 0.798828125,
+            "sat_frac": 0.0,
+            "bg_current": 0.07999999821186066,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.024958746507763863,
+            "r_bar": 0.024762017652392387,
+            "silent_frac": 0.7995049357414246,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      }
+    ],
+    "region_fixed__theta_ON": [
+      {
+        "seed": 201,
+        "tf_4sent": 0.926829268292683,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 1.0,
+        "unseen_probe": {
+          "4": 0.453125,
+          "8": 0.28125,
+          "12": 0.25,
+          "16": 0.21875
+        },
+        "b_final": [
+          0.019999999552965164,
+          0.019999999552965164,
+          0.03999999910593033,
+          0.07999999821186066,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.029182881116867065,
+            "r_bar": 0.028081435710191727,
+            "silent_frac": 0.8287937641143799,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.02075226977467537,
+            "r_bar": 0.020316630601882935,
+            "silent_frac": 0.8249027132987976,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.03466796875,
+            "r_bar": 0.03211659938097,
+            "silent_frac": 0.71875,
+            "sat_frac": 0.0,
+            "bg_current": 0.03999999910593033,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0192057304084301,
+            "r_bar": 0.017133044078946114,
+            "silent_frac": 0.783203125,
+            "sat_frac": 0.0,
+            "bg_current": 0.07999999821186066,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.014748349785804749,
+            "r_bar": 0.015720613300800323,
+            "silent_frac": 0.853960394859314,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 202,
+        "tf_4sent": 0.8780487804878049,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 1.0,
+        "unseen_probe": {
+          "4": 0.4375,
+          "8": 0.296875,
+          "12": 0.25,
+          "16": 0.265625
+        },
+        "b_final": [
+          0.019999999552965164,
+          0.019999999552965164,
+          0.03999999910593033,
+          0.07999999821186066,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.036640726029872894,
+            "r_bar": 0.02960161864757538,
+            "silent_frac": 0.7976653575897217,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.0197795070707798,
+            "r_bar": 0.021623509004712105,
+            "silent_frac": 0.8132295608520508,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0343424491584301,
+            "r_bar": 0.033837784081697464,
+            "silent_frac": 0.703125,
+            "sat_frac": 0.0,
+            "bg_current": 0.03999999910593033,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.021484375,
+            "r_bar": 0.01965009793639183,
+            "silent_frac": 0.7578125,
+            "sat_frac": 0.0,
+            "bg_current": 0.07999999821186066,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.016811056062579155,
+            "r_bar": 0.01643810048699379,
+            "silent_frac": 0.853960394859314,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 203,
+        "tf_4sent": 0.8536585365853658,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 1.0,
+        "unseen_probe": {
+          "4": 0.3125,
+          "8": 0.28125,
+          "12": 0.234375,
+          "16": 0.25
+        },
+        "b_final": [
+          0.019999999552965164,
+          0.019999999552965164,
+          0.03999999910593033,
+          0.07999999821186066,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03469520062208176,
+            "r_bar": 0.02972131222486496,
+            "silent_frac": 0.7918288111686707,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.022211413830518723,
+            "r_bar": 0.022631827741861343,
+            "silent_frac": 0.8035019636154175,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0359700545668602,
+            "r_bar": 0.03270387277007103,
+            "silent_frac": 0.7265625,
+            "sat_frac": 0.0,
+            "bg_current": 0.03999999910593033,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0224609375,
+            "r_bar": 0.019858168438076973,
+            "silent_frac": 0.740234375,
+            "sat_frac": 0.0,
+            "bg_current": 0.07999999821186066,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.01804867945611477,
+            "r_bar": 0.01612030901014805,
+            "silent_frac": 0.8329207897186279,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 204,
+        "tf_4sent": 0.9024390243902439,
+        "level_c_exact": 1.0,
+        "ep_nonzero_step_frac": 1.0,
+        "unseen_probe": {
+          "4": 0.453125,
+          "8": 0.25,
+          "12": 0.234375,
+          "16": 0.296875
+        },
+        "b_final": [
+          0.019999999552965164,
+          0.019999999552965164,
+          0.03999999910593033,
+          0.07999999821186066,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.027723735198378563,
+            "r_bar": 0.026102421805262566,
+            "silent_frac": 0.8249027132987976,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.01767185516655445,
+            "r_bar": 0.01939551718533039,
+            "silent_frac": 0.8365758657455444,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0319010429084301,
+            "r_bar": 0.030997931957244873,
+            "silent_frac": 0.763671875,
+            "sat_frac": 0.0,
+            "bg_current": 0.03999999910593033,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.01904296875,
+            "r_bar": 0.017431894317269325,
+            "silent_frac": 0.771484375,
+            "sat_frac": 0.0,
+            "bg_current": 0.07999999821186066,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.017326733097434044,
+            "r_bar": 0.016043322160840034,
+            "silent_frac": 0.8403465151786804,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 205,
+        "tf_4sent": 0.8536585365853658,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 1.0,
+        "unseen_probe": {
+          "4": 0.25,
+          "8": 0.328125,
+          "12": 0.296875,
+          "16": 0.234375
+        },
+        "b_final": [
+          0.019999999552965164,
+          0.019999999552965164,
+          0.03999999910593033,
+          0.07999999821186066,
+          0.0
+        ],
+        "b_step_diff_mean": 0.0,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.029020754620432854,
+            "r_bar": 0.029078088700771332,
+            "silent_frac": 0.8307393193244934,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.01848248951137066,
+            "r_bar": 0.020408617332577705,
+            "silent_frac": 0.8307393193244934,
+            "sat_frac": 0.0,
+            "bg_current": 0.019999999552965164,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0367838516831398,
+            "r_bar": 0.03240937739610672,
+            "silent_frac": 0.716796875,
+            "sat_frac": 0.0,
+            "bg_current": 0.03999999910593033,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.01936849020421505,
+            "r_bar": 0.018359536305069923,
+            "silent_frac": 0.7734375,
+            "sat_frac": 0.0,
+            "bg_current": 0.07999999821186066,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.01608910970389843,
+            "r_bar": 0.016175977885723114,
+            "silent_frac": 0.8452970385551453,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      }
+    ],
+    "region_adaptive_all__theta_OFF": [
+      {
+        "seed": 201,
+        "tf_4sent": 0.9024390243902439,
+        "level_c_exact": 1.0,
+        "ep_nonzero_step_frac": 0.9790960451977401,
+        "unseen_probe": {
+          "4": 0.390625,
+          "8": 0.25,
+          "12": 0.265625,
+          "16": 0.25
+        },
+        "b_final": [
+          0.005420345813035965,
+          0.005042827222496271,
+          0.028577430173754692,
+          0.13998743891716003,
+          0.12883521616458893
+        ],
+        "b_step_diff_mean": 0.034210586175322535,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03420882299542427,
+            "r_bar": 0.033646419644355774,
+            "silent_frac": 0.801556408405304,
+            "sat_frac": 0.0,
+            "bg_current": 0.005420345813035965,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.02318417653441429,
+            "r_bar": 0.02281692996621132,
+            "silent_frac": 0.8054474592208862,
+            "sat_frac": 0.0,
+            "bg_current": 0.005042827222496271,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0369466170668602,
+            "r_bar": 0.035487622022628784,
+            "silent_frac": 0.705078125,
+            "sat_frac": 0.0,
+            "bg_current": 0.028577430173754692,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0335286483168602,
+            "r_bar": 0.03169040381908417,
+            "silent_frac": 0.615234375,
+            "sat_frac": 0.0,
+            "bg_current": 0.13998743891716003,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.042285479605197906,
+            "r_bar": 0.041367631405591965,
+            "silent_frac": 0.6472772359848022,
+            "sat_frac": 0.0,
+            "bg_current": 0.12883521616458893,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 202,
+        "tf_4sent": 0.8780487804878049,
+        "level_c_exact": 1.0,
+        "ep_nonzero_step_frac": 0.9751412429378531,
+        "unseen_probe": {
+          "4": 0.3125,
+          "8": 0.234375,
+          "12": 0.234375,
+          "16": 0.21875
+        },
+        "b_final": [
+          0.0,
+          0.0,
+          0.011310790665447712,
+          0.1288679838180542,
+          0.12901990115642548
+        ],
+        "b_step_diff_mean": 0.03496348150074482,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.0437743179500103,
+            "r_bar": 0.03423946350812912,
+            "silent_frac": 0.7782101035118103,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.023508431389927864,
+            "r_bar": 0.02468479797244072,
+            "silent_frac": 0.7957198619842529,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0362955741584301,
+            "r_bar": 0.036366045475006104,
+            "silent_frac": 0.712890625,
+            "sat_frac": 0.0,
+            "bg_current": 0.011310790665447712,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.03271484375,
+            "r_bar": 0.03162483870983124,
+            "silent_frac": 0.630859375,
+            "sat_frac": 0.0,
+            "bg_current": 0.1288679838180542,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.04507013410329819,
+            "r_bar": 0.04113900288939476,
+            "silent_frac": 0.6324257254600525,
+            "sat_frac": 0.0,
+            "bg_current": 0.12901990115642548,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 203,
+        "tf_4sent": 0.8048780487804879,
+        "level_c_exact": 1.0,
+        "ep_nonzero_step_frac": 0.9757062146892655,
+        "unseen_probe": {
+          "4": 0.390625,
+          "8": 0.234375,
+          "12": 0.265625,
+          "16": 0.234375
+        },
+        "b_final": [
+          0.0,
+          0.0,
+          0.01337601151317358,
+          0.12704429030418396,
+          0.12740682065486908
+        ],
+        "b_step_diff_mean": 0.033545062388293446,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03939688578248024,
+            "r_bar": 0.03410077467560768,
+            "silent_frac": 0.7859922051429749,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.02285992167890072,
+            "r_bar": 0.024884365499019623,
+            "silent_frac": 0.8073930144309998,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0421549491584301,
+            "r_bar": 0.03566323593258858,
+            "silent_frac": 0.6875,
+            "sat_frac": 0.0,
+            "bg_current": 0.01337601151317358,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0328776054084301,
+            "r_bar": 0.03150491788983345,
+            "silent_frac": 0.62890625,
+            "sat_frac": 0.0,
+            "bg_current": 0.12704429030418396,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.04445132240653038,
+            "r_bar": 0.04085313901305199,
+            "silent_frac": 0.6361386179924011,
+            "sat_frac": 0.0,
+            "bg_current": 0.12740682065486908,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 204,
+        "tf_4sent": 0.8536585365853658,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.976271186440678,
+        "unseen_probe": {
+          "4": 0.328125,
+          "8": 0.265625,
+          "12": 0.21875,
+          "16": 0.1875
+        },
+        "b_final": [
+          0.013015774078667164,
+          0.007048990111798048,
+          0.032224081456661224,
+          0.13554488122463226,
+          0.12527522444725037
+        ],
+        "b_step_diff_mean": 0.03376565504586324,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.0374513603746891,
+            "r_bar": 0.03239809721708298,
+            "silent_frac": 0.7782101035118103,
+            "sat_frac": 0.0,
+            "bg_current": 0.013015774078667164,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.023670559749007225,
+            "r_bar": 0.02268730103969574,
+            "silent_frac": 0.7976653575897217,
+            "sat_frac": 0.0,
+            "bg_current": 0.007048990111798048,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.03759765625,
+            "r_bar": 0.03492259979248047,
+            "silent_frac": 0.712890625,
+            "sat_frac": 0.0,
+            "bg_current": 0.032224081456661224,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.03027343936264515,
+            "r_bar": 0.03108234331011772,
+            "silent_frac": 0.65234375,
+            "sat_frac": 0.0,
+            "bg_current": 0.13554488122463226,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.046617161482572556,
+            "r_bar": 0.04085499793291092,
+            "silent_frac": 0.6435643434524536,
+            "sat_frac": 0.0,
+            "bg_current": 0.12527522444725037,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 205,
+        "tf_4sent": 0.8292682926829268,
+        "level_c_exact": 0.0,
+        "ep_nonzero_step_frac": 0.9768361581920904,
+        "unseen_probe": {
+          "4": 0.359375,
+          "8": 0.296875,
+          "12": 0.25,
+          "16": 0.21875
+        },
+        "b_final": [
+          0.0,
+          0.0033610104583203793,
+          0.021376758813858032,
+          0.13534554839134216,
+          0.1282035857439041
+        ],
+        "b_step_diff_mean": 0.03420758710708469,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.0353437103331089,
+            "r_bar": 0.034180648624897,
+            "silent_frac": 0.7996109127998352,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.02075226977467537,
+            "r_bar": 0.022921832278370857,
+            "silent_frac": 0.8093385100364685,
+            "sat_frac": 0.0,
+            "bg_current": 0.0033610104583203793,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0374348983168602,
+            "r_bar": 0.03634946048259735,
+            "silent_frac": 0.712890625,
+            "sat_frac": 0.0,
+            "bg_current": 0.021376758813858032,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.03125,
+            "r_bar": 0.031441256403923035,
+            "silent_frac": 0.6484375,
+            "sat_frac": 0.0,
+            "bg_current": 0.13534554839134216,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.042801156640052795,
+            "r_bar": 0.041595201939344406,
+            "silent_frac": 0.6373762488365173,
+            "sat_frac": 0.0,
+            "bg_current": 0.1282035857439041,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      }
+    ],
+    "region_adaptive_all__theta_ON": [
+      {
+        "seed": 201,
+        "tf_4sent": 0.8780487804878049,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.9796610169491525,
+        "unseen_probe": {
+          "4": 0.34375,
+          "8": 0.25,
+          "12": 0.265625,
+          "16": 0.265625
+        },
+        "b_final": [
+          0.006714531220495701,
+          0.01801885850727558,
+          0.03512401878833771,
+          0.13644269108772278,
+          0.141230046749115
+        ],
+        "b_step_diff_mean": 0.03123540903907269,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03258754685521126,
+            "r_bar": 0.03287552669644356,
+            "silent_frac": 0.8093385100364685,
+            "sat_frac": 0.0,
+            "bg_current": 0.006714531220495701,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.022535668686032295,
+            "r_bar": 0.021606629714369774,
+            "silent_frac": 0.8035019636154175,
+            "sat_frac": 0.0,
+            "bg_current": 0.01801885850727558,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0354817695915699,
+            "r_bar": 0.034551624208688736,
+            "silent_frac": 0.72265625,
+            "sat_frac": 0.0,
+            "bg_current": 0.03512401878833771,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0328776054084301,
+            "r_bar": 0.031366925686597824,
+            "silent_frac": 0.625,
+            "sat_frac": 0.0,
+            "bg_current": 0.13644269108772278,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.038985151797533035,
+            "r_bar": 0.039898402988910675,
+            "silent_frac": 0.5891088843345642,
+            "sat_frac": 0.0,
+            "bg_current": 0.141230046749115,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 202,
+        "tf_4sent": 0.8292682926829268,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.975894538606403,
+        "unseen_probe": {
+          "4": 0.328125,
+          "8": 0.265625,
+          "12": 0.265625,
+          "16": 0.25
+        },
+        "b_final": [
+          0.0,
+          0.009941158816218376,
+          0.01962203159928322,
+          0.13019952178001404,
+          0.14086443185806274
+        ],
+        "b_step_diff_mean": 0.03184757670387626,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.04247730225324631,
+            "r_bar": 0.03307028487324715,
+            "silent_frac": 0.7626459002494812,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.019455254077911377,
+            "r_bar": 0.02246369607746601,
+            "silent_frac": 0.8229572176933289,
+            "sat_frac": 0.0,
+            "bg_current": 0.009941158816218376,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0345052108168602,
+            "r_bar": 0.03551032394170761,
+            "silent_frac": 0.712890625,
+            "sat_frac": 0.0,
+            "bg_current": 0.01962203159928322,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0328776054084301,
+            "r_bar": 0.03112882375717163,
+            "silent_frac": 0.626953125,
+            "sat_frac": 0.0,
+            "bg_current": 0.13019952178001404,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.04207920655608177,
+            "r_bar": 0.03939176723361015,
+            "silent_frac": 0.5655940771102905,
+            "sat_frac": 0.0,
+            "bg_current": 0.14086443185806274,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 203,
+        "tf_4sent": 0.8292682926829268,
+        "level_c_exact": 1.0,
+        "ep_nonzero_step_frac": 0.9757062146892655,
+        "unseen_probe": {
+          "4": 0.390625,
+          "8": 0.15625,
+          "12": 0.265625,
+          "16": 0.203125
+        },
+        "b_final": [
+          0.0,
+          0.006502597592771053,
+          0.02199397422373295,
+          0.1277296394109726,
+          0.1391318440437317
+        ],
+        "b_step_diff_mean": 0.030911377537995575,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03631647303700447,
+            "r_bar": 0.032733626663684845,
+            "silent_frac": 0.7821011543273926,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.018320363014936447,
+            "r_bar": 0.021867262199521065,
+            "silent_frac": 0.8365758657455444,
+            "sat_frac": 0.0,
+            "bg_current": 0.006502597592771053,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0358072929084301,
+            "r_bar": 0.034607209265232086,
+            "silent_frac": 0.7421875,
+            "sat_frac": 0.0,
+            "bg_current": 0.02199397422373295,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0328776054084301,
+            "r_bar": 0.03082931973040104,
+            "silent_frac": 0.630859375,
+            "sat_frac": 0.0,
+            "bg_current": 0.1277296394109726,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.04011963680386543,
+            "r_bar": 0.03884528949856758,
+            "silent_frac": 0.5792078971862793,
+            "sat_frac": 0.0,
+            "bg_current": 0.1391318440437317,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 204,
+        "tf_4sent": 0.8536585365853658,
+        "level_c_exact": 1.0,
+        "ep_nonzero_step_frac": 0.9766478342749529,
+        "unseen_probe": {
+          "4": 0.40625,
+          "8": 0.328125,
+          "12": 0.15625,
+          "16": 0.25
+        },
+        "b_final": [
+          0.018772846087813377,
+          0.022635046392679214,
+          0.03915303200483322,
+          0.13402386009693146,
+          0.1386668086051941
+        ],
+        "b_step_diff_mean": 0.030310827866196634,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03469520062208176,
+            "r_bar": 0.031246058642864227,
+            "silent_frac": 0.7879377603530884,
+            "sat_frac": 0.0,
+            "bg_current": 0.018772846087813377,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.019130999222397804,
+            "r_bar": 0.021434269845485687,
+            "silent_frac": 0.8307393193244934,
+            "sat_frac": 0.0,
+            "bg_current": 0.022635046392679214,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0343424491584301,
+            "r_bar": 0.03438499942421913,
+            "silent_frac": 0.748046875,
+            "sat_frac": 0.0,
+            "bg_current": 0.03915303200483322,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0310872420668602,
+            "r_bar": 0.030936410650610924,
+            "silent_frac": 0.634765625,
+            "sat_frac": 0.0,
+            "bg_current": 0.13402386009693146,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.042801156640052795,
+            "r_bar": 0.03925836458802223,
+            "silent_frac": 0.5655940771102905,
+            "sat_frac": 0.0,
+            "bg_current": 0.1386668086051941,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 205,
+        "tf_4sent": 0.8780487804878049,
+        "level_c_exact": 0.0,
+        "ep_nonzero_step_frac": 0.9775894538606403,
+        "unseen_probe": {
+          "4": 0.296875,
+          "8": 0.21875,
+          "12": 0.265625,
+          "16": 0.21875
+        },
+        "b_final": [
+          0.0011695540742948651,
+          0.01712830178439617,
+          0.028694147244095802,
+          0.1332814246416092,
+          0.14309437572956085
+        ],
+        "b_step_diff_mean": 0.031265313358744606,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03274967521429062,
+            "r_bar": 0.03281969204545021,
+            "silent_frac": 0.7996109127998352,
+            "sat_frac": 0.0,
+            "bg_current": 0.0011695540742948651,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.018320361152291298,
+            "r_bar": 0.021738626062870026,
+            "silent_frac": 0.8268482685089111,
+            "sat_frac": 0.0,
+            "bg_current": 0.01712830178439617,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0384114608168602,
+            "r_bar": 0.035061877220869064,
+            "silent_frac": 0.703125,
+            "sat_frac": 0.0,
+            "bg_current": 0.028694147244095802,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.02880859375,
+            "r_bar": 0.03102421760559082,
+            "silent_frac": 0.662109375,
+            "sat_frac": 0.0,
+            "bg_current": 0.1332814246416092,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.04084158316254616,
+            "r_bar": 0.03948448225855827,
+            "silent_frac": 0.5717821717262268,
+            "sat_frac": 0.0,
+            "bg_current": 0.14309437572956085,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      }
+    ],
+    "region_adaptive_no_out__theta_OFF": [
+      {
+        "seed": 201,
+        "tf_4sent": 0.926829268292683,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.9787193973634651,
+        "unseen_probe": {
+          "4": 0.453125,
+          "8": 0.25,
+          "12": 0.234375,
+          "16": 0.25
+        },
+        "b_final": [
+          0.007206978742033243,
+          0.007479904219508171,
+          0.029120195657014847,
+          0.14006640017032623,
+          0.0
+        ],
+        "b_step_diff_mean": 0.026099123165477068,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.0332360565662384,
+            "r_bar": 0.03370878845453262,
+            "silent_frac": 0.8073930144309998,
+            "sat_frac": 0.0,
+            "bg_current": 0.007206978742033243,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.025453956797719002,
+            "r_bar": 0.02295665256679058,
+            "silent_frac": 0.7976653575897217,
+            "sat_frac": 0.0,
+            "bg_current": 0.007479904219508171,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0372721366584301,
+            "r_bar": 0.035307954996824265,
+            "silent_frac": 0.703125,
+            "sat_frac": 0.0,
+            "bg_current": 0.029120195657014847,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.03011067770421505,
+            "r_bar": 0.03141697868704796,
+            "silent_frac": 0.658203125,
+            "sat_frac": 0.0,
+            "bg_current": 0.14006640017032623,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.024958746507763863,
+            "r_bar": 0.024471430107951164,
+            "silent_frac": 0.8205445408821106,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 202,
+        "tf_4sent": 0.8536585365853658,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.9753295668549906,
+        "unseen_probe": {
+          "4": 0.328125,
+          "8": 0.265625,
+          "12": 0.25,
+          "16": 0.234375
+        },
+        "b_final": [
+          0.0,
+          0.0,
+          0.011561495251953602,
+          0.12971295416355133,
+          0.0
+        ],
+        "b_step_diff_mean": 0.026870666618924587,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.04312581196427345,
+            "r_bar": 0.03396567329764366,
+            "silent_frac": 0.7840467095375061,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.024481194093823433,
+            "r_bar": 0.024351652711629868,
+            "silent_frac": 0.7762646079063416,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0367838554084301,
+            "r_bar": 0.03637729957699776,
+            "silent_frac": 0.705078125,
+            "sat_frac": 0.0,
+            "bg_current": 0.011561495251953602,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0336914099752903,
+            "r_bar": 0.03160270303487778,
+            "silent_frac": 0.623046875,
+            "sat_frac": 0.0,
+            "bg_current": 0.12971295416355133,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.02753712795674801,
+            "r_bar": 0.025278683751821518,
+            "silent_frac": 0.7982673048973083,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 203,
+        "tf_4sent": 0.8536585365853658,
+        "level_c_exact": 0.0,
+        "ep_nonzero_step_frac": 0.9757062146892655,
+        "unseen_probe": {
+          "4": 0.375,
+          "8": 0.265625,
+          "12": 0.234375,
+          "16": 0.265625
+        },
+        "b_final": [
+          0.0,
+          0.0,
+          0.014364968985319138,
+          0.12720605731010437,
+          0.0
+        ],
+        "b_step_diff_mean": 0.02578650548821315,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03874837979674339,
+            "r_bar": 0.033866655081510544,
+            "silent_frac": 0.7898832559585571,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.021238649263978004,
+            "r_bar": 0.024120980873703957,
+            "silent_frac": 0.8190661668777466,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0411783866584301,
+            "r_bar": 0.03562858700752258,
+            "silent_frac": 0.689453125,
+            "sat_frac": 0.0,
+            "bg_current": 0.014364968985319138,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0304361991584301,
+            "r_bar": 0.031497955322265625,
+            "silent_frac": 0.654296875,
+            "sat_frac": 0.0,
+            "bg_current": 0.12720605731010437,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.025165017694234848,
+            "r_bar": 0.024063844233751297,
+            "silent_frac": 0.806930661201477,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 204,
+        "tf_4sent": 0.9024390243902439,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.976271186440678,
+        "unseen_probe": {
+          "4": 0.265625,
+          "8": 0.296875,
+          "12": 0.28125,
+          "16": 0.21875
+        },
+        "b_final": [
+          0.017041046172380447,
+          0.009473726153373718,
+          0.032443419098854065,
+          0.13598477840423584,
+          0.0
+        ],
+        "b_step_diff_mean": 0.025560979405418037,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.036802854388952255,
+            "r_bar": 0.03214617073535919,
+            "silent_frac": 0.7821011543273926,
+            "sat_frac": 0.0,
+            "bg_current": 0.017041046172380447,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.02302205003798008,
+            "r_bar": 0.02269662357866764,
+            "silent_frac": 0.8093385100364685,
+            "sat_frac": 0.0,
+            "bg_current": 0.009473726153373718,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0388997420668602,
+            "r_bar": 0.03490769863128662,
+            "silent_frac": 0.705078125,
+            "sat_frac": 0.0,
+            "bg_current": 0.032443419098854065,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.02978515811264515,
+            "r_bar": 0.031076010316610336,
+            "silent_frac": 0.65234375,
+            "sat_frac": 0.0,
+            "bg_current": 0.13598477840423584,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.029187293723225594,
+            "r_bar": 0.02508220076560974,
+            "silent_frac": 0.7883663177490234,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 205,
+        "tf_4sent": 0.8536585365853658,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.9764595103578154,
+        "unseen_probe": {
+          "4": 0.34375,
+          "8": 0.234375,
+          "12": 0.25,
+          "16": 0.21875
+        },
+        "b_final": [
+          0.003304583253338933,
+          0.005159443244338036,
+          0.021149925887584686,
+          0.13566121459007263,
+          0.0
+        ],
+        "b_step_diff_mean": 0.026068836636841296,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03437094762921333,
+            "r_bar": 0.03380042314529419,
+            "silent_frac": 0.8035019636154175,
+            "sat_frac": 0.0,
+            "bg_current": 0.003304583253338933,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.01848248951137066,
+            "r_bar": 0.02326732501387596,
+            "silent_frac": 0.8249027132987976,
+            "sat_frac": 0.0,
+            "bg_current": 0.005159443244338036,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0367838516831398,
+            "r_bar": 0.036412276327610016,
+            "silent_frac": 0.720703125,
+            "sat_frac": 0.0,
+            "bg_current": 0.021149925887584686,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0315755233168602,
+            "r_bar": 0.03152066469192505,
+            "silent_frac": 0.638671875,
+            "sat_frac": 0.0,
+            "bg_current": 0.13566121459007263,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.026196369901299477,
+            "r_bar": 0.025653647258877754,
+            "silent_frac": 0.8032178282737732,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      }
+    ],
+    "region_adaptive_no_out__theta_ON": [
+      {
+        "seed": 201,
+        "tf_4sent": 0.7317073170731707,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.9792843691148776,
+        "unseen_probe": {
+          "4": 0.5,
+          "8": 0.21875,
+          "12": 0.234375,
+          "16": 0.265625
+        },
+        "b_final": [
+          0.00899718701839447,
+          0.021517785266041756,
+          0.036047812551259995,
+          0.13741251826286316,
+          0.0
+        ],
+        "b_step_diff_mean": 0.024604018370155245,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.033398184925317764,
+            "r_bar": 0.03288185968995094,
+            "silent_frac": 0.8035019636154175,
+            "sat_frac": 0.0,
+            "bg_current": 0.00899718701839447,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.02285992167890072,
+            "r_bar": 0.021669121459126472,
+            "silent_frac": 0.7976653575897217,
+            "sat_frac": 0.0,
+            "bg_current": 0.021517785266041756,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0367838554084301,
+            "r_bar": 0.034551266580820084,
+            "silent_frac": 0.70703125,
+            "sat_frac": 0.0,
+            "bg_current": 0.036047812551259995,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0291341170668602,
+            "r_bar": 0.03136506304144859,
+            "silent_frac": 0.671875,
+            "sat_frac": 0.0,
+            "bg_current": 0.13741251826286316,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.014748349785804749,
+            "r_bar": 0.016299791634082794,
+            "silent_frac": 0.8613861203193665,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 202,
+        "tf_4sent": 0.9024390243902439,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.9753295668549906,
+        "unseen_probe": {
+          "4": 0.375,
+          "8": 0.265625,
+          "12": 0.171875,
+          "16": 0.234375
+        },
+        "b_final": [
+          0.0,
+          0.013657497242093086,
+          0.020346537232398987,
+          0.13069413602352142,
+          0.0
+        ],
+        "b_step_diff_mean": 0.025319222873076797,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.04199092090129852,
+            "r_bar": 0.032832447439432144,
+            "silent_frac": 0.7723735570907593,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.01961738057434559,
+            "r_bar": 0.022399306297302246,
+            "silent_frac": 0.8249027132987976,
+            "sat_frac": 0.0,
+            "bg_current": 0.013657497242093086,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0343424491584301,
+            "r_bar": 0.03564872220158577,
+            "silent_frac": 0.724609375,
+            "sat_frac": 0.0,
+            "bg_current": 0.020346537232398987,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0322265625,
+            "r_bar": 0.03105810284614563,
+            "silent_frac": 0.626953125,
+            "sat_frac": 0.0,
+            "bg_current": 0.13069413602352142,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.016707921400666237,
+            "r_bar": 0.016243960708379745,
+            "silent_frac": 0.8465346693992615,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 203,
+        "tf_4sent": 0.8780487804878049,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.975517890772128,
+        "unseen_probe": {
+          "4": 0.421875,
+          "8": 0.203125,
+          "12": 0.296875,
+          "16": 0.28125
+        },
+        "b_final": [
+          0.0,
+          0.0096608130261302,
+          0.022915411740541458,
+          0.12774407863616943,
+          0.0
+        ],
+        "b_step_diff_mean": 0.024543768912553787,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.036640726029872894,
+            "r_bar": 0.03247318044304848,
+            "silent_frac": 0.7859922051429749,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.019455252215266228,
+            "r_bar": 0.022021150216460228,
+            "silent_frac": 0.8249027132987976,
+            "sat_frac": 0.0,
+            "bg_current": 0.0096608130261302,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0369466133415699,
+            "r_bar": 0.03449128940701485,
+            "silent_frac": 0.728515625,
+            "sat_frac": 0.0,
+            "bg_current": 0.022915411740541458,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0345052108168602,
+            "r_bar": 0.030813362449407578,
+            "silent_frac": 0.607421875,
+            "sat_frac": 0.0,
+            "bg_current": 0.12774407863616943,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.017429867759346962,
+            "r_bar": 0.01591463014483452,
+            "silent_frac": 0.837871253490448,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 204,
+        "tf_4sent": 0.8780487804878049,
+        "level_c_exact": 0.0,
+        "ep_nonzero_step_frac": 0.976271186440678,
+        "unseen_probe": {
+          "4": 0.3125,
+          "8": 0.296875,
+          "12": 0.25,
+          "16": 0.28125
+        },
+        "b_final": [
+          0.022409386932849884,
+          0.02512316405773163,
+          0.03936164081096649,
+          0.13399383425712585,
+          0.0
+        ],
+        "b_step_diff_mean": 0.023835373821202665,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03485732525587082,
+            "r_bar": 0.031168874353170395,
+            "silent_frac": 0.7859922051429749,
+            "sat_frac": 0.0,
+            "bg_current": 0.022409386932849884,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.020265888422727585,
+            "r_bar": 0.021240288391709328,
+            "silent_frac": 0.8229572176933289,
+            "sat_frac": 0.0,
+            "bg_current": 0.02512316405773163,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0348307341337204,
+            "r_bar": 0.034130968153476715,
+            "silent_frac": 0.736328125,
+            "sat_frac": 0.0,
+            "bg_current": 0.03936164081096649,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0314127616584301,
+            "r_bar": 0.030628882348537445,
+            "silent_frac": 0.630859375,
+            "sat_frac": 0.0,
+            "bg_current": 0.13399383425712585,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.019183170050382614,
+            "r_bar": 0.016492223367094994,
+            "silent_frac": 0.823019802570343,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      },
+      {
+        "seed": 205,
+        "tf_4sent": 0.9024390243902439,
+        "level_c_exact": 0.5,
+        "ep_nonzero_step_frac": 0.9774011299435028,
+        "unseen_probe": {
+          "4": 0.375,
+          "8": 0.265625,
+          "12": 0.234375,
+          "16": 0.265625
+        },
+        "b_final": [
+          0.006671244744211435,
+          0.020465321838855743,
+          0.029920753091573715,
+          0.13408949971199036,
+          0.0
+        ],
+        "b_step_diff_mean": 0.02433892380213365,
+        "region_diag": {
+          "P_ctx_fast": {
+            "firing_rate": 0.03291180357336998,
+            "r_bar": 0.032838426530361176,
+            "silent_frac": 0.8035019636154175,
+            "sat_frac": 0.0,
+            "bg_current": 0.006671244744211435,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.01961738057434559,
+            "r_bar": 0.021685723215341568,
+            "silent_frac": 0.8132295608520508,
+            "sat_frac": 0.0,
+            "bg_current": 0.020465321838855743,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0382486991584301,
+            "r_bar": 0.03507966548204422,
+            "silent_frac": 0.701171875,
+            "sat_frac": 0.0,
+            "bg_current": 0.029920753091573715,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.0286458358168602,
+            "r_bar": 0.03098265826702118,
+            "silent_frac": 0.666015625,
+            "sat_frac": 0.0,
+            "bg_current": 0.13408949971199036,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.016192244365811348,
+            "r_bar": 0.016150647774338722,
+            "silent_frac": 0.8428217768669128,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        },
+        "eval_freeze_ok": true
+      }
+    ]
+  }
+}
