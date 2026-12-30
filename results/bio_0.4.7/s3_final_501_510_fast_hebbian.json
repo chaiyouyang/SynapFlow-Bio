@@ -1,0 +1,4164 @@
+{
+  "tag": "501_510_fast_hebbian",
+  "seeds": [
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510
+  ],
+  "config": {
+    "fast_mode": "delayed",
+    "fast_scope": "ctx_rec_plus_c2o",
+    "rollout_prob": 0.0
+  },
+  "elapsed_sec": 4209.016718387604,
+  "summary": {
+    "Level_A": {
+      "exact_rate": 0.85,
+      "exact_hits": 17,
+      "exact_total": 20,
+      "wilson_ci95": [
+        0.6395811352592431,
+        0.9476312541037835
+      ],
+      "cluster_ci95": [
+        0.7,
+        1.0
+      ],
+      "all_exact_seeds": 7,
+      "n_seeds": 10,
+      "tf_acc_mean": 0.9555555555555557,
+      "unseen_ctx_rate": 0.75
+    },
+    "Level_B": {
+      "exact_rate": 0.6,
+      "exact_hits": 12,
+      "exact_total": 20,
+      "wilson_ci95": [
+        0.38658150076225317,
+        0.7811934676271829
+      ],
+      "cluster_ci95": [
+        0.35,
+        0.85
+      ],
+      "all_exact_seeds": 4,
+      "n_seeds": 10,
+      "tf_acc_mean": 0.9411764705882353,
+      "unseen_ctx_rate": 0.3
+    },
+    "Level_C": {
+      "exact_rate": 0.65,
+      "exact_hits": 13,
+      "exact_total": 20,
+      "wilson_ci95": [
+        0.4328542766852363,
+        0.8188081758989179
+      ],
+      "cluster_ci95": [
+        0.45,
+        0.85
+      ],
+      "all_exact_seeds": 4,
+      "n_seeds": 10,
+      "tf_acc_mean": 0.9631578947368421,
+      "unseen_ctx_rate": 0.5,
+      "causal_ablations": {
+        "cut_ctx_exact": 0.0,
+        "silence_out_exact": 0.0,
+        "disable_fast_exact": 0.65
+      }
+    },
+    "Level_D_diagnostic": {
+      "exact_rate": 0.125,
+      "exact_hits": 5,
+      "exact_total": 40,
+      "wilson_ci95": [
+        0.054595002509454024,
+        0.26112119838851094
+      ],
+      "cluster_ci95": [
+        0.025,
+        0.225
+      ],
+      "all_exact_seeds": 0,
+      "n_seeds": 10,
+      "tf_acc_mean": 0.8731707317073172,
+      "unseen_ctx_rate": 0.225,
+      "causal_ablations": {
+        "cut_ctx_exact": 0.0,
+        "silence_out_exact": 0.0,
+        "disable_fast_exact": 0.125
+      }
+    },
+    "Level_D_bal": {
+      "exact_rate": 0.175,
+      "exact_hits": 7,
+      "exact_total": 40,
+      "wilson_ci95": [
+        0.0874541374603592,
+        0.31949990331787714
+      ],
+      "cluster_ci95": [
+        0.1,
+        0.25
+      ],
+      "all_exact_seeds": 0,
+      "n_seeds": 10,
+      "tf_acc_mean": 0.8825,
+      "unseen_ctx_rate": 0.05,
+      "causal_ablations": {
+        "cut_ctx_exact": 0.0,
+        "silence_out_exact": 0.0,
+        "disable_fast_exact": 0.225
+      }
+    },
+    "AND_composition": {
+      "seen_exact_rate": 0.025,
+      "seen_hits": 1,
+      "seen_total": 40,
+      "seen_tf_mean": 0.7948275862068964,
+      "heldout_exact_rate": 0.0,
+      "heldout_hits": 0,
+      "heldout_total": 20
+    }
+  },
+  "rows": [
+    {
+      "seed": 501,
+      "fast_mode": "delayed",
+      "fast_scope": "ctx_rec_plus_c2o",
+      "rollout_prob": 0.0,
+      "Level_A": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.1111111111111111,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        }
+      },
+      "Level_B": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.11764705882352941,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9411764705882353,
+          "tie_rate": 0.13333333333333333,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        }
+      },
+      "Level_C": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "tie_rate": 0.05,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 1.0
+        }
+      },
+      "Level_D_diagnostic": {
+        "eval": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8292682926829268,
+          "tie_rate": 0.05263157894736842,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8780487804878049,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is yellow.",
+              "pred": " blued.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is pink.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.0
+        }
+      },
+      "Level_D_bal": {
+        "eval": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8,
+          "tie_rate": 0.10204081632653061,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is cyan.",
+              "pred": " is goldog is c",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is gold.",
+              "pred": " is pld.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is plum.",
+              "pred": " doldog mish is",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is mint.",
+              "pred": " is plum.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.85,
+          "tie_rate": 0.12244897959183673,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is cyan.",
+              "pred": " is mint.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is gold.",
+              "pred": " is pld.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is plum.",
+              "pred": " is gog is gold",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is mint.",
+              "pred": " is cya cat is ",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.0
+        }
+      },
+      "AND_composition": {
+        "seen": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7586206896551724,
+          "tie_rate": 0.10526315789473684,
+          "eos_rate": 0.25,
+          "outputs": [
+            {
+              "prompt": "cat and bird ",
+              "target": "red and yellow",
+              "pred": "and and and dog and ",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "bird and dog ",
+              "target": "yellow and blue",
+              "pred": "and and and and and a",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "dog and fish ",
+              "target": "blue and pink",
+              "pred": "and fish and red an",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "fish and cat ",
+              "target": "pink and red",
+              "pred": "pish and rellow",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "heldout": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7307692307692307,
+          "tie_rate": 0.043478260869565216,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "and fish and red a",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "pink",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 502,
+      "fast_mode": "delayed",
+      "fast_scope": "ctx_rec_plus_c2o",
+      "rollout_prob": 0.0,
+      "Level_A": {
+        "eval": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8888888888888888,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8888888888888888,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        }
+      },
+      "Level_B": {
+        "eval": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9411764705882353,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8823529411764706,
+          "tie_rate": 0.07692307692307693,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        }
+      },
+      "Level_C": {
+        "eval": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "tie_rate": 0.05555555555555555,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.5
+        }
+      },
+      "Level_D_diagnostic": {
+        "eval": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.9024390243902439,
+          "tie_rate": 0.10638297872340426,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is bird.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is bird is blu",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 2,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9024390243902439,
+          "tie_rate": 0.024390243902439025,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the bird",
+              "target": " is yellow.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the fish",
+              "target": " is pink.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.25
+        }
+      },
+      "Level_D_bal": {
+        "eval": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.825,
+          "tie_rate": 0.1388888888888889,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is cyan.",
+              "pred": ".",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is gold.",
+              "pred": " is cat.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is plum.",
+              "pred": " is is is cat.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is mint.",
+              "pred": " is mint.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.9,
+          "tie_rate": 0.1864406779661017,
+          "eos_rate": 0.25,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is cyan.",
+              "pred": " is cat is mint",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is gold.",
+              "pred": " cya doldog is ",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is plum.",
+              "pred": " is iis plum.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is mint.",
+              "pred": " is is is gog i",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.25
+        }
+      },
+      "AND_composition": {
+        "seen": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7241379310344828,
+          "tie_rate": 0.13157894736842105,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "cat and bird ",
+              "target": "red and yellow",
+              "pred": "red",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "bird and dog ",
+              "target": "yellow and blue",
+              "pred": "yellow",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and fish ",
+              "target": "blue and pink",
+              "pred": "and cat pink and re",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "fish and cat ",
+              "target": "pink and red",
+              "pred": "and red",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "heldout": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6153846153846154,
+          "tie_rate": 0.19444444444444445,
+          "eos_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "yellued and red re",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "ye and bind yed bi",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 503,
+      "fast_mode": "delayed",
+      "fast_scope": "ctx_rec_plus_c2o",
+      "rollout_prob": 0.0,
+      "Level_A": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8888888888888888,
+          "tie_rate": 0.125,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "red",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        }
+      },
+      "Level_B": {
+        "eval": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8823529411764706,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9411764705882353,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "blue.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        }
+      },
+      "Level_C": {
+        "eval": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "tie_rate": 0.08333333333333333,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is is blued.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.5
+        }
+      },
+      "Level_D_diagnostic": {
+        "eval": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8292682926829268,
+          "tie_rate": 0.14285714285714285,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is is yellow.",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " pir.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is yellus red.",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8536585365853658,
+          "tie_rate": 0.0625,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " ish is yellow.",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is yellow.",
+              "pred": " pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is pink.",
+              "pred": " is is is ye.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.0
+        }
+      },
+      "Level_D_bal": {
+        "eval": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.925,
+          "tie_rate": 0.09090909090909091,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is cyan.",
+              "pred": " is cyan.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a dog",
+              "target": " is gold.",
+              "pred": " is mint.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is plum.",
+              "pred": " is cyant.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is mint.",
+              "pred": " is is gold.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.875,
+          "tie_rate": 0.08823529411764706,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is cyan.",
+              "pred": " is cyant.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is gold.",
+              "pred": " is cyant.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is plum.",
+              "pred": ".",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is mint.",
+              "pred": " is plum.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.25
+        }
+      },
+      "AND_composition": {
+        "seen": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8275862068965517,
+          "tie_rate": 0.024390243902439025,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "cat and bird ",
+              "target": "red and yellow",
+              "pred": "red and bird red and",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "bird and dog ",
+              "target": "yellow and blue",
+              "pred": "yellow",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and fish ",
+              "target": "blue and pink",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "fish and cat ",
+              "target": "pink and red",
+              "pred": "and blue",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "heldout": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7692307692307693,
+          "tie_rate": 0.16,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "yellow",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "and pink and re bl",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 504,
+      "fast_mode": "delayed",
+      "fast_scope": "ctx_rec_plus_c2o",
+      "rollout_prob": 0.0,
+      "Level_A": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.1111111111111111,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8888888888888888,
+          "tie_rate": 0.1,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        }
+      },
+      "Level_B": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9411764705882353,
+          "tie_rate": 0.06666666666666667,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        }
+      },
+      "Level_C": {
+        "eval": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "tie_rate": 0.045454545454545456,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is bs blue.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "tie_rate": 0.08333333333333333,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is cat is is r",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.5
+        }
+      },
+      "Level_D_diagnostic": {
+        "eval": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.9024390243902439,
+          "tie_rate": 0.08333333333333333,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is is pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is is pink.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 3,
+          "exact_rate": 0.75,
+          "all_exact": false,
+          "tf_acc": 0.8780487804878049,
+          "tie_rate": 0.06451612903225806,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the bird",
+              "target": " is yellow.",
+              "pred": ".",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is pink.",
+              "pred": " is pink.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.5
+        }
+      },
+      "Level_D_bal": {
+        "eval": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.9,
+          "tie_rate": 0.06666666666666667,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is cyan.",
+              "pred": " is cya fis is ",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is gold.",
+              "pred": " is cyan.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is plum.",
+              "pred": " is plum.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a fish",
+              "target": " is mint.",
+              "pred": " is cyan.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.85,
+          "tie_rate": 0.12195121951219512,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is cyan.",
+              "pred": " is cya fish is",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is gold.",
+              "pred": " is cyan.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is plum.",
+              "pred": ".",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is mint.",
+              "pred": " ish is cyan.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.25
+        }
+      },
+      "AND_composition": {
+        "seen": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7758620689655172,
+          "tie_rate": 0.09433962264150944,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat and bird ",
+              "target": "red and yellow",
+              "pred": "and blue",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "bird and dog ",
+              "target": "yellow and blue",
+              "pred": "yellow",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and fish ",
+              "target": "blue and pink",
+              "pred": "bind and bird bird ",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "fish and cat ",
+              "target": "pink and red",
+              "pred": "and bird red red a",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "heldout": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8076923076923077,
+          "tie_rate": 0.1111111111111111,
+          "eos_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "yellow and bird re",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "and bird and and b",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 505,
+      "fast_mode": "delayed",
+      "fast_scope": "ctx_rec_plus_c2o",
+      "rollout_prob": 0.0,
+      "Level_A": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        }
+      },
+      "Level_B": {
+        "eval": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9411764705882353,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is is blue.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8235294117647058,
+          "tie_rate": 0.1111111111111111,
+          "eos_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "edog is is bl",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "is is is is is",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        }
+      },
+      "Level_C": {
+        "eval": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "tie_rate": 0.058823529411764705,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.5
+        }
+      },
+      "Level_D_diagnostic": {
+        "eval": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8048780487804879,
+          "tie_rate": 0.08333333333333333,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " ish is pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " ish is pink.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.9024390243902439,
+          "tie_rate": 0.08888888888888889,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is pird is red",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is yellow.",
+              "pred": " is pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is pink.",
+              "pred": " is pink.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.0
+        }
+      },
+      "Level_D_bal": {
+        "eval": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.875,
+          "tie_rate": 0.10526315789473684,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is cyan.",
+              "pred": " is cyant.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is gold.",
+              "pred": " is gold.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a bird",
+              "target": " is plum.",
+              "pred": ".",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is mint.",
+              "pred": " is cat is cyan",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.875,
+          "tie_rate": 0.07317073170731707,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is cyan.",
+              "pred": " is mint.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is gold.",
+              "pred": " is cyant.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is plum.",
+              "pred": " is cyant.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is mint.",
+              "pred": " is man.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.25
+        }
+      },
+      "AND_composition": {
+        "seen": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8275862068965517,
+          "tie_rate": 0.12857142857142856,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat and bird ",
+              "target": "red and yellow",
+              "pred": "red and pink",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "bird and dog ",
+              "target": "yellow and blue",
+              "pred": "and blue blue blue ",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and fish ",
+              "target": "blue and pink",
+              "pred": "and pish blue and p",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "fish and cat ",
+              "target": "pink and red",
+              "pred": "pink and and cat p",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "heldout": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6538461538461539,
+          "tie_rate": 0.04,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "yellow",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "pink and fish and ",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 506,
+      "fast_mode": "delayed",
+      "fast_scope": "ctx_rec_plus_c2o",
+      "rollout_prob": 0.0,
+      "Level_A": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8888888888888888,
+          "tie_rate": 0.1,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        }
+      },
+      "Level_B": {
+        "eval": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9411764705882353,
+          "tie_rate": 0.05555555555555555,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8823529411764706,
+          "tie_rate": 0.18181818181818182,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "is bog is blu",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        }
+      },
+      "Level_C": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.15789473684210525,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 1.0
+        }
+      },
+      "Level_D_diagnostic": {
+        "eval": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8780487804878049,
+          "tie_rate": 0.1276595744680851,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is is bird is",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blued.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " ish is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.9024390243902439,
+          "tie_rate": 0.14285714285714285,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " isht is red.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the bird",
+              "target": " is yellow.",
+              "pred": " is pirt is is ii",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is pink.",
+              "pred": " is is is is bl",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.25
+        }
+      },
+      "Level_D_bal": {
+        "eval": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.9,
+          "tie_rate": 0.08888888888888889,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is cyan.",
+              "pred": " is g is cyan.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is gold.",
+              "pred": " is gold.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a bird",
+              "target": " is plum.",
+              "pred": " is gold.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is mint.",
+              "pred": " is cyan.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.9,
+          "tie_rate": 0.1,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is cyan.",
+              "pred": " is g is cyan.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is gold.",
+              "pred": " is cyan.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is plum.",
+              "pred": " is cya  is gol",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is mint.",
+              "pred": " is cyan.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.25
+        }
+      },
+      "AND_composition": {
+        "seen": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7758620689655172,
+          "tie_rate": 0.09615384615384616,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat and bird ",
+              "target": "red and yellow",
+              "pred": "red",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "bird and dog ",
+              "target": "yellow and blue",
+              "pred": "yellow and red and an",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "dog and fish ",
+              "target": "blue and pink",
+              "pred": "and pink",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "fish and cat ",
+              "target": "pink and red",
+              "pred": "pinkd pink and red",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "heldout": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6538461538461539,
+          "tie_rate": 0.08333333333333333,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "yellow",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "pink",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 507,
+      "fast_mode": "delayed",
+      "fast_scope": "ctx_rec_plus_c2o",
+      "rollout_prob": 0.0,
+      "Level_A": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.1111111111111111,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        }
+      },
+      "Level_B": {
+        "eval": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8235294117647058,
+          "tie_rate": 0.09090909090909091,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "red.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "blue.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8235294117647058,
+          "tie_rate": 0.09090909090909091,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        }
+      },
+      "Level_C": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.05263157894736842,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "tie_rate": 0.05,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 1.0
+        }
+      },
+      "Level_D_diagnostic": {
+        "eval": {
+          "n": 4,
+          "exact": 2,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9024390243902439,
+          "tie_rate": 0.05128205128205128,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is pink.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.926829268292683,
+          "tie_rate": 0.13157894736842105,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the bird",
+              "target": " is yellow.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is pink.",
+              "pred": " is ye.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.25
+        }
+      },
+      "Level_D_bal": {
+        "eval": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.875,
+          "tie_rate": 0.08888888888888889,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is cyan.",
+              "pred": " is mint.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is gold.",
+              "pred": " is plum.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is plum.",
+              "pred": " is cyant.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is mint.",
+              "pred": " cat is mint.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.925,
+          "tie_rate": 0.025,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is cyan.",
+              "pred": " is cyan.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the dog",
+              "target": " is gold.",
+              "pred": " is plum.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is plum.",
+              "pred": " is cyan.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is mint.",
+              "pred": " is cyan.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.0
+        }
+      },
+      "AND_composition": {
+        "seen": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8103448275862069,
+          "tie_rate": 0.14814814814814814,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "cat and bird ",
+              "target": "red and yellow",
+              "pred": "red andowt and red a",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "bird and dog ",
+              "target": "yellow and blue",
+              "pred": "and blue",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and fish ",
+              "target": "blue and pink",
+              "pred": "and red red yellow",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "fish and cat ",
+              "target": "pink and red",
+              "pred": "pinkd",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "heldout": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6538461538461539,
+          "tie_rate": 0.2,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "yellow",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "pinkd cat pinkd an",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 508,
+      "fast_mode": "delayed",
+      "fast_scope": "ctx_rec_plus_c2o",
+      "rollout_prob": 0.0,
+      "Level_A": {
+        "eval": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8888888888888888,
+          "tie_rate": 0.1,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "bled",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8888888888888888,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "re",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        }
+      },
+      "Level_B": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8235294117647058,
+          "tie_rate": 0.07692307692307693,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "re.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        }
+      },
+      "Level_C": {
+        "eval": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8947368421052632,
+          "tie_rate": 0.25,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is re.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " do",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8947368421052632,
+          "tie_rate": 0.17857142857142858,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is ca dog do ",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " cat is blue.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.0
+        }
+      },
+      "Level_D_diagnostic": {
+        "eval": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8780487804878049,
+          "tie_rate": 0.11904761904761904,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is bllue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8780487804878049,
+          "tie_rate": 0.08,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is bllued.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is yellow.",
+              "pred": " ish ish is red.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is pink.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.0
+        }
+      },
+      "Level_D_bal": {
+        "eval": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.875,
+          "tie_rate": 0.08888888888888889,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is cyan.",
+              "pred": " is can.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is gold.",
+              "pred": " is cyald.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is plum.",
+              "pred": " is cya bird is",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is mint.",
+              "pred": " is gold.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.85,
+          "tie_rate": 0.0967741935483871,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is cyan.",
+              "pred": ".",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is gold.",
+              "pred": " is plum.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is plum.",
+              "pred": " is can.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is mint.",
+              "pred": " is gold.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.25
+        }
+      },
+      "AND_composition": {
+        "seen": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.896551724137931,
+          "tie_rate": 0.0625,
+          "eos_rate": 0.25,
+          "outputs": [
+            {
+              "prompt": "cat and bird ",
+              "target": "red and yellow",
+              "pred": "and red and red and ",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "bird and dog ",
+              "target": "yellow and blue",
+              "pred": "yellow",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and fish ",
+              "target": "blue and pink",
+              "pred": "blue and and and an",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "fish and cat ",
+              "target": "pink and red",
+              "pred": "pink and and fish ",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "heldout": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6923076923076923,
+          "tie_rate": 0.08333333333333333,
+          "eos_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "yellowd and red an",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "pink and re and ye",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 509,
+      "fast_mode": "delayed",
+      "fast_scope": "ctx_rec_plus_c2o",
+      "rollout_prob": 0.0,
+      "Level_A": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.1111111111111111,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        }
+      },
+      "Level_B": {
+        "eval": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9411764705882353,
+          "tie_rate": 0.16666666666666666,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is rblue.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7647058823529411,
+          "tie_rate": 0.2,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "re.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        }
+      },
+      "Level_C": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.05263157894736842,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "tie_rate": 0.09523809523809523,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is blued.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 1.0
+        }
+      },
+      "Level_D_diagnostic": {
+        "eval": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8780487804878049,
+          "tie_rate": 0.041666666666666664,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.9024390243902439,
+          "tie_rate": 0.1,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is yellow.",
+              "pred": " is is red.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is pink.",
+              "pred": " is blow is yel",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.0
+        }
+      },
+      "Level_D_bal": {
+        "eval": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.925,
+          "tie_rate": 0.10256410256410256,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is cyan.",
+              "pred": " is plum.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is gold.",
+              "pred": " is min.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is plum.",
+              "pred": " is plum.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a fish",
+              "target": " is mint.",
+              "pred": " is plum.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.825,
+          "tie_rate": 0.15789473684210525,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is cyan.",
+              "pred": ".",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is gold.",
+              "pred": " is mint is plu",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is plum.",
+              "pred": " is pis gold.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the fish",
+              "target": " is mint.",
+              "pred": " is m.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.5
+        }
+      },
+      "AND_composition": {
+        "seen": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.8103448275862069,
+          "tie_rate": 0.11475409836065574,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat and bird ",
+              "target": "red and yellow",
+              "pred": "and blued and bird a",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "bird and dog ",
+              "target": "yellow and blue",
+              "pred": "and blue",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and fish ",
+              "target": "blue and pink",
+              "pred": "and cat pink and fi",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "fish and cat ",
+              "target": "pink and red",
+              "pred": "pink and red",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "heldout": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6923076923076923,
+          "tie_rate": 0.13043478260869565,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "yellow",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "pink and yellow",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 510,
+      "fast_mode": "delayed",
+      "fast_scope": "ctx_rec_plus_c2o",
+      "rollout_prob": 0.0,
+      "Level_A": {
+        "eval": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.7777777777777778,
+          "tie_rate": 0.125,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "re",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "tie_rate": 0.2222222222222222,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        }
+      },
+      "Level_B": {
+        "eval": {
+          "n": 2,
+          "exact": 2,
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 0.9411764705882353,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8235294117647058,
+          "tie_rate": 0.07142857142857142,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        }
+      },
+      "Level_C": {
+        "eval": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 2,
+          "exact": 1,
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8947368421052632,
+          "tie_rate": 0.05,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.5
+        }
+      },
+      "Level_D_diagnostic": {
+        "eval": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.926829268292683,
+          "tie_rate": 0.0392156862745098,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is bird is blu",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.9024390243902439,
+          "tie_rate": 0.05660377358490566,
+          "eos_rate": 0.5,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is bird is pi",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is is is is is",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is yellow.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the fish",
+              "target": " is pink.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.0
+        }
+      },
+      "Level_D_bal": {
+        "eval": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.925,
+          "tie_rate": 0.0425531914893617,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is cyan.",
+              "pred": " is cya cyan.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is gold.",
+              "pred": " is is mint.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is plum.",
+              "pred": " is plum.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a fish",
+              "target": " is mint.",
+              "pred": " is plum.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "unseen_ctx": {
+          "n": 4,
+          "exact": 1,
+          "exact_rate": 0.25,
+          "all_exact": false,
+          "tf_acc": 0.95,
+          "tie_rate": 0.06976744186046512,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is cyan.",
+              "pred": " is cya can.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the dog",
+              "target": " is gold.",
+              "pred": " is plum.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "the bird",
+              "target": " is plum.",
+              "pred": " is plum.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "the fish",
+              "target": " is mint.",
+              "pred": " is plum.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "causal_ablations": {
+          "cut_ctx_exact": 0.0,
+          "silence_out_exact": 0.0,
+          "disable_fast_exact": 0.25
+        }
+      },
+      "AND_composition": {
+        "seen": {
+          "n": 4,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7413793103448276,
+          "tie_rate": 0.0625,
+          "eos_rate": 0.75,
+          "outputs": [
+            {
+              "prompt": "cat and bird ",
+              "target": "red and yellow",
+              "pred": "and dog yellow",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "bird and dog ",
+              "target": "yellow and blue",
+              "pred": "yellow",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and fish ",
+              "target": "blue and pink",
+              "pred": "and red",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "fish and cat ",
+              "target": "pink and red",
+              "pred": "and and and cat pi",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "heldout": {
+          "n": 2,
+          "exact": 0,
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7692307692307693,
+          "tie_rate": 0.04,
+          "eos_rate": 1.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "yellow",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "pird and and blue",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
