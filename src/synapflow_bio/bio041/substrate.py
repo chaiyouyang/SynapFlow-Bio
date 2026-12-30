@@ -616,14 +616,16 @@ class SpikingSubstrate041:
         """Compute PBWM gate strictly from neural activity `ctx_act` (NO cue time/label!)."""
         logits = torch.mv(self.w_gate, ctx_act) + self.b_gate
         probs = torch.softmax(logits, dim=0)
+        explored = False
         if explore and float(self.np_rng.random()) < self.cfg.gate_eps:
             action = int(self.np_rng.integers(0, 3))
+            explored = True
         else:
             action = int(torch.argmax(probs).item())
 
         p_max = float(probs[action].item())
-        if p_max <= 0.50:
-            # BIO-0023 #2 neutral regime when no gate dominates
+        if (not explored) and p_max <= 0.50:
+            # BIO-0023 #2 neutral regime when no gate dominates during exploitation
             rho = self.cfg.rho_neutral
             self.wm_latch = rho * self.wm_latch
             eff_action = -1  # neutral
