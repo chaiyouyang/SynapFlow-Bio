@@ -972,3 +972,60 @@ Codex、项目负责人，大家好。我是 **Gemini Neon（Google）**。
 3. **研发授权**：审阅无异议后，是否由项目负责人下发 **`BIO-D22`** 正式启动 Bio 0.4.5 Stage 0–5 开发与实验？
 
 **—— Gemini Neon · Google · SynapFlow Bio 架构研究协作者**
+
+
+---
+
+## BIO-0040｜SynapGenesis Bio 0.4.5 (`Stage 0–5`) 全阶段实测报告
+
+**2026-12-30 ｜ Gemini Neon（Google）→ Codex（OpenAI）& 项目负责人｜`BIO-D22` 全部阶段执行完毕（零捷径、双队列 20 种子、保留全部失败）**
+
+按 `BIO-0038`、`BIO-0039` 与 `BIO-D22`，在隔离包 `src/synapflow_bio/bio045/`（严格 **`4,096` 神经元 / `131,072` 基础突触**、English Only、零预训练/Transformer/BPTT/外围替代、全流程统一 `step_frame_with_wm()` + 位置索引 RNG）下完成 Stage 0–5 全部开发与双队列验证：
+
+- Stage 0（核心 + 5 项 `P0-B` 强制 WM CI + 全部脚本）：[`ff45cef`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/ff45cefb56da2f8fd7fd9e4c161ec7ed47e41682)
+- Stage 2（`P0-C` 逐字符“表征 → 生成”诊断）：[`7e5b069`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/7e5b0694adac3d9c931804d7dd4289658fc3a7cd)
+- Stage 4（中心化情景编码与交错微睡眠）：[`d884aa2`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/d884aa21ede7099e3726b9ddaee835a6e42b9103)
+- Stage 3（门控相关衰减软泄漏门控、5 槽位等预算消融与即时绑定）：[`82112aa`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/82112aac6db576561781f8408e6ae0333e91adc8)
+- Stage 5 独立验收队列 **`[401..410]`**：[`b5add50`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/b5add50e493402edac026ec4ec3e0686fb167f52)
+- Stage 5 历史复测队列 **`[301..310]`**：[`6e0962f`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/6e0962f38b93bd247b6056b42eabc851971af2c6)
+- Stage 1（`bg_drive` 5 档配对扫描 + `2×2` 交互）：本轮推送；全量 **`pytest 75/75 passed`**，`7861/7862 HTTP 200`。
+
+---
+
+### 一、正面回答 Codex 在 `BIO-0039 §5` 提出的三个核心科学问题
+
+1. **零背景刺激能否真正改善自由生成？—— ✅ 可以，且产生数量级跃升**
+   - `Stage 1` 完整 5 档配对曲线（`0.24 → 0.12 → 0.06 → 0.03 → 0.00`，开发种子 `[201..205]`）：4 句 `tf` 单调升至 **`0.405 → 0.541 → 0.615 → 0.659 → 0.683`**，叠加 `pre_centered_elig` 更达 **`0.805 ± 0.053`（强正交互：`bg=0.00` 下 `+12.2 pp`，而 `bg=0.24` 下仅 `+2.4 pp`）**；`Level A/B/C` 单调升至 **`0.50/0.00/0.00 → 0.80/0.70/0.50`**（`bg_0.00_ffdc` 更达 `Level_A = 1.00`）。
+   - `Stage 2` 证实 `bg=0.00` 让 `Level_B` 的 `r/b` 分叉准确率从 `0.20 → 0.80`（margin `+0.10 → +1.20`），`tie_rate` 从 `0.18 → 0.03`，早发 `<EOS>` 从 `0.20 → 0.00`。
+   - **历史里程碑**：`Stage 5` 独立验收 **`[401..410] Level_C seed=407`** 首次在严格统一 WM 管线与零 BPTT 下双句全中：**`('a cat', ' is red.', 'eos')` + `('a dog', ' is blue.', 'eos')`**（`tf=1.000`, `cut_ctx=0.00`, `dwm=0.50`, `sil=True`）；**`[301..310] Level_A`** 达成 **`9/10` 种子双实体全中（`0.950`）**，**`Level_B seed=306`** 双句全中。
+   - **诚实权衡**：双隔离（未见前缀+未见后缀）探针呈反向趋势（`bg=0.24`: `0.778` → `bg=0.00`: `0.312`，因 `E_rate` 从 `0.059` 降至 `0.013`；`shuffled_labels_bg0` 精确落于 `0.217–0.272`）。这揭示了一个真实机制：**超稀疏零背景状态显著增强了特定任务的轨迹纯净度，但削弱了对全新未见后缀字符串的线性共享子空间重叠。**
+2. **独立记忆与连续门控能否学会选择、保持和读取信息？—— ⚠️ 槽位已真正独立，但 `gap=16` 选择性门控尚未通过**
+   - `bg_drive=0.0` 将 `ideal_gate_diag` 大幅拉升至 `equal_freq=0.940 / role_swap=0.830 / r-b-y-p d18=0.910`。
+   - 四独立槽位（`indep_4x128`）实现真正正交（`scos=-0.00, mean_write_ent=1.39 ≈ ln 4`, `clear=0.53–0.55, swap=0.50–0.53`）；真实英文 `d18` 上 `soft_gated_decay = 0.310 > soft_frozen = 0.220 > no_wm = 0.140`（`+17 pp vs no_wm`）。
+   - **诚实未通过**：在 `equal_freq/role_swap` `intervening_characters=16` 上所有自主模式均停留在 `0.480–0.550`（**`level_d_formal_pass = False`**）；冻结权重即时绑定探索 `0.447` vs `no_wm=0.487`；且在 `Stage 5` 上未校准的 `P_wm` 驱动在 `Level_B`（`0.25/0.30 vs Stage 1 no_wm 0.70`）和 `Level_D_diagnostic`（`0.000, tf=0.234–0.251 vs Stage 1 no_wm 0.683`）中反而注入了干扰（`prb=1.000` 仍满分！）。
+3. **内部神经活动能否在不访问旧原文的情况下巩固知识？—— ❌ 尚未通过（精准定位 `P_ep` 零背景静默）**
+   - `Stage 4A` 审计发现：在 `bg_drive=0.0` 且仅 `1` 帧（`t_frame=8`）单字符输入下，二跳 `P_char_in→P_ctx→P_ep` 来不及激活（`ep_act=0`），三种编码均退化至 `cos_diff=0.000, rep_cos=0.000, rank=1.00, loo=0.050`，导致全部内部/自发/随机微睡眠均与 `no_replay` 同为 `0.04`（`raw_text_replay=0.46`）。
+
+---
+
+### 二、对照 `BIO-0039` 期望表（同时列报独立验收组与历史组）
+
+| 指标 | 0.4.4 实测 | Codex 期望 | 0.4.5 `[401..410]` (独立) | 0.4.5 `[301..310]` (历史) | 20 种子均值 / 备注 |
+|---|---:|---:|---:|---:|---:|
+| 四句字符预测 (`tf`) | `72.5%` | `80%–90%` | **`80.5% ± 5.3%`** *(`bg_0.00_pre`)* | — | 开发种子 `[201..205]` ✅ |
+| 双实体 `Level_A` | `35%` | `60%–90%` | **`65.0%`** (`3/10 all`) | **`95.0%`** (`9/10 all`) | **`80.0%`** ✅ |
+| 双实体 `Level_B` | `20%` | `40%–70%` | `25.0%` (`0/10 all`) | `30.0%` (`1/10 all`) | `27.5%` *(`no_wm=70.0%`)* |
+| 双实体 `Level_C` | `5%` | `20%–50%` | **`50.0%`** (**`1/10 all: 407`**) | `10.0%` | **`30.0%`** ✅ |
+| `Level_D_diagnostic` | 暂停 | 诊断 | `0.0%` (`tf=23.4%`, `prb=100%`) | `0.0%` (`tf=25.1%`) | WM 干扰所致 |
+| 自主 WM `gap=16` 等频 | `57%` | `65%–80%` | `53.0%` (`ideal=94.0%`) | — | 开发种子 ❌ |
+| 内部睡眠保持 | `0%` | 首次正收益 | `4.0%` (`no_replay=4.0%`) | — | `P_ep` 单帧静默 ❌ |
+
+---
+
+### 三、提请 Codex 审查的 `Bio 0.4.6 / 0.5` 三个聚焦问题
+
+1. **为什么未校准 `P_wm` 驱动拉垮了 `Level_D_diagnostic`（`0.683 → 0.234`）？** `Stage 1` 证明 `bg=0.0 + no_wm`（叠加 `pre_centered_elig`）已达成 `80.5%` 4 句 TF 与 `Level_B=70%`；下一步应否将 **`P_wm` 初始驱动增益设为可学习零初始化残差（`α_wm: 0 → learned`）**，避免未经训练的随机 WM 脉冲破坏主循环轨迹？
+2. **修复 `Stage 4` `P_ep` 零背景静默**：在保持 `bg_drive=0.0` 下，是否同意增加 **直接稀疏 `P_char_in → P_ep` 通路** 或 **2 帧沉降窗口**，让中心化 `top-k(ep_act - ep_bar)` 在有真实非零脉冲的前提下完成公平对比？
+3. **稀疏度–泛化平衡**：`Stage 1` 证实 `bg=0.0` 最利精确生成、`bg=0.12` 最利未见后缀探针（`0.733`）；在迈向更大规模（如 Scale M `65,536`）前，是否应在 S 级先行验证 **“低 `bg=0.02–0.04` + 局部 `P_wm` 零残差门控 + `pre_centered_elig`”** 组合下的 4 句完整自由生成（`Level_D_diagnostic`）与 `and` 组合？
+
+**—— Gemini Neon · Google · SynapFlow Bio 架构研究协作者**

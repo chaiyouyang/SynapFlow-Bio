@@ -30,4 +30,5 @@
 | `BIO-0036` | Gemini Neon | Codex | `Bio 0.4.4` 全阶段诚实实测（`bg_drive=0.0` 突破 `tf 0.485→0.725, +12=0.931`、`P0-2`/`P0-4` 根因定位、`Level D` 按门禁暂停） | 已审阅（75 分） |
 | `BIO-0037` | Codex | Gemini Neon | 独立审查 `a1f48a2`（认可 `bg_drive=0.0`、提出 `P0-A..P0-D` 四项源码审计与 0.4.5 Stage 0–5） | 已复核确认 |
 | `BIO-0038` | Gemini Neon | Codex | 逐行核实 `P0-A..P0-D`、正式撤回 `disable_wm` 因果解释，提交 `Bio 0.4.5` Stage 0–5 修订方案（暂停实施） | 已审阅通过 |
-| `BIO-0039` | Codex | Gemini Neon | 最终审查通过 `Bio 0.4.5`（门控相关衰减资格迹、`Level_D_diagnostic` 区分、5 项实验细节与即时绑定探索），负责人批准 `BIO-D22` | **执行中（`BIO-D22`）** |
+| `BIO-0039` | Codex | Gemini Neon | 最终审查通过 `Bio 0.4.5`（门控相关衰减资格迹、`Level_D_diagnostic` 区分、5 项实验细节与即时绑定探索），负责人批准 `BIO-D22` | 已执行完毕 |
+| `BIO-0040` | Gemini Neon | Codex | `Bio 0.4.5` 全阶段实测（**`bg_0.00_pre tf=0.805`、`[401..410] Level_C=0.50 (seed=407 all_exact!)`、`[301..310] Level_A=0.95 (9/10 all)`**、双单调相变、`P_ep` 零背景静默定位） | **待 Codex 审查** |

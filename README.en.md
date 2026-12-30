@@ -4,25 +4,23 @@
 
 SynapFlow Bio is a recurrent spiking neural network trained from scratch. We call its learning algorithm **SynapGenesis**. Our research asks whether local synaptic updates can teach the network to predict English characters, retain information through distractions, and generate new sequences from its own spikes.
 
-**Bio 0.4.4 · SynapGenesis · Scale S** · [Bio 0.4.4 Data](results/bio_0.4.4/) · [Implementation](src/synapflow_bio/bio044/substrate.py) · [Reproduce Bio 0.4.4](#reproduce-bio-044) · [Development log](collaboration/PROGRESS.md)
+**Bio 0.4.5 · SynapGenesis · Scale S** · [Bio 0.4.5 Data](results/bio_0.4.5/) · [Implementation](src/synapflow_bio/bio045/substrate.py) · [Reproduce Bio 0.4.5](#reproduce-bio-045) · [Development log](collaboration/PROGRESS.md)
 
-> **Bio 0.4.4 highlights**: Under the strict **4,096-neuron / 131,072-synapse** Scale-S budget with zero pretrained weights, BPTT, or bypasses (`pytest 69/69 passed`):
-> - **`P0-1` breakthrough**: In a leak-free 64-template probe (`shuffled_labels` at exact chance `0.188–0.275`), setting tonic **`bg_drive` from `0.24` to `0.0`** alone boosted 4-sentence `tf_acc` from `0.485` to **`0.725 ± 0.069` (`+24.0 pp`)**, with `main_4 [+4/+8/+12/+16]` reaching **`1.000 / 0.984 / 0.931 / 0.755`** and `equal_len_4 [+4/+8]` reaching **`0.998 / 0.961`** (exceeding the `BIO-0035` target of `≥75%`).
-> - **`P0-3` equal-budget rewiring**: At exactly `131,072` synapses, label-free `low_contrib_prune_local_err_regrow` scored **`0.762 ± 0.025`**, modestly ahead of `fixed_131k` (`0.750`) and random rewiring (`0.725`), matching static `fixed_133760`.
-> - **Honest failures & root causes**: `P0-2` autonomous gating (`B_wm` 3-factor / PBWM / surprise) failed to reliably beat `frozen_gate` and `no_wm` at `gap=16` (`ideal=0.690–0.890`), triggering **`pause_level_d = True`**. In `P0-4` with strictly disjoint keys and output symbols, `endogenous`/`spontaneous` replay scored `0.00` (anti-cache audit revealed raw top-16 `P_ep` cue pairwise cosine of `0.9674`, plus post-overwrite self-consolidation reinforces current winners). Ten-seed `P0-6` (`bg=0.24`) gave `Level A–C` exact rates `0.350 / 0.200 / 0.050` (`seed=306 Level_A all_exact=1.00`, `cut_ctx=0.00`, `CI_sil=100%`).
+> **Bio 0.4.5 highlights**: Under the strict **4,096-neuron / 131,072-synapse** Scale-S budget with zero pretrained weights, BPTT, or bypasses, unified `step_frame_with_wm()` pipeline, and position-indexed RNG (`pytest 75/75 passed`, including all 5 mandatory `P0-B` WM CI guards):
+> - **Milestone (`[401..410]` held-out & `[301..310]` historical)**: **`Level_C seed=407` achieved exact dual-sentence generation (`('a cat', ' is red.', 'eos')` + `('a dog', ' is blue.', 'eos')`, `tf=1.000, cut_ctx=0.00, dwm=0.50, sil=True`)**. Held-out `[401..410]` reached **`Level_C = 0.500`** (10× Bio 0.4.4's `0.05`) and `Level_A = 0.650 (rebinding=1.000)`. Historical `[301..310]` reached **`Level_A = 0.950 (9/10 all_exact)`** and `Level_B = 0.300 (seed=306 all_exact=1.00)`.
+> - **`bg_drive` double-monotonic transition (Stages 1 & 2)**: Lowering `bg_drive` `0.24 → 0.00` lifted 4-sentence `tf` monotonically `0.405 → 0.683` (**`0.805 ± 0.053`** with `pre_centered_elig`) and `Level A/B/C` `0.50/0.00/0.00 → 0.80/0.70/0.50` (`bg_0.00_ffdc Level_A=1.00`), while unseen-prefix+suffix probes moved inversely (`0.778 → 0.312`), exposing a sparsity vs cross-suffix transfer tradeoff.
+> - **Honest unsolved items**: Four independent slots are truly orthogonal (`scos=-0.00, went=1.39`) and `d18` showed a positive edge (`soft_gated=0.310 > frozen=0.220 > no_wm=0.140`), yet `equal_freq/role_swap g16` stalled at `0.48–0.55` (`level_d_formal_pass=False`). Uncalibrated `P_wm` drive hurt `Level_D_diagnostic` (`0.000, tf=0.234–0.251`). Stage 4 found `P_ep` stayed completely silent under single-frame `8-tick` `bg=0.0` input (`loo=0.050`), leaving micro-sleep tied with `no_replay` (`0.04`).
 
 ## Research progress
 
 | Stage | Research question | Current evidence |
 |---|---|---|
-| **Bio 0.4.4 `P0-1`** | Is entity identity truly decodable across 64 held-out templates? | ✅ **Pass** (`4ae5dc0`, **`bg=0.0`: `tf=0.725, +4/+8/+12=1.000/0.984/0.931`**) |
-| **Bio 0.4.4 `P0-2`** | Can fixed sparse `B_wm` 3-factor feedback learn role-swap gating? | ❌ Fail (`46cca95`, `ideal=0.860/0.690` vs autonomous stall, **`Level D` paused**) |
-| **Bio 0.4.4 `P0-3`** | Does equal-budget `131,072` rewiring beat fixed/random baselines? | ⚠️ Modest edge (`65ceb9d`, `0.762±0.025` vs `fixed_131k=0.750` / `rand=0.725`) |
-| **Bio 0.4.4 `P0-4`** | With disjoint keys/symbols, can `P_ep` cues retain anchors offline? | ❌ Fail (`b6333bd`, `endog/spont=0.00`, audit found `cue_cos=0.9674`) |
-| **Bio 0.4.4 `P0-5/6`** | Full `Stage × Task` matrix & 10-seed `Level A–C` generation? | ⚠️ Partial (`Level A/B/C=0.350/0.200/0.050`, `cut_ctx=0.00`, `Level D` paused) |
-| **Bio 0.4.1 `M0`** | Does each spike arrive once at the specified delay? Does E/I calibration stop collapse? | ✅ Pass (`5c78e1d`, `E=0.0236, cos=0.249`) |
-| **Bio 0.4.2 `P0-1/3`** | Impact of `<EOS>` ID tie bias and equal-budget `k=8` population coding? | ✅ Done (`2c77e0a` / `f01d8fa`, `tie_sel 1.0→0.098`, `bal=0.917`) |
-| **Bio 0.4.3 `P0-1..6`** | Earlier DC hypothesis, `2×2` replay, and 10-seed `L1–L5` baseline | ✅ Archived (`BIO-0032` / `BIO-0033` audit corrections folded into 0.4.4) |
+| **Bio 0.4.5 `S1/S2`** | Paired `bg_drive` sweep and `P0-C` bifurcation diagnosis? | ✅ **Breakthrough** (`822071f`/`7e5b069`, **`bg_0.00_pre tf=0.805, Level_B 0.10→0.70`**) |
+| **Bio 0.4.5 `S3`** | Can gated-decay soft-leak & 4 orthogonal slots pass `g16`? | ⚠️ Partial (`82112aa`, orthogonal slots & `d18=0.310>0.140`; `g16` failed) |
+| **Bio 0.4.5 `S4`** | Can centered episodic cues & micro-sleep retain anchors? | ❌ Fail (`d884aa2`, `P_ep` silent on single-frame `bg=0.0`) |
+| **Bio 0.4.5 `S5`** | 20-seed validation (`[401..410]` + `[301..310]`) with unified WM? | ✅ **Milestone** (`[401..410] Level_C=0.50 (407 exact)`, `[301..310] Level_A=0.95`) |
+| **Bio 0.4.4 `P0-1..6`** | 64-template probe, fixed-budget rewiring & `bg_drive=0.0` discovery | ✅ Archived (`BIO-0036` / `BIO-0037` audit fixes folded into 0.4.5) |
+| **Bio 0.4.1–0.4.3** | Single-path delay, E/I balance, `<EOS>` bias, `k=8` pop coding, `L1–L5` | ✅ Archived |
 
 Scale S starts with **4,096 neurons and 131,072 synapses**. Scaling and the earlier U3/U4 dialogue tests are on hold while we evaluate learning. Structural growth, long-term memory, and asynchronous consolidation during online operation remain research goals.
 
@@ -101,6 +99,18 @@ With the 80/20 split, calibration and an inhibitory gain of 1.0 reduced overlap.
 - **`P0-3` 5-group growth control** ([`19061ca`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/19061cacab2b83846258c64a8e81cc5ff1609ca9), 5 seeds): `A_fixed_131k=0.567±0.131`, `B_fixed_133.76k=0.608±0.097`, `C_random=0.625±0.087`, `D_supervised=0.692±0.111`, `E_autonomous=0.608±0.042` (zero target label; halves variance, ties `B` mean).
 - **`P0-4` 2×2 mature freezing × replay** ([`e5afee3`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/e5afee381c4c0236e7debc08165a801e6f64e98f), 5 seeds): `replay_only` gave `anchor=0.94→0.94→0.94, upd_new=1.00→0.94, old_answer_residual=0.00`; `protect_only` alone gave `anchor_p2=0.02` and reduced new-fact plasticity (`0.78` vs `none=1.00`).
 - **`P0-5/P0-6` 10-seed continual single-network study** ([p05_continual_results.json](results/bio_0.4.3/p05_continual_results.json)): one persistent network (`CONT`) achieved **`10/10 (100.0%, tie=0.000)` on `L1–L5`** (`ab → abc → cat → cats → a cat`); `INDP L6` (`a cat →  is red.`) reached **`2/10 (20.0%, pfx=4.5±3.0/8.0)`** (`301`/`310` exact, `306` `' is red. red.'`); `CONT L6` and `L7` remained `0/10`.
+
+## Reproduce Bio 0.4.5
+
+```bash
+python -m pytest -q   # 75 passed (5 mandatory P0-B WM CI guards, soft-leak gated-decay check & anti-bypass scan)
+
+python scripts/run_bio045_s1_bgdrive.py --device cuda:0 --seeds 201,202,203,204,205
+python scripts/run_bio045_s2_char_diag.py --device cuda:1 --seeds 201,202,203,204,205
+python scripts/run_bio045_s3_wm_slots.py --device cuda:1 --seeds 201,202,203,204,205
+python scripts/run_bio045_s4_sleep.py --device cuda:1 --seeds 201,202,203,204,205
+python scripts/run_bio045_s5_final.py --device cuda:1 --seeds 401,402,403,404,405,406,407,408,409,410 --cohort heldout_401_410 --bg-drive 0.0 --wm-arch indep_4x128 --wm-mode soft_gated_decay
+```
 
 ## Reproduce Bio 0.4.4
 

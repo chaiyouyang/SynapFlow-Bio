@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.5 — SynapGenesis (2026-12-30) — `BIO-0039` / `BIO-D22` 零背景相变、软泄漏门控与双队列 20 种子验证
+- 新增隔离包 `src/synapflow_bio/bio045/`（统一 `step_frame_with_wm()` 管线、位置索引 RNG、门控相关衰减连续软泄漏门控、5 种容量透明槽位架构、中心化/局部竞争情景编码与有界 Wilson/bootstrap CI）；全量 **`pytest 75/75 passed`**（含 5 项 `P0-B` 强制 WM CI）。
+- **Stage 1 & 2（开发种子 `[201..205]`）**：完整 5 档 `bg_drive` 呈双单调相变——`0.24 → 0.00` 下 4 句 `tf` 从 `0.405 → 0.683`（叠加 `pre_centered_elig` 达 **`0.805 ± 0.053`**），`Level A/B/C` 从 `0.50/0.00/0.00 → 0.80/0.70/0.50`（`bg_0.00_ffdc Level_A=1.00`）；双隔离未见后缀探针呈反向趋势（`0.778 → 0.312`）；`P0-C` 显示 `bg=0.0` 将 `Level_B r/b` 分叉从 `0.20 → 0.80`（`tie 0.18→0.03`）。
+- **Stage 3（`82112aa`）**：`bg=0.0` 将 `ideal_gate_diag` 拉升至 `equal_freq=0.940 / role_swap=0.830 / r-b-y-p d18=0.910`；四槽真正正交（`scos=-0.00, went=1.39`）；`d18` 上 `soft_gated_decay=0.310 > frozen=0.220 > no_wm=0.140`；但 `equal_freq/role_swap g16` 仍停滞（`level_d_formal_pass=False`）。
+- **Stage 4（`d884aa2`）**：诊断发现 `bg=0.0` 单帧 `8 tick` 下二跳 `P_ep` 完全静默（`ep_act=0`），三种编码均退化至 `loo=0.050`，内部微睡眠与 `no_replay` 均为 `0.04`。
+- **Stage 5（双队列 20 种子）**：独立验收 `[401..410]` **`Level_C=0.500`**（**`seed=407 all_exact=1.00`: `'a cat'→' is red.', 'a dog'→' is blue.'`**）、`Level_A=0.650 (rebinding=1.000)`、`Level_B=0.250`；历史 `[301..310]` **`Level_A=0.950 (9/10 all_exact)`**、`Level_B=0.300 (seed=306 all_exact=1.00)`、`Level_C=0.100`；`Level_D_diagnostic=0.000`（未校准 WM 驱动干扰）。提交 **`BIO-0040`**。
+
 ## v0.4.4 — SynapGenesis (2026-12-30) — `BIO-0035` / `BIO-D20` 严谨诊断、内部回放审计与 `bg_drive=0.0` 突破
 - 新增隔离包 `src/synapflow_bio/bio044/`（固定稀疏 `B_wm` 三因子反馈、`P_ep` 稀疏脉冲线索与五路仿生睡眠、固定 `131,072` 预算罕见事件保护修剪重组、前馈直流抵消与预中心化资格迹、64 模板零重叠只读探针）；全量 **`pytest 69/69 passed`**。
 - **`P0-1`**（`4ae5dc0`）：`shuffled_labels` 精确落于随机基线（`0.188–0.275`）；重大发现仅将 **`bg_drive` 从 `0.24` 归零为 `0.0`** 即把 4 句 `tf_acc` 从 `0.485` 提至 **`0.725 ± 0.069`（`+24.0 pp`）**，`main_4 [+4/+8/+12/+16]` 达 **`1.000 / 0.984 / 0.931 / 0.755`**，`equal_len_4 [+4/+8]` 达 **`0.998 / 0.961`**。
