@@ -1,0 +1,415 @@
+{
+  "mode": "t4_t5",
+  "corpus": "Alice's Adventures in Wonderland (Project Gutenberg #11, public domain, stored outside git)",
+  "train_total_chars": 120985,
+  "val_eval_chars": 1000,
+  "heldout_eval_chars": 1000,
+  "device": "NVIDIA GeForce RTX 3080 Ti",
+  "config": {
+    "seed": 601,
+    "t_frame": 8,
+    "bg_drive": 0.0,
+    "region_bg_mode": "global_zero",
+    "eta_readout": 0.05,
+    "eta_hidden": 0.01,
+    "pre_centered_elig": true
+  },
+  "timestamp_utc": "2026-12-30T12:19:20Z",
+  "stages": {
+    "T4_full_novel_pass1": {
+      "pass": 1,
+      "chars_per_pass": 120985,
+      "train_stats": {
+        "elapsed_s": 1271.1978961679997,
+        "s_per_1k_chars": 10.5071571130728,
+        "proj_143k_min": 25.017716205511555,
+        "proj_500k_min": 87.55964260894001,
+        "synapse_util_gt_1e4": 0.888153076171875,
+        "curve": [
+          {
+            "chars": 20000,
+            "online_bpc": 4.712240332669053,
+            "online_acc": 0.1809,
+            "s_per_1k": 9.828767390749999
+          },
+          {
+            "chars": 40000,
+            "online_bpc": 4.328553053729074,
+            "online_acc": 0.22375,
+            "s_per_1k": 10.244848210900091
+          },
+          {
+            "chars": 60000,
+            "online_bpc": 4.133903478028405,
+            "online_acc": 0.2426,
+            "s_per_1k": 10.369342688883384
+          },
+          {
+            "chars": 80000,
+            "online_bpc": 4.025779056504702,
+            "online_acc": 0.2593,
+            "s_per_1k": 10.43957915258743
+          },
+          {
+            "chars": 100000,
+            "online_bpc": 3.9883658171927934,
+            "online_acc": 0.2689,
+            "s_per_1k": 10.526671709079965
+          },
+          {
+            "chars": 120000,
+            "online_bpc": 3.9553193978704813,
+            "online_acc": 0.2754,
+            "s_per_1k": 10.510587004066595
+          },
+          {
+            "chars": 120984,
+            "online_bpc": 4.195246754053227,
+            "online_acc": 0.23780487804878048,
+            "s_per_1k": 10.507086150986915
+          }
+        ],
+        "regions": {
+          "P_ctx_fast": {
+            "firing_rate": 0.025535019114613533,
+            "r_bar": 0.03376629203557968,
+            "silent_frac": 0.8501945734024048,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.010214007459580898,
+            "r_bar": 0.01587645895779133,
+            "silent_frac": 0.924124538898468,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.0244140625,
+            "r_bar": 0.03719969093799591,
+            "silent_frac": 0.83203125,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.017822265625,
+            "r_bar": 0.02024190127849579,
+            "silent_frac": 0.890625,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.02614480070769787,
+            "r_bar": 0.028997452929615974,
+            "silent_frac": 0.8056930303573608,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        }
+      },
+      "first_para_retention": {
+        "bpc": 4.1415364729253845,
+        "acc": 0.23446893787575152,
+        "n_chars": 499,
+        "ep_active_frac": 1.0,
+        "sat_frac": 0.0
+      },
+      "val_eval": {
+        "bpc": 3.9864304741333134,
+        "acc": 0.26626626626626626,
+        "n_chars": 999,
+        "ep_active_frac": 1.0,
+        "sat_frac": 0.0
+      },
+      "heldout_eval": {
+        "bpc": 4.197731139361021,
+        "acc": 0.25225225225225223,
+        "n_chars": 999,
+        "ep_active_frac": 1.0,
+        "sat_frac": 0.0
+      },
+      "seen_unseen_bpc_gap": 0.05619466643563609,
+      "ngram_val": {
+        "unigram": {
+          "bpc": 4.377921062591155,
+          "acc": 0.191
+        },
+        "bigram": {
+          "bpc": 3.3739749688067904,
+          "acc": 0.34134134134134136
+        },
+        "trigram": {
+          "bpc": 2.7458423044423284,
+          "acc": 0.46993987975951906
+        }
+      },
+      "ngram_heldout": {
+        "unigram": {
+          "bpc": 4.486456658523661,
+          "acc": 0.187
+        },
+        "bigram": {
+          "bpc": 3.4965769974783276,
+          "acc": 0.3203203203203203
+        },
+        "trigram": {
+          "bpc": 2.9840632894165795,
+          "acc": 0.44789579158316634
+        }
+      },
+      "short_gen": {
+        "nonempty_rate": 1.0,
+        "word_boundary_rate": 1.0,
+        "char_repeat_rate": 0.030303030303030304,
+        "samples": [
+          {
+            "prompt": "the ",
+            "gen_len": 12,
+            "stop": "hard_cutoff",
+            "preview": "bou don, o"
+          },
+          {
+            "prompt": "and ",
+            "gen_len": 12,
+            "stop": "hard_cutoff",
+            "preview": "to couthe "
+          },
+          {
+            "prompt": "she ",
+            "gen_len": 12,
+            "stop": "hard_cutoff",
+            "preview": ",oneat one"
+          },
+          {
+            "prompt": "was ",
+            "gen_len": 12,
+            "stop": "hard_cutoff",
+            "preview": "aid the  S"
+          },
+          {
+            "prompt": "Alice ",
+            "gen_len": 12,
+            "stop": "hard_cutoff",
+            "preview": "the locked"
+          },
+          {
+            "prompt": "said ",
+            "gen_len": 12,
+            "stop": "hard_cutoff",
+            "preview": "to the wer"
+          }
+        ]
+      },
+      "word_freq_repr": {
+        "hi_internal_cos": 0.21203510709373014,
+        "lo_internal_cos": 0.23458964856607573,
+        "cross_cos": 0.19066384357574861,
+        "n_hi": 8,
+        "n_lo": 8
+      }
+    },
+    "T5_full_novel_pass2": {
+      "pass": 2,
+      "chars_per_pass": 120985,
+      "train_stats": {
+        "elapsed_s": 1242.577545876993,
+        "s_per_1k_chars": 10.270594011414676,
+        "proj_143k_min": 24.4544555177452,
+        "proj_500k_min": 85.58828342845564,
+        "synapse_util_gt_1e4": 0.6493759155273438,
+        "curve": [
+          {
+            "chars": 20000,
+            "online_bpc": 3.99024563362,
+            "online_acc": 0.26305,
+            "s_per_1k": 10.258979148999789
+          },
+          {
+            "chars": 40000,
+            "online_bpc": 4.002120044895884,
+            "online_acc": 0.27,
+            "s_per_1k": 10.241988990799655
+          },
+          {
+            "chars": 60000,
+            "online_bpc": 3.931642092174069,
+            "online_acc": 0.26895,
+            "s_per_1k": 10.178955725233148
+          },
+          {
+            "chars": 80000,
+            "online_bpc": 3.8979353212222065,
+            "online_acc": 0.2786,
+            "s_per_1k": 10.137532680237381
+          },
+          {
+            "chars": 100000,
+            "online_bpc": 3.9026944174679876,
+            "online_acc": 0.28135,
+            "s_per_1k": 10.108061350819916
+          },
+          {
+            "chars": 120000,
+            "online_bpc": 3.897044484793501,
+            "online_acc": 0.2779,
+            "s_per_1k": 10.262882333966626
+          },
+          {
+            "chars": 120984,
+            "online_bpc": 4.09512211474854,
+            "online_acc": 0.25609756097560976,
+            "s_per_1k": 10.270515019928155
+          }
+        ],
+        "regions": {
+          "P_ctx_fast": {
+            "firing_rate": 0.021400777623057365,
+            "r_bar": 0.03375769034028053,
+            "silent_frac": 0.8638132214546204,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.02500000037252903
+          },
+          "P_ctx_slow": {
+            "firing_rate": 0.011186770163476467,
+            "r_bar": 0.018908631056547165,
+            "silent_frac": 0.9202334880828857,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.019999999552965164
+          },
+          "P_wm": {
+            "firing_rate": 0.024658203125,
+            "r_bar": 0.0391949862241745,
+            "silent_frac": 0.830078125,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_ep": {
+            "firing_rate": 0.02197265625,
+            "r_bar": 0.02606009878218174,
+            "silent_frac": 0.861328125,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.029999999329447746
+          },
+          "P_char_out": {
+            "firing_rate": 0.031404703855514526,
+            "r_bar": 0.036202531307935715,
+            "silent_frac": 0.7735148668289185,
+            "sat_frac": 0.0,
+            "bg_current": 0.0,
+            "target_rate": 0.03999999910593033
+          }
+        }
+      },
+      "first_para_retention": {
+        "bpc": 4.038382431024448,
+        "acc": 0.2845691382765531,
+        "n_chars": 499,
+        "ep_active_frac": 1.0,
+        "sat_frac": 0.0
+      },
+      "val_eval": {
+        "bpc": 3.9804193936329306,
+        "acc": 0.25625625625625625,
+        "n_chars": 999,
+        "ep_active_frac": 1.0,
+        "sat_frac": 0.0
+      },
+      "heldout_eval": {
+        "bpc": 4.144069600675709,
+        "acc": 0.24924924924924924,
+        "n_chars": 999,
+        "ep_active_frac": 1.0,
+        "sat_frac": 0.0
+      },
+      "seen_unseen_bpc_gap": 0.10568716965126157,
+      "ngram_val": {
+        "unigram": {
+          "bpc": 4.377921062591155,
+          "acc": 0.191
+        },
+        "bigram": {
+          "bpc": 3.3739749688067904,
+          "acc": 0.34134134134134136
+        },
+        "trigram": {
+          "bpc": 2.7458423044423284,
+          "acc": 0.46993987975951906
+        }
+      },
+      "ngram_heldout": {
+        "unigram": {
+          "bpc": 4.486456658523661,
+          "acc": 0.187
+        },
+        "bigram": {
+          "bpc": 3.4965769974783276,
+          "acc": 0.3203203203203203
+        },
+        "trigram": {
+          "bpc": 2.9840632894165795,
+          "acc": 0.44789579158316634
+        }
+      },
+      "short_gen": {
+        "nonempty_rate": 1.0,
+        "word_boundary_rate": 1.0,
+        "char_repeat_rate": 0.045454545454545456,
+        "samples": [
+          {
+            "prompt": "the ",
+            "gen_len": 12,
+            "stop": "hard_cutoff",
+            "preview": "tof ong in"
+          },
+          {
+            "prompt": "and ",
+            "gen_len": 12,
+            "stop": "hard_cutoff",
+            "preview": "th aad \"a "
+          },
+          {
+            "prompt": "she ",
+            "gen_len": 12,
+            "stop": "hard_cutoff",
+            "preview": "daon, wit "
+          },
+          {
+            "prompt": "was ",
+            "gen_len": 12,
+            "stop": "hard_cutoff",
+            "preview": "wer and Ao"
+          },
+          {
+            "prompt": "Alice ",
+            "gen_len": 12,
+            "stop": "hard_cutoff",
+            "preview": "tiee aad A"
+          },
+          {
+            "prompt": "said ",
+            "gen_len": 12,
+            "stop": "hard_cutoff",
+            "preview": "lichouft e"
+          }
+        ]
+      },
+      "word_freq_repr": {
+        "hi_internal_cos": 0.22174434084445238,
+        "lo_internal_cos": 0.2597531492688826,
+        "cross_cos": 0.20674283320113318,
+        "n_hi": 8,
+        "n_lo": 8
+      }
+    }
+  },
+  "peak_vram_mib": 26.638671875
+}
