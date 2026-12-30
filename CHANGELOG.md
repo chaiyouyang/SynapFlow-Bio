@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.3 — SynapGenesis (2026-12-30) — `BIO-0031` / `BIO-D18` 表征诊断、自主生长与 10 种子连续学习
+- 新增隔离包 `src/synapflow_bio/bio043/`（严格 S 级 `4,096` 神经元；新增 `P_ctx` 稀疏竞争、局部反赫布去相关、快慢双池、严格零目标标签 `autonomous_sprout_synapses`、成熟 E/I 保护掩码与课程 PBWM 显著性/熵正则）。
+- **`P0-1`**（`2348c9f`）：证实正向直流偏置遮蔽假说（`sp_raw=0.856` 而 `sp_cen=-0.333`, `eff_rank=2.99/3.00`）；`combined_all` 将 4 句 `tf_acc` 从 `0.300` 提至 **`0.434 ± 0.035`**（peak `0.500`）。
+- **`P0-2`**（`8f78b86`）：`ideal_gate_diag=0.903 ± 0.040 (cf=0.830)` 证实下游脉冲记忆通路完好；`autonomous_pbwm=0.538` 仍诚实未通过。
+- **`P0-3`**（`19061ca`）：5 组严格生长对照（`A=0.567, B_fixed_133k=0.608, C_random=0.625, D_supervised=0.692, E_autonomous=0.608 ± 0.042`）。
+- **`P0-4`**（`e5afee3`）：3 独立集 × `2×2` 独立消融，`replay_only anchor=0.94→0.94→0.94, upd_new=1.00→0.94, old_res=0.00`；`protect_only` 单用不足以防遗忘。
+- **`P0-5/P0-6`**：**10 配对种子 `[301..310]`** 下单一持续网络 `CONT L1–L5` **`10/10 (100%, tie=0.000)`**；`INDP L6` **`2/10 (' is red.'(eos), pfx=4.5±3.0/8.0)`**；`CONT L6` 与 `L7` 均 `0/10`；全量 **`pytest 62/62 passed`**，同步中英文 README 并提交 **`BIO-0032`**。
+
 ## v0.4.2 — SynapGenesis (2026-12-30) — `BIO-0029` / `BIO-D17` 单变量修复与渐进验证
 - 底层仿生学习算法正式命名为 **SynapGenesis（突触创生）**，新增隔离包 `src/synapflow_bio/bio042/`（支持群体编码 `k∈{1,4,8}`、ID 置换、TTFS 平局裁决、token 无关侧向抑制 WTA、输出频率稳态、真实有界突触萌芽、显式 4 动作 on-policy PBWM 与低维 TD-critic）。
 - **`P0-1`**（`2c77e0a`）：同快照证实 `<EOS>` 编号偏置（`lowest_id tie_sel=1.000, mean_len=1.21` → `ttfs_tie tie_sel=0.098, mean_len=10.76`）。

@@ -4,20 +4,21 @@
 
 SynapFlow Bio 是一个从零训练的循环脉冲神经网络研究项目。我们将底层仿生学习算法命名为 **SynapGenesis（突触创生）**。研究的核心问题是，网络能否通过局部突触更新学会预测英文字符，在干扰中保留信息，并用自身的放电活动生成新序列？
 
-**当前进度 · Bio 0.4.2 · SynapGenesis · S 级**　[Bio 0.4.2 数据](results/bio_0.4.2/) · [算法实现](src/synapflow_bio/bio042/substrate.py) · [复现方法](#复现-bio-042) · [研发日志](collaboration/PROGRESS.md)
+**当前进度 · Bio 0.4.3 · SynapGenesis · S 级**　[Bio 0.4.3 数据](results/bio_0.4.3/) · [算法实现](src/synapflow_bio/bio043/substrate.py) · [复现方法](#复现-bio-043) · [研发日志](collaboration/PROGRESS.md)
 
-> **最新里程碑**：在严格 `4,096` 神经元 / `131,072` 突触、零预训练、零 Transformer、零 BPTT、零外围拼接与零屏蔽 `<EOS>` 条件下，Bio 0.4.2 已完成 `P0-1..P0-5` 单变量修复与渐进验证：`P0-1` 证实 `<EOS>` 编号偏置（`tie_sel 1.000 → 0.098`），`P0-3` 等预算 `k=8` 群体编码将均衡 12 类准确率推升至 **`91.7%`**，`P0-5` 在 `L1–L5` 达成 **`100%`（含 `'a' → ' cat'`）** 并在 **`L6 seed=303` 首次纯脉冲自主输出 `'a cat' → ' is red.' (eos)`**（`8/8` 精确匹配、自主终止）。当前 **`L6` 稳定率 `1/3`、`L7` 多句（`0/3`，`ctx_sep_cos=0.967`）及 `P0-2` 自主门控（`0.528`）仍未通过**，尚未证明开放式英文对话能力。
+> **Bio 0.4.3 最新进展**：在严格 **`4,096` 神经元** S 级、零预训练、零 BPTT、零外围替代下完成 `P0-1..P0-6`：证实 `raw_cos=0.856` 实为正向直流偏置遮蔽（**`centered_cos=-0.333, eff_rank=2.99/3.00`**），`combined_all` 将 4 句 `tf_acc` 提至 `0.434 ± 0.035`；`2×2` 保持消融证明 **`replay_only` 主导无关锚点保持（`0.94`, `old_res=0.00`）**；**10 配对种子下单一持续网络 `CONT L1–L5` 达成 `10/10 (100%, tie=0.000)`**，独立 `L6` 达成 `2/10` 精确输出 `'a cat' → ' is red.' (eos)`（`pfx=4.5±3.0/8.0`）。**诚实未通过项**：`P0-2` 自主门控（`0.538` vs `ideal=0.903`）、`E_autonomous` 均值未胜过等参静态 `B`（`0.608 vs 0.608`）、`CONT L6` 与 `L7` 多句（`0/10`）。
 
 ## 研究进度
 
 | 阶段 | 需要回答的问题 | 公开进度 |
 |---|---|---|
-| **Bio 0.4.1 `M0`** | 脉冲是否按延迟只投递一次？E/I 校准能否消除高兴奋坍缩？ | ✅ 已通过（`5c78e1d`，`E=0.0236, cos=0.249`） |
-| **Bio 0.4.2 `P0-1`** | M3 的 `<EOS>` 早停有多少来自最小编号偏置？ | ✅ 已证实并修复（`2c77e0a`，`tie_sel 1.000 → 0.098`，`mean_len 1.21 → 10.76`） |
-| **Bio 0.4.2 `P0-3`** | 等预算群体编码（`k=1,4,8`）、侧向 WTA 与稳态如何打破平局？ | ✅ 已完成（`f01d8fa`，`eq_k8_pop_homeo bal=0.917, tie=0.111`；`WTA+homeo` 存在负交互） |
-| **Bio 0.4.2 `P0-4`** | 均衡分布、多随机种子与真生长消融下是否真正学习？ | ✅ 已完成（`2803e0b`，5 种子 `hybrid_growth intact=0.658`，`silence=0.000`, `cut_ctx=0.058`, `no_growth=0.567`；待补等终参静态对照） |
-| **Bio 0.4.2 `P0-2`** | 修复 4 动作 on-policy PBWM 后能否自主学会随机线索门控？ | ❌ 未通过（`45483c6`，`lowdim=0.528 / frozen=0.523 / shuffled_M=0.514`，存在 `0.25^17` 探索死锁） |
-| **Bio 0.4.2 `P0-5`** | 英文序列 `L1–L7` 渐进训练能否由真实放电自主生成并停止？ | ⚠️ 突破并部分通过（`L1–L3/L5 3/3`、`L4 v1=3/3`、**`L6 1/3` 跑出 `'a cat' → ' is red.' (eos)`**；`L7 0/3`） |
+| **Bio 0.4.1 `M0`** | 脉冲是否按延迟只投递一次？E/I 校准能否消除坍缩？ | ✅ 已通过（`5c78e1d`，`E=0.0236, cos=0.249`） |
+| **Bio 0.4.2 `P0-1/3`** | `<EOS>` 编号偏置与 `k=8` 等预算群体编码效果？ | ✅ 已完成（`2c77e0a` / `f01d8fa`，`tie_sel 1.0→0.098`, `bal=0.917`） |
+| **Bio 0.4.3 `P0-1`** | 4 句实体真的坍缩了吗？去相关/竞争/快慢分离是否有效？ | ✅ 已完成（`2348c9f`，`cen_cos=-0.333, rank=2.99`, `combined_all tf=0.434`） |
+| **Bio 0.4.3 `P0-2`** | 课程 PBWM (`gap=0→16`) 能否学会自主门控？ | ❌ 未通过（`8f78b86`，`ideal=0.903` vs `auto=0.538`） |
+| **Bio 0.4.3 `P0-3`** | 零标签自主生长能否超越等终参静态与随机新增？ | ⚠️ 持平（`19061ca`，`E_auto=0.608±0.042` vs `B=0.608` / `C=0.625` / `D_sup=0.692`） |
+| **Bio 0.4.3 `P0-4`** | 成熟保护与回放谁主导无关锚点保持？ | ✅ 已完成（`e5afee3`，`replay_only anc=0.94, old_res=0.00`） |
+| **Bio 0.4.3 `P0-5/6`** | 单一持续网络能否连续学会多级序列并经受 10 种子检验？ | ⚠️ 阶段突破（`CONT L1–L5 10/10`, `INDP L6 2/10`, `CONT L6 & L7 0/10`） |
 
 S 级固定使用 **4,096 个神经元、131,072 条初始突触**。当前优先验证学习机制，暂停扩容和旧版 U3/U4 对话评测。动态生长、长期记忆以及在线运行时的异步巩固仍是后续研究目标。
 
@@ -88,6 +89,27 @@ M1 需要区分以下五组，尤其要比较完整训练与只训练输出层�
 - 此次扫描记录的 CUDA 张量峰值分配约 13.47 MiB，范围仅限 M0 脚本，不能用来估算完整训练或 WebUI 的显存需求。
 
 </details>
+
+## Bio 0.4.3 · SynapGenesis 核心实测（4,096 神经元 S 级）
+
+- **`P0-1` 表征直流偏置诊断**（[`2348c9f`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/2348c9f65d3660afd199f746995f4b59c4d05c87)，5 种子）：`same_prefix_diff_entity` 的 `raw_cos=0.856` 而 **`centered_cos=-0.333, eff_rank=2.985/3.00`**；`combined_all`（去相关 + 稀疏竞争 + 快慢双池）将 4 句 `tf_acc` 从 `0.300 ± 0.042` 提至 **`0.434 ± 0.035`**（peak `0.500`, `sat_max=0.000`）。
+- **`P0-2` 课程 PBWM**（[`8f78b86`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/8f78b8663170fe1be1670ab0a721e336900a730c)，5 种子）：`ideal_gate_diag=0.903 ± 0.040 (cf=0.830)` 证明下游脉冲记忆可用；`autonomous_pbwm=0.538 ± 0.026` 仍未通过自主门控。
+- **`P0-3` 5 组严格生长对照**（[`19061ca`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/19061cacab2b83846258c64a8e81cc5ff1609ca9)，5 种子）：`A_fixed_131k=0.567±0.131`、`B_fixed_133.76k=0.608±0.097`、`C_random=0.625±0.087`、`D_supervised=0.692±0.111`、`E_autonomous=0.608±0.042`（零目标标签，方差减半但均值持平 `B`）。
+- **`P0-4` `2×2` 成熟保护 × 回放**（[`e5afee3`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/e5afee381c4c0236e7debc08165a801e6f64e98f)，5 种子）：`replay_only` `anchor=0.94→0.94→0.94, upd_new=1.00→0.94, old_answer_residual=0.00`；`protect_only` 单用 `anchor_p2=0.02` 且略降新知识获取率（`0.78` vs `none=1.00`）。
+- **`P0-5/P0-6` 10 配对种子单网连续学习**（[p05_continual_results.json](results/bio_0.4.3/p05_continual_results.json)）：同一持续网络 `CONT L1–L5`（`ab → abc → cat → cats → a cat`）达成 **`10/10 (100.0%, tie=0.000)`**；`INDP L6`（`a cat →  is red.`）达成 **`2/10 (20.0%, pfx=4.5±3.0/8.0)`**（`301`/`310` 精确命中，另 `306` 输出 `' is red. red.'`）；`CONT L6` 与 `L7` 仍为 `0/10`。
+
+## 复现 Bio 0.4.3
+
+```bash
+python -m pytest -q   # 62 passed（含 AST 反作弊、零目标标签自主生长签名守卫与 theta=1e6 静默审计）
+
+python scripts/run_bio043_p01_repr.py
+python scripts/run_bio043_p02_pbwm.py
+python scripts/run_bio043_p03_growth.py
+python scripts/run_bio043_p04_retention.py
+python scripts/run_bio043_p05_continual.py --seeds 301,302,303,304,305 --device cuda:0 --decorr --sparse-comp --fast-slow --out p05_part_gpu0.json
+python scripts/run_bio043_p05_continual.py --seeds 306,307,308,309,310 --device cuda:1 --decorr --sparse-comp --fast-slow --out p05_part_gpu1.json
+```
 
 ## Bio 0.4.2 · SynapGenesis 核心实测
 

@@ -1,0 +1,3455 @@
+{
+  "stage": "P0-5/P0-6",
+  "timestamp_utc": "2026-12-30T06:36:29Z",
+  "devices": [
+    "NVIDIA GeForce RTX 3090 Ti",
+    "NVIDIA GeForce RTX 3080 Ti"
+  ],
+  "flags": {
+    "decorr": true,
+    "sparse_comp": true,
+    "fast_slow": true
+  },
+  "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310
+  ],
+  "elapsed_s_parts": [
+    2091.505861191996,
+    2149.09389596901
+  ],
+  "continual_summary": {
+    "L1": {
+      "exact_mean": 1.0,
+      "exact_std": 0.0,
+      "pfx_mean": 1.0,
+      "pfx_std": 0.0,
+      "target_len": 1.0,
+      "eos_ok_mean": 1.0,
+      "tie_mean": 0.0,
+      "ci_silence_mean": 1.0
+    },
+    "L2": {
+      "exact_mean": 1.0,
+      "exact_std": 0.0,
+      "pfx_mean": 2.0,
+      "pfx_std": 0.0,
+      "target_len": 2.0,
+      "eos_ok_mean": 1.0,
+      "tie_mean": 0.0,
+      "ci_silence_mean": 1.0
+    },
+    "L3": {
+      "exact_mean": 1.0,
+      "exact_std": 0.0,
+      "pfx_mean": 2.0,
+      "pfx_std": 0.0,
+      "target_len": 2.0,
+      "eos_ok_mean": 1.0,
+      "tie_mean": 0.0,
+      "ci_silence_mean": 1.0
+    },
+    "L4": {
+      "exact_mean": 1.0,
+      "exact_std": 0.0,
+      "pfx_mean": 3.0,
+      "pfx_std": 0.0,
+      "target_len": 3.0,
+      "eos_ok_mean": 1.0,
+      "tie_mean": 0.0,
+      "ci_silence_mean": 1.0
+    },
+    "L5": {
+      "exact_mean": 1.0,
+      "exact_std": 0.0,
+      "pfx_mean": 4.0,
+      "pfx_std": 0.0,
+      "target_len": 4.0,
+      "eos_ok_mean": 1.0,
+      "tie_mean": 0.0,
+      "ci_silence_mean": 1.0
+    },
+    "L6": {
+      "exact_mean": 0.0,
+      "exact_std": 0.0,
+      "pfx_mean": 2.5,
+      "pfx_std": 1.6278820596099706,
+      "target_len": 8.0,
+      "eos_ok_mean": 0.0,
+      "tie_mean": 0.1889393939393939,
+      "ci_silence_mean": 1.0
+    },
+    "L7": {
+      "exact_mean": 0.0,
+      "exact_std": 0.0,
+      "pfx_mean": 0.3,
+      "pfx_std": 0.21794494717703367,
+      "target_len": 9.0,
+      "eos_ok_mean": 0.0,
+      "tie_mean": 0.40051768346595934,
+      "ci_silence_mean": 1.0,
+      "shared_prefix_valid_rate": 0.4,
+      "raw_cos_mean": 0.9537577390670776,
+      "centered_cos_mean": -0.33308950662612913,
+      "eff_rank_mean": 2.99603378226731
+    },
+    "l6_after_l7": {
+      "exact_mean": 0.0,
+      "exact_std": 0.0,
+      "pfx_mean": 0.3,
+      "pfx_std": 0.6403124237432849,
+      "target_len": 8.0,
+      "eos_ok_mean": 0.0,
+      "tie_mean": 0.4585497835497835,
+      "ci_silence_mean": 1.0
+    }
+  },
+  "independent_summary": {
+    "L6": {
+      "exact_mean": 0.2,
+      "exact_std": 0.4000000000000001,
+      "pfx_mean": 4.5,
+      "pfx_std": 2.9748949561287032,
+      "target_len": 8.0,
+      "eos_ok_mean": 0.2,
+      "tie_mean": 0.10561660561660562,
+      "ci_silence_mean": 1.0
+    },
+    "L7": {
+      "exact_mean": 0.0,
+      "exact_std": 0.0,
+      "pfx_mean": 0.325,
+      "pfx_std": 0.2968585521759479,
+      "target_len": 9.0,
+      "eos_ok_mean": 0.0,
+      "tie_mean": 0.3110737168631906,
+      "ci_silence_mean": 1.0,
+      "shared_prefix_valid_rate": 0.3,
+      "raw_cos_mean": 0.932505977153778,
+      "centered_cos_mean": -0.332713320851326,
+      "eff_rank_mean": 2.9924898252283554
+    }
+  },
+  "continual_runs": [
+    {
+      "seed": 301,
+      "stages": {
+        "L1": {
+          "exact_rate": 1.0,
+          "mean_pfx": 1.0,
+          "target_len": 1.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "b",
+              "text": "b",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 1,
+              "target_len": 1,
+              "tie_steps": 0,
+              "total_steps": 2
+            }
+          ],
+          "loss_last": 0.006594486301764846
+        },
+        "L2": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "bc",
+              "text": "bc",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.030444314839163173
+        },
+        "L3": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "at",
+              "text": "at",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.009396551797787348
+        },
+        "L4": {
+          "exact_rate": 1.0,
+          "mean_pfx": 3.0,
+          "target_len": 3.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "ats",
+              "text": "ats",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 3,
+              "target_len": 3,
+              "tie_steps": 0,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 0.0806732012424618
+        },
+        "L5": {
+          "exact_rate": 1.0,
+          "mean_pfx": 4.0,
+          "target_len": 4.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": " cat",
+              "text": " cat",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 4,
+              "target_len": 4,
+              "tie_steps": 0,
+              "total_steps": 5
+            }
+          ],
+          "loss_last": 0.14041136614978314
+        },
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.25,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "ed.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 1,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 0.7613993602303358
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.25,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.55,
+          "shared_prefix_valid_ok": true,
+          "repr": {
+            "raw_cos": 0.9556941390037537,
+            "centered_cos": -0.3331412076950073,
+            "act_var": 0.001416337676346302,
+            "eff_rank": 2.997906521485475,
+            "dist_within": 0.0,
+            "dist_between": 1.9699381192525227,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "dtisisi is ega.ii.",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 8,
+              "total_steps": 18
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": "cre.i gasde..",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 10,
+              "total_steps": 14
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": " d dr",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 10,
+              "tie_steps": 3,
+              "total_steps": 6
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "d",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 1,
+              "total_steps": 2
+            }
+          ],
+          "loss_last": 2.991358505071778
+        }
+      },
+      "l6_after_l7": {
+        "exact_rate": 0.0,
+        "mean_pfx": 0.0,
+        "target_len": 8.0,
+        "eos_ok_rate": 0.0,
+        "tie_rate": 0.6666666666666666,
+        "shared_prefix_valid_ok": null,
+        "repr": null,
+        "ci_silence_ok": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "expected": " is red.",
+            "text": "d ",
+            "stop": "eos",
+            "exact": false,
+            "pfx": 0,
+            "target_len": 8,
+            "tie_steps": 2,
+            "total_steps": 3
+          }
+        ]
+      }
+    },
+    {
+      "seed": 302,
+      "stages": {
+        "L1": {
+          "exact_rate": 1.0,
+          "mean_pfx": 1.0,
+          "target_len": 1.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "b",
+              "text": "b",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 1,
+              "target_len": 1,
+              "tie_steps": 0,
+              "total_steps": 2
+            }
+          ],
+          "loss_last": 0.0026814835728146136
+        },
+        "L2": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "bc",
+              "text": "bc",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.13060978489617506
+        },
+        "L3": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "at",
+              "text": "at",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.06140089345475038
+        },
+        "L4": {
+          "exact_rate": 1.0,
+          "mean_pfx": 3.0,
+          "target_len": 3.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "ats",
+              "text": "ats",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 3,
+              "target_len": 3,
+              "tie_steps": 0,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 0.07289945287629962
+        },
+        "L5": {
+          "exact_rate": 1.0,
+          "mean_pfx": 4.0,
+          "target_len": 4.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": " cat",
+              "text": " cat",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 4,
+              "target_len": 4,
+              "tie_steps": 0,
+              "total_steps": 5
+            }
+          ],
+          "loss_last": 0.060919038392603396
+        },
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.3333333333333333,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "cicst is red.si ed",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 6,
+              "total_steps": 18
+            }
+          ],
+          "loss_last": 1.0773968344124465
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.25,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.20689655172413793,
+          "shared_prefix_valid_ok": true,
+          "repr": {
+            "raw_cos": 0.9520840048789978,
+            "centered_cos": -0.33304110169410706,
+            "act_var": 0.0014383611269295216,
+            "eff_rank": 2.9937099090581323,
+            "dist_within": 0.0,
+            "dist_between": 1.9844313263893127,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "se ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 0,
+              "total_steps": 4
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": "i r rtas ab g",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 3,
+              "total_steps": 14
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": "i  bi ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 2,
+              "total_steps": 7
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "  i",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 9,
+              "tie_steps": 1,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 2.8728296844974945
+        }
+      },
+      "l6_after_l7": {
+        "exact_rate": 0.0,
+        "mean_pfx": 0.0,
+        "target_len": 8.0,
+        "eos_ok_rate": 0.0,
+        "tie_rate": 0.0,
+        "shared_prefix_valid_ok": null,
+        "repr": null,
+        "ci_silence_ok": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "expected": " is red.",
+            "text": "se ",
+            "stop": "eos",
+            "exact": false,
+            "pfx": 0,
+            "target_len": 8,
+            "tie_steps": 0,
+            "total_steps": 4
+          }
+        ]
+      }
+    },
+    {
+      "seed": 303,
+      "stages": {
+        "L1": {
+          "exact_rate": 1.0,
+          "mean_pfx": 1.0,
+          "target_len": 1.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "b",
+              "text": "b",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 1,
+              "target_len": 1,
+              "tie_steps": 0,
+              "total_steps": 2
+            }
+          ],
+          "loss_last": 0.007472696481272578
+        },
+        "L2": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "bc",
+              "text": "bc",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.03824131602110962
+        },
+        "L3": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "at",
+              "text": "at",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.01756380560497443
+        },
+        "L4": {
+          "exact_rate": 1.0,
+          "mean_pfx": 3.0,
+          "target_len": 3.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "ats",
+              "text": "ats",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 3,
+              "target_len": 3,
+              "tie_steps": 0,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 0.06972168828360736
+        },
+        "L5": {
+          "exact_rate": 1.0,
+          "mean_pfx": 4.0,
+          "target_len": 4.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": " cat",
+              "text": " cat",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 4,
+              "target_len": 4,
+              "tie_steps": 0,
+              "total_steps": 5
+            }
+          ],
+          "loss_last": 0.1250135349109769
+        },
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 4.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " is is",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 4,
+              "target_len": 8,
+              "tie_steps": 0,
+              "total_steps": 7
+            }
+          ],
+          "loss_last": 0.5363612014513749
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.25,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.4,
+          "shared_prefix_valid_ok": false,
+          "repr": {
+            "raw_cos": 0.9511382579803467,
+            "centered_cos": -0.3331615626811981,
+            "act_var": 0.0014848901191726327,
+            "eff_rank": 2.9950485008520964,
+            "dist_within": 0.0,
+            "dist_between": 2.0166056752204895,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "  ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 8,
+              "tie_steps": 0,
+              "total_steps": 3
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": "bse  ee bgies ee .",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 8,
+              "total_steps": 18
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": "",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 1,
+              "total_steps": 1
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "tt e.sged e.es . ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 7,
+              "total_steps": 18
+            }
+          ],
+          "loss_last": 2.9949063296969
+        }
+      },
+      "l6_after_l7": {
+        "exact_rate": 0.0,
+        "mean_pfx": 1.0,
+        "target_len": 8.0,
+        "eos_ok_rate": 0.0,
+        "tie_rate": 0.0,
+        "shared_prefix_valid_ok": null,
+        "repr": null,
+        "ci_silence_ok": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "expected": " is red.",
+            "text": "  ",
+            "stop": "eos",
+            "exact": false,
+            "pfx": 1,
+            "target_len": 8,
+            "tie_steps": 0,
+            "total_steps": 3
+          }
+        ]
+      }
+    },
+    {
+      "seed": 304,
+      "stages": {
+        "L1": {
+          "exact_rate": 1.0,
+          "mean_pfx": 1.0,
+          "target_len": 1.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "b",
+              "text": "b",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 1,
+              "target_len": 1,
+              "tie_steps": 0,
+              "total_steps": 2
+            }
+          ],
+          "loss_last": 0.0018425669404678047
+        },
+        "L2": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "bc",
+              "text": "bc",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.03326410691564282
+        },
+        "L3": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "at",
+              "text": "at",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.01733489256973068
+        },
+        "L4": {
+          "exact_rate": 1.0,
+          "mean_pfx": 3.0,
+          "target_len": 3.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "ats",
+              "text": "ats",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 3,
+              "target_len": 3,
+              "tie_steps": 0,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 0.15123250894248486
+        },
+        "L5": {
+          "exact_rate": 1.0,
+          "mean_pfx": 4.0,
+          "target_len": 4.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": " cat",
+              "text": " cat",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 4,
+              "target_len": 4,
+              "tie_steps": 0,
+              "total_steps": 5
+            }
+          ],
+          "loss_last": 0.18883177563548087
+        },
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 4.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.2,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " is ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 4,
+              "target_len": 8,
+              "tie_steps": 1,
+              "total_steps": 5
+            }
+          ],
+          "loss_last": 0.7515595572499129
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.25,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.56,
+          "shared_prefix_valid_ok": false,
+          "repr": {
+            "raw_cos": 0.9529344439506531,
+            "centered_cos": -0.33321142196655273,
+            "act_var": 0.0014231618260964751,
+            "eff_rank": 2.995406630978696,
+            "dist_within": 0.0,
+            "dist_between": 1.9743192791938782,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "  r r",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 8,
+              "tie_steps": 3,
+              "total_steps": 6
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": ".dds.s.s.eic",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 7,
+              "total_steps": 13
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": "gi",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 2,
+              "total_steps": 3
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "i.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 2,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 3.068921402439867
+        }
+      },
+      "l6_after_l7": {
+        "exact_rate": 0.0,
+        "mean_pfx": 0.0,
+        "target_len": 8.0,
+        "eos_ok_rate": 0.0,
+        "tie_rate": 0.5,
+        "shared_prefix_valid_ok": null,
+        "repr": null,
+        "ci_silence_ok": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "expected": " is red.",
+            "text": ".d.rsd ca",
+            "stop": "eos",
+            "exact": false,
+            "pfx": 0,
+            "target_len": 8,
+            "tie_steps": 5,
+            "total_steps": 10
+          }
+        ]
+      }
+    },
+    {
+      "seed": 305,
+      "stages": {
+        "L1": {
+          "exact_rate": 1.0,
+          "mean_pfx": 1.0,
+          "target_len": 1.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "b",
+              "text": "b",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 1,
+              "target_len": 1,
+              "tie_steps": 0,
+              "total_steps": 2
+            }
+          ],
+          "loss_last": 0.019913909025490284
+        },
+        "L2": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "bc",
+              "text": "bc",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.023590415095289547
+        },
+        "L3": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "at",
+              "text": "at",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.04513425100594759
+        },
+        "L4": {
+          "exact_rate": 1.0,
+          "mean_pfx": 3.0,
+          "target_len": 3.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "ats",
+              "text": "ats",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 3,
+              "target_len": 3,
+              "tie_steps": 0,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 0.09279390354640782
+        },
+        "L5": {
+          "exact_rate": 1.0,
+          "mean_pfx": 4.0,
+          "target_len": 4.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": " cat",
+              "text": " cat",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 4,
+              "target_len": 4,
+              "tie_steps": 0,
+              "total_steps": 5
+            }
+          ],
+          "loss_last": 0.0630617125891149
+        },
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 4.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.16666666666666666,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " is i",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 4,
+              "target_len": 8,
+              "tie_steps": 1,
+              "total_steps": 6
+            }
+          ],
+          "loss_last": 0.8956286117721063
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.5,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.32,
+          "shared_prefix_valid_ok": true,
+          "repr": {
+            "raw_cos": 0.955411970615387,
+            "centered_cos": -0.3330911099910736,
+            "act_var": 0.001415096689015627,
+            "eff_rank": 2.9979683485700455,
+            "dist_within": 0.0,
+            "dist_between": 1.9690531492233276,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " i f",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 2,
+              "target_len": 8,
+              "tie_steps": 2,
+              "total_steps": 5
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": "",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 0,
+              "total_steps": 1
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": ".",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 1,
+              "total_steps": 2
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "edr  isr di r gi",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 5,
+              "total_steps": 17
+            }
+          ],
+          "loss_last": 2.8401357469786155
+        }
+      },
+      "l6_after_l7": {
+        "exact_rate": 0.0,
+        "mean_pfx": 2.0,
+        "target_len": 8.0,
+        "eos_ok_rate": 0.0,
+        "tie_rate": 0.4,
+        "shared_prefix_valid_ok": null,
+        "repr": null,
+        "ci_silence_ok": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "expected": " is red.",
+            "text": " ids",
+            "stop": "eos",
+            "exact": false,
+            "pfx": 2,
+            "target_len": 8,
+            "tie_steps": 2,
+            "total_steps": 5
+          }
+        ]
+      }
+    },
+    {
+      "seed": 306,
+      "stages": {
+        "L1": {
+          "exact_rate": 1.0,
+          "mean_pfx": 1.0,
+          "target_len": 1.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "b",
+              "text": "b",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 1,
+              "target_len": 1,
+              "tie_steps": 0,
+              "total_steps": 2
+            }
+          ],
+          "loss_last": 0.029011941514909267
+        },
+        "L2": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "bc",
+              "text": "bc",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.044016193598508835
+        },
+        "L3": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "at",
+              "text": "at",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.03775186402102312
+        },
+        "L4": {
+          "exact_rate": 1.0,
+          "mean_pfx": 3.0,
+          "target_len": 3.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "ats",
+              "text": "ats",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 3,
+              "target_len": 3,
+              "tie_steps": 0,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 0.06831176090054214
+        },
+        "L5": {
+          "exact_rate": 1.0,
+          "mean_pfx": 4.0,
+          "target_len": 4.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": " cat",
+              "text": " cat",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 4,
+              "target_len": 4,
+              "tie_steps": 0,
+              "total_steps": 5
+            }
+          ],
+          "loss_last": 0.13500324273481965
+        },
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 4.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.09090909090909091,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " is is it ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 4,
+              "target_len": 8,
+              "tie_steps": 1,
+              "total_steps": 11
+            }
+          ],
+          "loss_last": 0.710337098974448
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.0,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.375,
+          "shared_prefix_valid_ok": false,
+          "repr": {
+            "raw_cos": 0.9522566795349121,
+            "centered_cos": -0.33311864733695984,
+            "act_var": 0.0014188189525157213,
+            "eff_rank": 2.997201139706485,
+            "dist_within": 0.0,
+            "dist_between": 1.9715330998102825,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "..los .",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 4,
+              "total_steps": 8
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": "r",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 1,
+              "total_steps": 2
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": "e.u.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 1,
+              "total_steps": 5
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 0,
+              "total_steps": 1
+            }
+          ],
+          "loss_last": 3.001948157472438
+        }
+      },
+      "l6_after_l7": {
+        "exact_rate": 0.0,
+        "mean_pfx": 0.0,
+        "target_len": 8.0,
+        "eos_ok_rate": 0.0,
+        "tie_rate": 0.7142857142857143,
+        "shared_prefix_valid_ok": null,
+        "repr": null,
+        "ci_silence_ok": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "expected": " is red.",
+            "text": ".tli.e",
+            "stop": "eos",
+            "exact": false,
+            "pfx": 0,
+            "target_len": 8,
+            "tie_steps": 5,
+            "total_steps": 7
+          }
+        ]
+      }
+    },
+    {
+      "seed": 307,
+      "stages": {
+        "L1": {
+          "exact_rate": 1.0,
+          "mean_pfx": 1.0,
+          "target_len": 1.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "b",
+              "text": "b",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 1,
+              "target_len": 1,
+              "tie_steps": 0,
+              "total_steps": 2
+            }
+          ],
+          "loss_last": 0.001582417287863791
+        },
+        "L2": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "bc",
+              "text": "bc",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.022012922602395218
+        },
+        "L3": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "at",
+              "text": "at",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.04178523551672697
+        },
+        "L4": {
+          "exact_rate": 1.0,
+          "mean_pfx": 3.0,
+          "target_len": 3.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "ats",
+              "text": "ats",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 3,
+              "target_len": 3,
+              "tie_steps": 0,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 0.08861692855134606
+        },
+        "L5": {
+          "exact_rate": 1.0,
+          "mean_pfx": 4.0,
+          "target_len": 4.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": " cat",
+              "text": " cat",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 4,
+              "target_len": 4,
+              "tie_steps": 0,
+              "total_steps": 5
+            }
+          ],
+          "loss_last": 0.10882168570533395
+        },
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 4.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.16666666666666666,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " is .",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 4,
+              "target_len": 8,
+              "tie_steps": 1,
+              "total_steps": 6
+            }
+          ],
+          "loss_last": 0.7177670672535896
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.75,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.41379310344827586,
+          "shared_prefix_valid_ok": false,
+          "repr": {
+            "raw_cos": 0.9526591300964355,
+            "centered_cos": -0.33319899439811707,
+            "act_var": 0.0014516994124278426,
+            "eff_rank": 2.998265708199387,
+            "dist_within": 0.0,
+            "dist_between": 1.9944848616917927,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "ica ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 2,
+              "total_steps": 5
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": " ie. s is",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 2,
+              "target_len": 9,
+              "tie_steps": 3,
+              "total_steps": 10
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": "i i .ecet",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 6,
+              "total_steps": 10
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": " ee",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 9,
+              "tie_steps": 1,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 2.806944967884766
+        }
+      },
+      "l6_after_l7": {
+        "exact_rate": 0.0,
+        "mean_pfx": 0.0,
+        "target_len": 8.0,
+        "eos_ok_rate": 0.0,
+        "tie_rate": 0.6666666666666666,
+        "shared_prefix_valid_ok": null,
+        "repr": null,
+        "ci_silence_ok": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "expected": " is red.",
+            "text": "is",
+            "stop": "eos",
+            "exact": false,
+            "pfx": 0,
+            "target_len": 8,
+            "tie_steps": 2,
+            "total_steps": 3
+          }
+        ]
+      }
+    },
+    {
+      "seed": 308,
+      "stages": {
+        "L1": {
+          "exact_rate": 1.0,
+          "mean_pfx": 1.0,
+          "target_len": 1.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "b",
+              "text": "b",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 1,
+              "target_len": 1,
+              "tie_steps": 0,
+              "total_steps": 2
+            }
+          ],
+          "loss_last": 0.01032172772102058
+        },
+        "L2": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "bc",
+              "text": "bc",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.029632114339619875
+        },
+        "L3": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "at",
+              "text": "at",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.03255125546517471
+        },
+        "L4": {
+          "exact_rate": 1.0,
+          "mean_pfx": 3.0,
+          "target_len": 3.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "ats",
+              "text": "ats",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 3,
+              "target_len": 3,
+              "tie_steps": 0,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 0.08934987941756845
+        },
+        "L5": {
+          "exact_rate": 1.0,
+          "mean_pfx": 4.0,
+          "target_len": 4.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": " cat",
+              "text": " cat",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 4,
+              "target_len": 4,
+              "tie_steps": 0,
+              "total_steps": 5
+            }
+          ],
+          "loss_last": 0.045630044350400564
+        },
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 2.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.18181818181818182,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " i red i .",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 2,
+              "target_len": 8,
+              "tie_steps": 2,
+              "total_steps": 11
+            }
+          ],
+          "loss_last": 1.1297000211018782
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.0,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.4,
+          "shared_prefix_valid_ok": true,
+          "repr": {
+            "raw_cos": 0.9570598602294922,
+            "centered_cos": -0.33300092816352844,
+            "act_var": 0.0013583316467702389,
+            "eff_rank": 2.996484850403602,
+            "dist_within": 0.0,
+            "dist_between": 1.9288320541381836,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "eie.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 2,
+              "total_steps": 5
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": "ie",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 1,
+              "total_steps": 3
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": "",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 1,
+              "total_steps": 1
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 0,
+              "total_steps": 1
+            }
+          ],
+          "loss_last": 2.8826648274093474
+        }
+      },
+      "l6_after_l7": {
+        "exact_rate": 0.0,
+        "mean_pfx": 0.0,
+        "target_len": 8.0,
+        "eos_ok_rate": 0.0,
+        "tie_rate": 0.45454545454545453,
+        "shared_prefix_valid_ok": null,
+        "repr": null,
+        "ci_silence_ok": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "expected": " is red.",
+            "text": "eiei re.ed",
+            "stop": "eos",
+            "exact": false,
+            "pfx": 0,
+            "target_len": 8,
+            "tie_steps": 5,
+            "total_steps": 11
+          }
+        ]
+      }
+    },
+    {
+      "seed": 309,
+      "stages": {
+        "L1": {
+          "exact_rate": 1.0,
+          "mean_pfx": 1.0,
+          "target_len": 1.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "b",
+              "text": "b",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 1,
+              "target_len": 1,
+              "tie_steps": 0,
+              "total_steps": 2
+            }
+          ],
+          "loss_last": 0.012278763111680746
+        },
+        "L2": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "bc",
+              "text": "bc",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.0204637482141455
+        },
+        "L3": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "at",
+              "text": "at",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.06545101727048556
+        },
+        "L4": {
+          "exact_rate": 1.0,
+          "mean_pfx": 3.0,
+          "target_len": 3.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "ats",
+              "text": "ats",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 3,
+              "target_len": 3,
+              "tie_steps": 0,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 0.10262734442949295
+        },
+        "L5": {
+          "exact_rate": 1.0,
+          "mean_pfx": 4.0,
+          "target_len": 4.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": " cat",
+              "text": " cat",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 4,
+              "target_len": 4,
+              "tie_steps": 0,
+              "total_steps": 5
+            }
+          ],
+          "loss_last": 0.07878366187214851
+        },
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 1.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.2222222222222222,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "  ret i.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 8,
+              "tie_steps": 2,
+              "total_steps": 9
+            }
+          ],
+          "loss_last": 0.9192429775228868
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.5,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.43333333333333335,
+          "shared_prefix_valid_ok": false,
+          "repr": {
+            "raw_cos": 0.9547877907752991,
+            "centered_cos": -0.33274802565574646,
+            "act_var": 0.0013744615716859698,
+            "eff_rank": 2.9949942316279707,
+            "dist_within": 0.0,
+            "dist_between": 1.9398040970166524,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "died.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 3,
+              "total_steps": 6
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": "i i",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 1,
+              "total_steps": 4
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": " iet.ed",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 2,
+              "target_len": 10,
+              "tie_steps": 3,
+              "total_steps": 8
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "eibgsrie g ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 6,
+              "total_steps": 12
+            }
+          ],
+          "loss_last": 2.9699089249203863
+        }
+      },
+      "l6_after_l7": {
+        "exact_rate": 0.0,
+        "mean_pfx": 0.0,
+        "target_len": 8.0,
+        "eos_ok_rate": 0.0,
+        "tie_rate": 0.6,
+        "shared_prefix_valid_ok": null,
+        "repr": null,
+        "ci_silence_ok": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "expected": " is red.",
+            "text": "ie a",
+            "stop": "eos",
+            "exact": false,
+            "pfx": 0,
+            "target_len": 8,
+            "tie_steps": 3,
+            "total_steps": 5
+          }
+        ]
+      }
+    },
+    {
+      "seed": 310,
+      "stages": {
+        "L1": {
+          "exact_rate": 1.0,
+          "mean_pfx": 1.0,
+          "target_len": 1.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "b",
+              "text": "b",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 1,
+              "target_len": 1,
+              "tie_steps": 0,
+              "total_steps": 2
+            }
+          ],
+          "loss_last": 0.0068997961934655905
+        },
+        "L2": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": "bc",
+              "text": "bc",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.4297879592825969
+        },
+        "L3": {
+          "exact_rate": 1.0,
+          "mean_pfx": 2.0,
+          "target_len": 2.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "at",
+              "text": "at",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 2,
+              "target_len": 2,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 0.056422283872962
+        },
+        "L4": {
+          "exact_rate": 1.0,
+          "mean_pfx": 3.0,
+          "target_len": 3.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "c",
+              "expected": "ats",
+              "text": "ats",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 3,
+              "target_len": 3,
+              "tie_steps": 0,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 0.09888272359967232
+        },
+        "L5": {
+          "exact_rate": 1.0,
+          "mean_pfx": 4.0,
+          "target_len": 4.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a",
+              "expected": " cat",
+              "text": " cat",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 4,
+              "target_len": 4,
+              "tie_steps": 0,
+              "total_steps": 5
+            }
+          ],
+          "loss_last": 0.1782659964635968
+        },
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 2.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.2777777777777778,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " ir is red r r  r",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 2,
+              "target_len": 8,
+              "tie_steps": 5,
+              "total_steps": 18
+            }
+          ],
+          "loss_last": 1.0048883626094232
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.25,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.34615384615384615,
+          "shared_prefix_valid_ok": false,
+          "repr": {
+            "raw_cos": 0.9535511136054993,
+            "centered_cos": -0.33318206667900085,
+            "act_var": 0.0014358796179294586,
+            "eff_rank": 2.9933519817912146,
+            "dist_within": 0.0,
+            "dist_between": 1.9827234943707783,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "bets cse  .e",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 5,
+              "total_steps": 13
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": ".e srs",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 3,
+              "total_steps": 7
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": " ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 10,
+              "tie_steps": 1,
+              "total_steps": 2
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "cen",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 0,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 2.9346581733246384
+        }
+      },
+      "l6_after_l7": {
+        "exact_rate": 0.0,
+        "mean_pfx": 0.0,
+        "target_len": 8.0,
+        "eos_ok_rate": 0.0,
+        "tie_rate": 0.5833333333333334,
+        "shared_prefix_valid_ok": null,
+        "repr": null,
+        "ci_silence_ok": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "expected": " is red.",
+            "text": "bes in. ree",
+            "stop": "eos",
+            "exact": false,
+            "pfx": 0,
+            "target_len": 8,
+            "tie_steps": 7,
+            "total_steps": 12
+          }
+        ]
+      }
+    }
+  ],
+  "independent_runs": [
+    {
+      "seed": 301,
+      "stages": {
+        "L6": {
+          "exact_rate": 1.0,
+          "mean_pfx": 8.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " is red.",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 8,
+              "target_len": 8,
+              "tie_steps": 0,
+              "total_steps": 9
+            }
+          ],
+          "loss_last": 0.4666314643736069
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.25,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.4,
+          "shared_prefix_valid_ok": false,
+          "repr": {
+            "raw_cos": 0.9331273436546326,
+            "centered_cos": -0.33291372656822205,
+            "act_var": 0.0016654219944030046,
+            "eff_rank": 2.995269515283234,
+            "dist_within": 0.0,
+            "dist_between": 2.135444164276123,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "ired.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 2,
+              "total_steps": 6
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": " leb gbsid i ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 9,
+              "tie_steps": 6,
+              "total_steps": 14
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": ".",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 1,
+              "total_steps": 2
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "..ee  rs re i . d ",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 7,
+              "total_steps": 18
+            }
+          ],
+          "loss_last": 2.5142198352721232
+        }
+      }
+    },
+    {
+      "seed": 302,
+      "stages": {
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 1.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " red red.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 8,
+              "tie_steps": 0,
+              "total_steps": 10
+            }
+          ],
+          "loss_last": 0.3670818666712596
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.0,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.125,
+          "shared_prefix_valid_ok": false,
+          "repr": {
+            "raw_cos": 0.9349768757820129,
+            "centered_cos": -0.33254313468933105,
+            "act_var": 0.0016300599090754986,
+            "eff_rank": 2.9927450663742565,
+            "dist_within": 0.0,
+            "dist_between": 2.1118975480397544,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 0,
+              "total_steps": 1
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": "i",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 1,
+              "total_steps": 2
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": "",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 0,
+              "total_steps": 1
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "idi",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 0,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 2.507226978396547
+        }
+      }
+    },
+    {
+      "seed": 303,
+      "stages": {
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 3.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.125,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " isred.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 3,
+              "target_len": 8,
+              "tie_steps": 1,
+              "total_steps": 8
+            }
+          ],
+          "loss_last": 0.5136193197507125
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.5,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.3333333333333333,
+          "shared_prefix_valid_ok": false,
+          "repr": {
+            "raw_cos": 0.9309465289115906,
+            "centered_cos": -0.3331308960914612,
+            "act_var": 0.0017559978878125548,
+            "eff_rank": 2.9949213981621314,
+            "dist_within": 0.0,
+            "dist_between": 2.1928852001825967,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " i",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 2,
+              "target_len": 8,
+              "tie_steps": 0,
+              "total_steps": 3
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": "r .",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 2,
+              "total_steps": 4
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": "gr ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 2,
+              "total_steps": 4
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": ".se",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 1,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 2.7373462499215684
+        }
+      }
+    },
+    {
+      "seed": 304,
+      "stages": {
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.25,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "is ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 1,
+              "total_steps": 4
+            }
+          ],
+          "loss_last": 0.7124648922337935
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.0,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.3888888888888889,
+          "shared_prefix_valid_ok": false,
+          "repr": {
+            "raw_cos": 0.9314131736755371,
+            "centered_cos": -0.33314478397369385,
+            "act_var": 0.0016893065767362714,
+            "eff_rank": 2.994772166495238,
+            "dist_within": 0.0,
+            "dist_between": 2.1508041620254517,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "isa.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 3,
+              "total_steps": 5
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": "a.b.ea .sdi",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 8,
+              "total_steps": 12
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": ".etis d i. is ilsb",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 3,
+              "total_steps": 18
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 0,
+              "total_steps": 1
+            }
+          ],
+          "loss_last": 2.6707572659541823
+        }
+      }
+    },
+    {
+      "seed": 305,
+      "stages": {
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 6.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.23076923076923078,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " is ret cad.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 6,
+              "target_len": 8,
+              "tie_steps": 3,
+              "total_steps": 13
+            }
+          ],
+          "loss_last": 0.8074487909817925
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.75,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.34285714285714286,
+          "shared_prefix_valid_ok": false,
+          "repr": {
+            "raw_cos": 0.9329337477684021,
+            "centered_cos": -0.33316901326179504,
+            "act_var": 0.0016710053896531463,
+            "eff_rank": 2.9973326268629803,
+            "dist_within": 0.0,
+            "dist_between": 2.139644662539164,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " b",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 8,
+              "tie_steps": 2,
+              "total_steps": 3
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": " ra ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 9,
+              "tie_steps": 1,
+              "total_steps": 5
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": "ish r i ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 1,
+              "total_steps": 9
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "  s  r . ire bl gr",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 9,
+              "tie_steps": 8,
+              "total_steps": 18
+            }
+          ],
+          "loss_last": 2.932835576606208
+        }
+      }
+    },
+    {
+      "seed": 306,
+      "stages": {
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 8.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.07142857142857142,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " is red. red.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 8,
+              "target_len": 8,
+              "tie_steps": 1,
+              "total_steps": 14
+            }
+          ],
+          "loss_last": 0.5078034796393834
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.5,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.3333333333333333,
+          "shared_prefix_valid_ok": true,
+          "repr": {
+            "raw_cos": 0.9319274425506592,
+            "centered_cos": -0.33221879601478577,
+            "act_var": 0.0017541369888931513,
+            "eff_rank": 2.9874934899504755,
+            "dist_within": 0.0,
+            "dist_between": 2.1894563833872476,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "r",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 0,
+              "total_steps": 2
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": "  ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 9,
+              "tie_steps": 2,
+              "total_steps": 3
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": " g",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 10,
+              "tie_steps": 0,
+              "total_steps": 3
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 1,
+              "total_steps": 1
+            }
+          ],
+          "loss_last": 3.0463205095509003
+        }
+      }
+    },
+    {
+      "seed": 307,
+      "stages": {
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 1.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.14285714285714285,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " cat is is re",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 8,
+              "tie_steps": 2,
+              "total_steps": 14
+            }
+          ],
+          "loss_last": 0.5043652209524925
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.0,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.3157894736842105,
+          "shared_prefix_valid_ok": false,
+          "repr": {
+            "raw_cos": 0.934330403804779,
+            "centered_cos": -0.3330869972705841,
+            "act_var": 0.0016223052516579628,
+            "eff_rank": 2.9925210275882472,
+            "dist_within": 0.0,
+            "dist_between": 2.1072590748469033,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "e r  i.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 3,
+              "total_steps": 8
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": "isf i",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 2,
+              "total_steps": 6
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": "a",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 1,
+              "total_steps": 2
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "bs",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 0,
+              "total_steps": 3
+            }
+          ],
+          "loss_last": 2.5917329392556487
+        }
+      }
+    },
+    {
+      "seed": 308,
+      "stages": {
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 4.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.0,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " is c.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 4,
+              "target_len": 8,
+              "tie_steps": 0,
+              "total_steps": 7
+            }
+          ],
+          "loss_last": 0.649416565321959
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.75,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.20833333333333334,
+          "shared_prefix_valid_ok": false,
+          "repr": {
+            "raw_cos": 0.9279400706291199,
+            "centered_cos": -0.33249250054359436,
+            "act_var": 0.0017860865918919444,
+            "eff_rank": 2.9898388598163184,
+            "dist_within": 0.0,
+            "dist_between": 2.2100316683451333,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " i",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 2,
+              "target_len": 8,
+              "tie_steps": 1,
+              "total_steps": 3
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": "",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 1,
+              "total_steps": 1
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": "a",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 1,
+              "total_steps": 2
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": " d re.e.r is b .  ",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "pfx": 1,
+              "target_len": 9,
+              "tie_steps": 2,
+              "total_steps": 18
+            }
+          ],
+          "loss_last": 2.8721217276721167
+        }
+      }
+    },
+    {
+      "seed": 309,
+      "stages": {
+        "L6": {
+          "exact_rate": 0.0,
+          "mean_pfx": 6.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.125,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " is re.",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 6,
+              "target_len": 8,
+              "tie_steps": 1,
+              "total_steps": 8
+            }
+          ],
+          "loss_last": 0.5276153275313286
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.0,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.23076923076923078,
+          "shared_prefix_valid_ok": true,
+          "repr": {
+            "raw_cos": 0.9347087740898132,
+            "centered_cos": -0.3325662612915039,
+            "act_var": 0.001642467686906457,
+            "eff_rank": 2.994221715899582,
+            "dist_within": 0.0,
+            "dist_between": 2.1201942761739097,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": "ed i ien",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 8,
+              "tie_steps": 2,
+              "total_steps": 9
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": ".",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 0,
+              "total_steps": 2
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": "",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 0,
+              "total_steps": 1
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 1,
+              "total_steps": 1
+            }
+          ],
+          "loss_last": 2.895638837639628
+        }
+      }
+    },
+    {
+      "seed": 310,
+      "stages": {
+        "L6": {
+          "exact_rate": 1.0,
+          "mean_pfx": 8.0,
+          "target_len": 8.0,
+          "eos_ok_rate": 1.0,
+          "tie_rate": 0.1111111111111111,
+          "shared_prefix_valid_ok": null,
+          "repr": null,
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " is red.",
+              "stop": "eos",
+              "exact": true,
+              "pfx": 8,
+              "target_len": 8,
+              "tie_steps": 1,
+              "total_steps": 9
+            }
+          ],
+          "loss_last": 0.24626014116578376
+        },
+        "L7": {
+          "exact_rate": 0.0,
+          "mean_pfx": 0.5,
+          "target_len": 9.0,
+          "eos_ok_rate": 0.0,
+          "tie_rate": 0.43243243243243246,
+          "shared_prefix_valid_ok": true,
+          "repr": {
+            "raw_cos": 0.9327554106712341,
+            "centered_cos": -0.3318670988082886,
+            "act_var": 0.0016145504778251052,
+            "eff_rank": 2.985782385851091,
+            "dist_within": 0.0,
+            "dist_between": 2.099958141644796,
+            "entity_loo_acc": 0.0
+          },
+          "ci_silence_ok": 1.0,
+          "samples": [
+            {
+              "prompt": "a cat",
+              "expected": " is red.",
+              "text": " id. i ge  .",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 2,
+              "target_len": 8,
+              "tie_steps": 5,
+              "total_steps": 13
+            },
+            {
+              "prompt": "a dog",
+              "expected": " is blue.",
+              "text": "ed.eereiss  ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 6,
+              "total_steps": 13
+            },
+            {
+              "prompt": "a bird",
+              "expected": " is green.",
+              "text": "d. d is  ",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 10,
+              "tie_steps": 5,
+              "total_steps": 10
+            },
+            {
+              "prompt": "a fish",
+              "expected": " is gray.",
+              "text": "",
+              "stop": "eos",
+              "exact": false,
+              "pfx": 0,
+              "target_len": 9,
+              "tie_steps": 0,
+              "total_steps": 1
+            }
+          ],
+          "loss_last": 2.7821856991484246
+        }
+      }
+    }
+  ]
+}
