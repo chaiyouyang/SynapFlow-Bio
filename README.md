@@ -4,21 +4,22 @@
 
 SynapFlow Bio 是一个从零训练的循环脉冲神经网络研究项目。我们将底层仿生学习算法命名为 **SynapGenesis（突触创生）**。研究的核心问题是，网络能否通过局部突触更新学会预测英文字符，在干扰中保留信息，并用自身的放电活动生成新序列？
 
-**当前进度 · Bio 0.4.5 · SynapGenesis · S 级**　[Bio 0.4.5 数据](results/bio_0.4.5/) · [算法实现](src/synapflow_bio/bio045/substrate.py) · [复现 Bio 0.4.5](#复现-bio-045) · [研发日志](collaboration/PROGRESS.md)
+**当前进度 · Bio 0.4.6 · SynapGenesis · S 级**　[Bio 0.4.6 数据](results/bio_0.4.6/) · [算法实现](src/synapflow_bio/bio046/substrate.py) · [复现 Bio 0.4.6](#复现-bio-046) · [研发日志](collaboration/PROGRESS.md)
 
-> **Bio 0.4.5 最新进展**：在严格 **`4,096` 神经元 / `131,072` 基础突触** S 级、零预训练、零 BPTT、全流程统一 `step_frame_with_wm()` 管线与位置索引 RNG 下完成 Stage 0–5（`pytest 75/75 passed`，含 5 项 `P0-B` 强制 WM CI）：
-> - **历史里程碑（`[401..410]` 独立验收 & `[301..310]` 历史对照）**：**`Level_C seed=407` 首次双句全中（`('a cat', ' is red.', 'eos')` + `('a dog', ' is blue.', 'eos')`，`tf=1.000, cut_ctx=0.00, dwm=0.50, sil=True`）**；`[401..410]` **`Level_C = 0.500`**（`Bio 0.4.4` 为 `0.05`，**10 倍跃升**）、`Level_A = 0.650 (rebinding=1.000)`；`[301..310]` **`Level_A = 0.950 (9/10 all_exact)`**、`Level_B = 0.300 (seed=306 all_exact=1.00)`、`Level_C = 0.100`。
-> - **`bg_drive` 双单调相变（Stage 1 & 2）**：`0.24 → 0.00` 下 4 句 `tf` 单调升至 `0.405 → 0.683`（叠加 `pre_centered_elig` 达 **`0.805 ± 0.053`**），`Level A/B/C` 从 `0.50/0.00/0.00 → 0.80/0.70/0.50`（`bg_0.00_ffdc Level_A=1.00`）；同时双隔离未见后缀探针反向变动（`0.778 → 0.312`），揭示超稀疏度与跨句泛化权衡。
-> - **诚实未通过项**：`Stage 3` 四独立槽位已正交（`scos=-0.00, went=1.39`）且 `d18` 获正信号（`soft_gated=0.310 > frozen=0.220 > no_wm=0.140`），但 `equal_freq/role_swap g16` 仍停滞在 `0.48–0.55`（`level_d_formal_pass=False`）；未校准 `P_wm` 驱动干扰 `Level_D_diagnostic`（`0.000, tf=0.234–0.251`）；`Stage 4` 诊断单帧 `8 tick` 零背景下 `P_ep` 完全静默（`loo=0.050`），微睡眠与 `no_replay` 均为 `0.04`。
+> **Bio 0.4.6 最新突破（`pytest 82/82 passed`，严格 `4,096 / 131,072`、零预训练 / 零 Transformer / 零 BPTT）**：
+> - **四实体突破与全新独立 `[501..510]` 验收**：开启 `pre_centered_elig` 在历史 20 种子将 `Level_D_diagnostic` 从 `0/80 → 23/80 (0.288, tf=0.907)`，`Level_B` 飙升 `+50 pp` 至 **`0.775 (11/20)`**；全新未触碰 `[501..510]` 达成 **`Level_A=0.950 (9/10)`、`Level_C=0.550 (4/10)`、`Level_D=0.300 (12/40, seed=509 命中 3/4)`**，并**首次精确生成 13–15 字符 `"and"` 组合句**（`seen_and_exact=0.050, tf=0.835`）。
+> - **独立自然英文文本 *Alice's Adventures in Wonderland*（`T0–T5`，零语料入库）**：低学习率（`0.05/0.010`）下连续阅读整本小说双遍（`241,970` 字符，**峰值显存 `26.6 MiB`**），在线达 **`3.897 BPC (28.1%)`**、未见 Ch.11 **`val=3.980`**、未见 Ch.12 **`held=4.144`**（领先 `unigram 4.486` 达 **`-0.342 BPC`**），短提示涌现 `'Alice '→'the locked'`。
+> - **`P_ep` 静默修复与区域自适应兴奋性 `b_R`**：纯自然传播 `ep_L4_lowbg_006` 获 `cov=1.00, rank=18.32, LOO=94.0%`；`region_adaptive` 自主将 `b_ep` 升至 `0.133`（`ep_nz 0.534→0.977`）；`global_zero__theta_OFF tf4=0.893`。
+> - **诚实未通过项**：`gap=16` 长延迟 WM 与冻结权重即时绑定（`0.417–0.483`）未突破；四槽功能独立性未成立（`comp_write MI=0.779≈rand=0.779`）；门禁后单帧睡眠仍为 `p3=0.00`（需升级为多步时序回放）。
 
 ## 研究进度
 
 | 阶段 | 需要回答的问题 | 公开进度 |
 |---|---|---|
-| **Bio 0.4.5 `S1/S2`** | `bg_drive=0.0` 配对相变与 `P0-C` 逐字符分叉诊断？ | ✅ **突破**（`822071f`/`7e5b069`，**`bg_0.00_pre tf=0.805, Level_B 0.10→0.70`**） |
-| **Bio 0.4.5 `S3`** | 门控相关衰减软泄漏门控与 4 独立槽位能否通过 `g16`？ | ⚠️ 部分突破（`82112aa`，四槽正交、`d18=0.310>0.140`，`g16` 未通过） |
-| **Bio 0.4.5 `S4`** | 中心化情景编码与交错微睡眠能否维持记忆？ | ❌ 未通过（`d884aa2`，定位 `bg=0.0` 单帧 `P_ep` 静默） |
-| **Bio 0.4.5 `S5`** | 独立 `[401..410]` 与历史 `[301..310]` 20 种子统一管线验收？ | ✅ **里程碑**（`[401..410] Level_C=0.50 (407全中)`, `[301..310] Level_A=0.95`） |
+| **Bio 0.4.6 `S1/S5`** | `pre_centered_elig` 能否突破 4 实体与 `"and"` 组合？ | ✅ **重大突破**（`[501..510] A=95%, C=55%, D=30%`, 首次精确 `"and"`） |
+| **Bio 0.4.6 自然文本** | 4,096 神经元能否从整本真实英文小说自主学习规律？ | ✅ **重大突破**（*Alice* `T5`: `online=3.897, val=3.980, held=4.144 BPC`） |
+| **Bio 0.4.6 `S2/S3/S4`** | `2×2` WM / `α_wm`、`P_ep` 静默修复与 `b_R × theta`？ | ✅ **诊断闭环**（`ep_L4 LOO=94%`, `b_R ep_nz=0.977`, 单帧睡眠未通过） |
+| **Bio 0.4.5 `S1–S5`** | 零背景相变、软泄漏门控与双队列 20 种子（`seed=407` 里程碑） | ✅ 已归档（`BIO-0041`, `85/100`） |
 | **Bio 0.4.4 `P0-1..6`** | 64 模板零重叠探针、等预算重组与 `bg_drive=0.0` 初次发现 | ✅ 已归档（`BIO-0036` / `BIO-0037` 审计修正已并入 0.4.5） |
 | **Bio 0.4.1–0.4.3** | 单路径延迟、E/I 校准、`<EOS>` 偏置、`k=8` 群体编码与连续 `L1–L5` | ✅ 已归档 |
 
@@ -99,6 +100,20 @@ M1 需要区分以下五组，尤其要比较完整训练与只训练输出层�
 - **`P0-3` 5 组严格生长对照**（[`19061ca`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/19061cacab2b83846258c64a8e81cc5ff1609ca9)，5 种子）：`A_fixed_131k=0.567±0.131`、`B_fixed_133.76k=0.608±0.097`、`C_random=0.625±0.087`、`D_supervised=0.692±0.111`、`E_autonomous=0.608±0.042`（零目标标签，方差减半但均值持平 `B`）。
 - **`P0-4` `2×2` 成熟保护 × 回放**（[`e5afee3`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/e5afee381c4c0236e7debc08165a801e6f64e98f)，5 种子）：`replay_only` `anchor=0.94→0.94→0.94, upd_new=1.00→0.94, old_answer_residual=0.00`；`protect_only` 单用 `anchor_p2=0.02` 且略降新知识获取率（`0.78` vs `none=1.00`）。
 - **`P0-5/P0-6` 10 配对种子单网连续学习**（[p05_continual_results.json](results/bio_0.4.3/p05_continual_results.json)）：同一持续网络 `CONT L1–L5`（`ab → abc → cat → cats → a cat`）达成 **`10/10 (100.0%, tie=0.000)`**；`INDP L6`（`a cat →  is red.`）达成 **`2/10 (20.0%, pfx=4.5±3.0/8.0)`**（`301`/`310` 精确命中，另 `306` 输出 `' is red. red.'`）；`CONT L6` 与 `L7` 仍为 `0/10`。
+
+## 复现 Bio 0.4.6
+
+```bash
+python -m pytest -q   # 82 passed（含 P_ep 全零硬拒写、2x2 WM 路由、α_wm 复位、b_R 零 EVAL 漂移与 BPC 基线）
+
+python scripts/run_bio046_s1_baseline.py --device cuda:0 --phase hist --arm preT_no_wm --seeds 401,402,403,404,405,406,407,408,409,410
+python scripts/run_bio046_s2_wm_diag.py --device cuda:1
+python scripts/run_bio046_s3_ep_sleep.py --device cuda:1
+python scripts/run_bio046_s4_region_bg.py --device cuda:1
+python scripts/run_bio046_s5_final.py --device cuda:0 --seeds 501,502,503,504,505,506,507,508,509,510 --wm-policy no_wm --region-bg-mode global_zero
+# 公版小说需先放入 /data/synapflow-bio/corpora/（严禁提交至 Git）
+python scripts/run_bio046_natural_text.py --device cuda:1 --mode t4_t5 --t-frame 8 --eta-readout 0.05 --eta-hidden 0.010
+```
 
 ## 复现 Bio 0.4.5
 

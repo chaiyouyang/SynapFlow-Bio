@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.4.6 — SynapGenesis (2026-12-30) — `BIO-0043` / `BIO-D24` 四实体突破、区域自适应兴奋性与 *Alice* 自然文本双遍通读
+- 新增隔离包 `src/synapflow_bio/bio046/`（`P_ep` 全零硬拒写与 `<90%` 无效守卫、解耦 `2×2` WM 策略×内容、可学习残差 `α_wm` 局部敏感度近似与 `zero_evolving` 对照、`region_adaptive` 慢速兴奋性 `b_R` 与 `theta` 正交开关、BPC / n-gram 基线与紧凑检查点）；消除每 tick 9 处 CUDA `.item()` 阻塞（提速 `1.35×`）；全量 **`pytest 82/82 passed`**。
+- **Stage 1B（20 种子历史配对 `[401..410]+[301..310]`）**：`pre_centered_elig` 单因素将 `Level_D_diagnostic` 从 **`0/80 (0.000, tf=0.679)` → `23/80 (0.288, tf=0.907)`**，`Level_B` 升至 **`0.775 (11/20)`**，`Level_C` 升至 **`0.500 (5/20)`**；同快照 `preT_soft_wm` 首次在全部 4 等级优于推理期 `disable_wm`（`+7.5 ~ +20.0 pp`）。
+- **Stage 2（`1d60711`）**：`2a` 拆解 `P0-2` 内容（`-6.5 pp`）与策略（`-8.0 pp`）；`2b` 证实 `learnable_zero_init` 可逃逸死锁（`Level_D 4/5 >0.01, α=0.041`），`learnable_small_init=0.250` 优于 `fixed_high=0.150`；`2c` 四槽 `MI=0.779≈rand=0.779` 证实 `P0-3`。
+- **Stage 3（`512712a`）**：纯自然传播 `ep_L4_lowbg_006` 彻底解决 `P_ep` 静默（`cov=1.00, rank=18.32, LOO=94.0%, same_last_cos=0.533` 优于直连捷径 `0.801`）；门禁后单帧睡眠仍为 `p3=0.00`。
+- **Stage 4（`460be20`）**：`5×2 b_R × theta` 全 50 次 `eval_freeze_ok=True`；`region_adaptive` 自主唤醒 `b_ep=0.133 / ep_nz=0.977`；`global_zero__theta_OFF tf4=0.893`；`global_low_003__theta_ON` 均衡最佳（`tf4=0.878, L_C=0.700, ep_nz=0.985`）。
+- **Stage 5 全新独立验收 `[501..510]`（`d653c84`/`ba5cdfe`）**：`preT_no_wm` 达 **`A=0.950 (9/10), C=0.550 (4/10), D=0.300 (12/40, seed=509 3/4)`**，并**首次精确生成 `"and"` 组合句**（`seen_and_exact=0.050, tf=0.835`）；`cand (α=0.10+global_low)` 达 `B=0.700 (5/10), D_unseen=0.250`（`α_final` 自主降至 `0.075`）。
+- **自然文本 *Alice's Adventures in Wonderland* `T0–T5`**（零语料入库，`alice_in_git=0`）：低学习率 `0.05/0.010` 彻底消除 `T2` 退化，整本双遍 `T5` 达 **`online=3.897 (28.1%), fp=4.038 (28.5%), val=3.980, held=4.144 (-0.342 vs unigram)`**，峰值显存仅 `26.6 MiB`。提交 **`BIO-0044`**。
+
 ## v0.4.5 — SynapGenesis (2026-12-30) — `BIO-0039` / `BIO-D22` 零背景相变、软泄漏门控与双队列 20 种子验证
 - 新增隔离包 `src/synapflow_bio/bio045/`（统一 `step_frame_with_wm()` 管线、位置索引 RNG、门控相关衰减连续软泄漏门控、5 种容量透明槽位架构、中心化/局部竞争情景编码与有界 Wilson/bootstrap CI）；全量 **`pytest 75/75 passed`**（含 5 项 `P0-B` 强制 WM CI）。
 - **Stage 1 & 2（开发种子 `[201..205]`）**：完整 5 档 `bg_drive` 呈双单调相变——`0.24 → 0.00` 下 4 句 `tf` 从 `0.405 → 0.683`（叠加 `pre_centered_elig` 达 **`0.805 ± 0.053`**），`Level A/B/C` 从 `0.50/0.00/0.00 → 0.80/0.70/0.50`（`bg_0.00_ffdc Level_A=1.00`）；双隔离未见后缀探针呈反向趋势（`0.778 → 0.312`）；`P0-C` 显示 `bg=0.0` 将 `Level_B r/b` 分叉从 `0.20 → 0.80`（`tie 0.18→0.03`）。

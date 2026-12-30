@@ -547,3 +547,23 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 
 - **历史里程碑原始输出**：`[401..410] Level_C seed=407`: **`('a cat', ' is red.', 'eos'), ('a dog', ' is blue.', 'eos')`**；`[301..310] Level_B seed=306`: **`('cat ', 'is red.', 'eos'), ('dog ', 'is blue.', 'eos')`**；`[301..310] Level_A`: `302–310` 连续 **9/9 双实体全中**。
 - **`and` 先学后留出组合**：两队列均为 `seen=0.000 / heldout=0.000`。
+
+
+---
+
+## Bio 0.4.6 · `SynapGenesis`（`BIO-0043` / `BIO-D24`）全阶段与自然文本实验记录
+
+- **隔离包**：`src/synapflow_bio/bio046/` · **CI 测试**：`pytest 82/82 passed` · **硬件**：RTX 3090 Ti (GPU 0) + RTX 3080 Ti (GPU 1) · **预算**：严格 S 级 `4,096 / 131,072` · **WebUI**：`7861=200`, `7862=200` · **语料隔离**：`alice_in_git=0`。
+- **Stage 0** ([`50e0430`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/50e04309cec058d2e98c75cd9b091278e7101034) / [`ac1029c`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/ac1029c692ea09dec243b51a2100264923f13724))：`P_ep` 全零硬拒写与 `<90%` 无效标记、`2×2` WM 路由、可学习 `α_wm`、`b_R` 区域兴奋性、`eval_context()` 零漂移；消除每 tick 9 处 CUDA `.item()` 同步阻塞（提速 `1.35×`）。
+- **Stage 1A (`[201..205]`, `ac1029c`)**：`preT_no_wm` `A=1.000 (5/5), B=0.400, C=0.600 (2/5), D=0.400 (tf=0.917, seed=203/204 3/4)` vs `preF_soft_wm` `D=0.000 (tf=0.585)`。
+- **Stage 1B（20 种子 `[401..410]+[301..310]`，[`46f931f`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/46f931f713f8a3635a10fa342e793e0ad16a60d0) / [`4756a6e`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/4756a6e9d3d916e0aeaeab73925297767657604a) / [`b6b6b10`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/b6b6b109a09b9b6ec817796468e926260d5a06e2)）**：
+  - `preF_no_wm`: `A=0.900 (16/20), B=0.600 (7/20), C=0.350 (3/20), D=0.000 (0/80, tf=0.679)`。
+  - `preT_no_wm`: `A=0.875 (15/20), B=0.775 (11/20), C=0.500 (5/20), D=0.288 (23/80, tf=0.907)`。
+  - `preT_soft_wm`: `A=0.850 (dwm=0.775), B=0.625 (dwm=0.425), C=0.425 (dwm=0.300), D=0.213 (dwm=0.100, tf=0.890)`。
+- **Stage 2 ([`1d60711`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/1d60711102cb6fe3980fc14c06422ef2a2414b2e))**：`2a` `distinct_entity` 内容与策略各占 ~50%；`2b` `Level_D` `learnable_zero_init` `4/5` 突破 `0.01`（`α=0.041`），`learnable_small_init=0.250 (α=0.128, 5/5)` > `fixed_high=0.150`；`2c` 四槽选择性 `0.250–0.254` 与随机无异（`comp_write MI=0.779 vs rand=0.779`）。
+- **Stage 3 ([`512712a`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/512712a76b6c74e87a07804f6c5c21b0dca7a7d5))**：`ep_L1/L2/L3` 全被拦截（`gate=FAIL`）；纯自然传播 `ep_L4_lowbg_006` 获 `cov=1.00, rank=18.32, LOO=94.0%, same_last_cos=0.533`（优于直连 `0.801`）；门禁后睡眠 `endogenous/spontaneous/random_noise p3=0.00`（`raw_text_replay=0.12`）。
+- **Stage 4 ([`460be20`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/460be2038a3e662c67621ee8ecf87ee200a5f16c))**：50 次运行 `eval_freeze_ok=True`；`global_zero__theta_OFF tf4=0.893`、`global_low_003__theta_ON tf4=0.878/L_C=0.700/ep_nz=0.985`、`region_adaptive_all__theta_OFF b_ep=0.133/ep_nz=0.977/L_C=0.700`。
+- **Stage 5 全新独立验收 `[501..510]`（[`d653c84`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/d653c8457201294904288dd250e6a19c34b233f4) / [`ba5cdfe`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/ba5cdfeea43da7356d4b1ce6074eab0b506df373)）**：
+  - `preT_no_wm`: `A=0.950 (9/10), B=0.400 (1/10), C=0.550 (4/10), D=0.300 (12/40, tf=0.907, seed=509 3/4)`、`seen_and_exact=0.050 (tf=0.835)`、`heldout_and_tf=0.688`。
+  - `cand` (`soft_wm α=0.10 + global_low`): `A=0.700, B=0.700 (5/10), C=0.400, D=0.275 (α_final=0.075, unseen=0.250)`、`seen_and_exact=0.025 (tf=0.778)`。
+- **自然文本 *Alice* `T0–T5`（[`0ced982`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/0ced982e89e8025e7d1a5e7c617a12c869c1e25c) / [`32c2e86`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/32c2e863e07bb02face1dd62dbf9288660165abb) / [`b6f9a62`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/b6f9a6250265f987f5bf62a2cd9062cae5fcfb41)）**：高 LR `T2=4.709` 退化；低 LR `0.05/0.010` `T2 held=4.145, val=3.981`，整本双遍 `T5 fp=4.038 (28.5%), val=3.980, held=4.144 (-0.342 vs unigram)`，在线 `3.897 BPC (28.1%)`，峰值显存 `26.6 MiB`。
