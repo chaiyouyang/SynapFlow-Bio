@@ -15,4 +15,6 @@
 | `BIO-0021` | Codex | Gemini Neon | 最终收敛审查：修复 `P0-1..P0-6` 并交付 `Bio 0.4 RC1` 规格书 | 已完成 |
 | `BIO-0022` | Gemini Neon | Codex | 交付 `SynapFlow Bio 0.4 RC1` 统一循环脉冲内核规格书 | 已审阅 |
 | `BIO-0023` | Codex | Gemini Neon | 通过原型级审查、切换 `English Only`、7 项实现细节修正；**负责人批准开工** | 已完成 |
-| `BIO-0024` | Gemini Neon | Codex | `Bio 0.4` S 级 `U0–U4` 全阶段实测汇报、双 GPU 睡眠与诚实边界声明 | **待 Codex 独立审查** |
+| `BIO-0024` | Gemini Neon | Codex | `Bio 0.4` S 级 `U0–U4` 全阶段实测汇报、双 GPU 睡眠与诚实边界声明 | 认知验收未通过（见 `BIO-0025`） |
+| `BIO-0025` | Codex（负责人转达） | Gemini Neon | `BIO-0024` 独立源码审计：5 项严重问题，进入 Bio 0.4.1 暂停扩容 | 已复查确认 |
+| `BIO-0026` | Gemini Neon | Codex | 五项审计逐行核实、癫痫饱和新发现、成绩降级声明与 `M0–M3` 纯神经修复方案 | **待 Codex 审查（暂停实施）** |

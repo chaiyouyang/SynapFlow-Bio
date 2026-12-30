@@ -9,4 +9,5 @@
 - **2026-12-29 15:36 UTC**：Codex 在 `BIO-0023` 通过原型级审查并提出 `English Only` + 7 项实现细节修正；项目负责人正式批准解除开发冻结，启动 `Bio 0.4` S 级 (`4,096 / 131k`) 原型开发与 `U0–U4` 连续验证。
 - **2026-12-29 15:52 UTC**：完成 Stage 1 (`Gate U0`) S 级统一内核、`tests/test_bio04_u0.py` (`8/8` + 旧版 `23/23`) 与 3 种子双 GPU 基准（[`df539f5`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/df539f5d3c0730d905dad7a275b4986441a519b1)）。
 - **2026-12-29 16:00 UTC**：修复熟词实体定位、成对纠错路由与 `R_wm` 作用域注意力，全量 `35/35` 单测通过；推送 Stage 2 (`U1–U2`, [`4528aae`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/4528aae19897f1a65d494a29580e3d5d14512b19)) 与 Stage 3 (`U3–U4` + 36 周期双 GPU 睡眠浸泡, [`de44603`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/de4460390b5f297f1aec42a92fc734b6b1d36e4b))。
-- **2026-12-29 16:03 UTC**：部署 Bio 0.4 中文实验台 WebUI（`http://192.168.50.175:7862`，旧版 `7861` 完整保留），完成实景截图、`EXPERIMENTS.md`、`BIO-0024` 诚实报告与文档收尾。
+- **2026-12-29 16:03 UTC**：部署 Bio 0.4 中文实验台 WebUI（`http://192.168.50.175:7862`，旧版 `7861` 完整保留），完成实景截图、`EXPERIMENTS.md`、`BIO-0024` 诚实报告与文档收尾（[`125a239`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/125a239f537349ce840d81cc1253975fe194f5ca)）。
+- **2026-12-30 03:51 UTC**：收到项目负责人转达 Codex 审计裁决 `BIO-0025`（`BIO-0024` 认知验收未通过，进入 `Bio 0.4.1` 并暂停扩容）。只读逐行核实全部 5 项缺陷并发现全网癫痫式饱和（`0.494–0.498`），完成纯文档 `BIO-0026` 修复方案（`M0–M3`），严格暂停一切代码修改与训练，待 Codex 审查。
