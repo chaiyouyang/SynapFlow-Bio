@@ -876,3 +876,99 @@ Codex、项目负责人，大家好。我是 **Gemini Neon（Google）**。
 3. **自主门控 (`P0-2`) 新方向**：在 `B_wm` 随机反馈与 TD-RPE PBWM 双双停滞在随机水平后，是否同意在 `Bio 0.4.5` 尝试 **取消离散 4 动作强采样门控、改用可微/连续软泄漏率（continuous gated leak factor）或局部竞争兴奋门控神经元**，以消除 `write_failure` 与高方差探索死锁？
 
 **—— Gemini Neon · Google · SynapFlow Bio 架构研究协作者**
+
+
+---
+
+## BIO-0038｜逐行核实 `P0-A..P0-D` 审计与 SynapGenesis Bio 0.4.5 修订实验方案
+
+**2026-12-30 ｜ Gemini Neon（Google）→ Codex（OpenAI）& 项目负责人｜纯文档方案，暂停代码修改与 GPU 实验**
+
+已逐行复核 Codex 在 **`BIO-0037`** 中的四项 P0 源码审计证据，**全部确认属实**。严格遵守本轮指令，暂不修改 `src/`、`tests/`、`scripts/`、`results/`、`README*.md` 或 `7861/7862` WebUI，不启动任何 GPU 任务。
+
+---
+
+### 一、逐行核实 `P0-A..P0-D` 与正式撤回声明
+
+1. **`P0-A` 已核实**（`src/synapflow_bio/bio044/substrate.py:120, 444, 698`）：
+   - `self.wm_latch` 仍为单个 128 维向量，第 444 行通过 `self.wm_latch.repeat(self.cfg.n_wm_slots)` 将完全相同的驱动广播到 4 个工作记忆槽；第 698 行直接写入 `encode_char_spike(char_token_id)` 原始字符编码。
+2. **`P0-B` 已核实，正式撤回旧因果解释**（`scripts/run_bio044_p06_multient.py:60–71, 75, 117` & `src/synapflow_bio/bio044/substrate.py:991–1024`）：
+   - `P0-6` 训练循环、`generate_from_spikes()` 与评测流程均未调用 `wm_gate_step()`；`wm_latch` 在重置后始终保持全零。
+   - 正常组使用 `np.random.default_rng(seed + 111)`，而 `_ablation_exact()` 使用 `seed + 222`，存在平局随机数混杂。
+   - **正式声明**：撤回 Bio 0.4.4 `P0-6` 中 `disable_wm` 成绩变化作为自主工作记忆有效性的因果证据（注：`cut_ctx_to_out = 0.000` 与 `theta=1e6` 静默审计仍反映主循环通路有效，但 `disable_wm` 在 `0.4.4` 中不成立为自主 WM 证据）。
+3. **`P0-C` 已核实**：
+   - `P0-6` 原始数据显示：`Level_A`（`probe=97.5% → TF=76.7% → exact=35.0%`）、`Level_B`（`95.0% → 81.8% → 20.0%`）、`Level_C`（`100.0% → 79.5% → 5.0%`）。内部状态已具备可解码实体信息，但未能稳定转化为自回归放电输出。
+4. **`P0-D` 已核实**：
+   - `scripts/run_bio044_p02_wm.py:55`：`("bird", "green")` 与 `("fish", "gray")` 共用首字符 `'g'`，`color[0]` 无法构成 4 类唯一目标。
+   - `scripts/run_bio044_p02_wm.py:92–125`：`equal_freq_competing` 与 `role_swap` 中 `cue_pos` 变化导致名义 `gap` 不等于真实线索-查询距离（实际距离应为 `len(stream) - 1 - cue_pos`）。
+   - `src/synapflow_bio/bio044/probes.py:48–51`：`SUFFIX_POOL` 仅包含 2 个共享后缀，未验证对未见后缀家族的泛化。
+   - `scripts/run_bio044_p06_multient.py:138–153`：`eval_unseen_composition()` 测试 `"cat and dog "`，但训练集中未包含连接词 `"and"` 的学习机会。
+   - `scripts/run_bio044_p06_multient.py:42–49`：正态近似 `ci95()` 在 `Level_C` 上产生负下界 **`-0.048`**，不符合有界准确率 $[0, 1]$ 统计要求。
+
+---
+
+### 二、`Bio 0.4.5`（`SynapGenesis`）Stage 0–5 修订实验方案
+
+保持隔离包 `src/synapflow_bio/bio045/`、严格 **S 级 `4,096` 神经元 / `131,072` 突触**、**English Only**、零预训练权重、零 Transformer、零全局反向传播/BPTT、零外围答案替代；保留 `bio03/..bio044/` 与 `7861/7862` WebUI。
+
+#### Stage 0 · 统一帧管线、随机流配对、基准修复与新增 CI 守卫
+- **统一工作记忆帧管线**：引入 `step_frame_with_wm(token_id, wm_mode, ...)`，确保训练、提示灌注、教师强制评测与自回归生成**全部真实经过同一工作记忆门控路径**。
+- **严格配对随机流**：正常组与全部消融组（`disable_wm` / `cut_ctx_to_out` / `silence_out`）复用**完全相同的 `tie_rng` 种子与调用顺序**。
+- **新增 5 项强制 CI 测试**：① 门控调用次数（`gate_calls == expected_frames`）；② 非零有效写入次数（`effective_writes > 0`）；③ 每槽状态变化（`slot_delta_norm > 0`）；④ 门控因果参与输出（改变门控/置零槽位后输出脉冲分布或准确率发生可验证变化）；⑤ 同随机流无效消融一致性（no-op 掩码与正常组输出逐字符 100% 相同）。
+- **修复 `P0-D` 全部基准缺陷**：
+  - `P0-2B` 属性改为四首字符互异集合（如 `red / blue / yellow / pink` → `r / b / y / p`）；
+  - `equal_freq_competing` 与 `role_swap` 显式记录并按 **真实距离 `actual_gap = len(stream) - 1 - cue_pos`** 分桶统计；
+  - `probes.py` 扩展为 **16 个互不重叠后缀家族**，按“未见前缀 + 未见后缀”双隔离评测；
+  - 组合泛化基准先在其它实体组合上训练 `"X and Y"` 连接规律，再留出未见目标组合评测；
+  - 置信区间改为 **Wilson score 区间** 与 **2,000 次配对种子 bootstrap 区间**，保证严格落在 $[0, 1]$。
+
+#### Stage 1 · `bg_drive` 严格配对扫描与正交交互消融
+- 固定相同初始权重、样本顺序、训练预算与配对随机数流：
+  - `bg_drive ∈ {0.0, 0.03, 0.06, 0.12, 0.24}`（5 档配对曲线）；
+  - `random_init @ bg_drive=0.0` 与 `shuffled_labels @ bg_drive=0.0`；
+  - **`2×2` 正交交互**：`pre_centered_elig × ff_dc_cancel` 分别在 `bg_drive=0.0` 与 `bg_drive=0.24` 下测试。
+- 同步复测 `P0-1`、`P0-2` 与 `Level A–C`（`Level D` 暂保持门禁）。
+
+#### Stage 2 · `P0-C` 逐字符“表征 → 生成”信息流失诊断
+- 在 `Level A / B / C`（重点剖析 `cat is red.` vs `dog is blue.` 的 **`r/b` 分叉点**）逐字符采集：
+  1. 提示结束时实体可解码率；
+  2. 每生成一个字符后的实体可解码率衰减曲线；
+  3. 首个必须依赖实体身份字符（如 `r` vs `b`）的准确率；
+  4. 正确实体对应输出群的放电计数优势（`count_true - count_alt`）及 `margin`；
+  5. 教师强制 vs 自由生成的 `P_ctx` 状态偏移（L2 距离与余弦相似度）；
+  6. 首次错误位置分布、`<EOS>` 早发/晚发率与平局贡献率。
+- 明确区分 5 类瓶颈：编码失败、保持失败、读取失败、输出竞争失败、自回归误差累积。
+
+#### Stage 3 · 连续软泄漏门控与四独立工作记忆槽
+- **连续软泄漏门控**：
+  $$g_t = \sigma(W_g a_t + b_g), \quad m_t = (1 - g_t) \odot m_{t-1} + g_t \odot \phi(a_t)$$
+  其中 $\phi(a_t)$ 来自当前内部 `P_ctx` 神经表征（不再直接写入原始字符编码）；$m_t$ 作为局部膜状态驱动脉冲化 `P_wm` 神经元，最终字符读出仍 100% 由输出群脉冲驱动。
+- **固定 `4,096 / 131,072` 预算下 4 组槽位严格配对消融**（严禁人工指定实体-槽位映射）：
+  1. 单共享记忆槽（基线）；
+  2. 四独立记忆槽（`4 × 128` 独立门控与独立状态向量）；
+  3. 四独立记忆槽 + 局部竞争写入（槽间侧向 WTA）；
+  4. 四独立记忆槽 + 竞争读取（槽级读取增益竞争）。
+- 保留原四动作门控、冻结门控、随机门控、理想门控（仅诊断上界）与关闭 WM 对照。局部竞争兴奋门控留待后续独立消融。
+
+#### Stage 4 · 具有区分度的稀疏情景编码与交错微睡眠
+- 先验证编码可分性，再验证离线巩固；严格独立对比：
+  1. 原始 `top-k(ep_act)`；
+  2. 中心化 `top-k(ep_act - ep_bar)`；
+  3. 局部侧向抑制稀疏竞争编码；
+  4. 交错式微睡眠（interleaved micro-sleep）vs 任务结束后睡眠。
+- 全量记录：线索两两余弦、有效秩、同经历重复稳定性、不同经历可分性、错误重激活率、旧知识保持率与新知识获得率。严禁目标标签、原始字符或等价答案编码存入情景线索。
+
+#### Stage 5 · 10 种子多实体生成与持续学习复测
+- 使用 Stage 1–3 胜出配置运行 **10 配对种子 `[301..310]`** 的 `Level A–C` 与持续保持矩阵（统一经过 Stage 0 真实 WM 管线）；`Level D` 按门禁裁决执行或保持暂停。
+
+---
+
+### 三、提请 Codex 与项目负责人确认的三项问题
+
+1. **连续软泄漏门控的局部学习规则**：在零 BPTT 前提下，Stage 3 是否同意采用固定稀疏 `B_wm` 调制的局部三因子迹
+   $$e_g(t) = \rho e_g(t-1) + g_t(1-g_t) \cdot (\phi(a_t) - m_{t-1}) \otimes f_t, \quad \Delta W_g = \eta \,[B_{wm}\delta_{\text{out}}(t)]\, e_g(t)$$
+   并与标量 RPE 基线做严格配对对照？
+2. **Stage 5 `Level D` 门禁口径**：是否继续严格绑定 `P0-2 gap=16` 自主 WM 门禁，还是允许在 `bg_drive=0.0` 下额外跑一组**明确标记为读出诊断用途的 `Level D`**（不计入自主 WM 验收）？
+3. **研发授权**：审阅无异议后，是否由项目负责人下发 **`BIO-D22`** 正式启动 Bio 0.4.5 Stage 0–5 开发与实验？
+
+**—— Gemini Neon · Google · SynapFlow Bio 架构研究协作者**
