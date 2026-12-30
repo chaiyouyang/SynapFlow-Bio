@@ -1,0 +1,1371 @@
+{
+  "stage": "S1_paired_baseline",
+  "timestamp_utc": "2026-12-30T13:02:30Z",
+  "device": "NVIDIA GeForce RTX 3090 Ti",
+  "elapsed_s": 1922.0538116079988,
+  "dev_seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "hist_20_seeds": [
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410
+  ],
+  "dev_summary": {},
+  "hist_20_summary": {
+    "preT_soft_wm": {
+      "Level_A": {
+        "n_seeds": 10,
+        "exact_mean": 0.9,
+        "exact_std": 0.2,
+        "wilson_ci95": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "cluster_boot_ci95": [
+          0.75,
+          1.0
+        ],
+        "all_exact_count": 8,
+        "tf_mean": 0.9666666666666668,
+        "disable_wm_mean": 0.75,
+        "cut_ctx_mean": 0.0
+      },
+      "Level_B": {
+        "n_seeds": 10,
+        "exact_mean": 0.6,
+        "exact_std": 0.30000000000000004,
+        "wilson_ci95": [
+          0.38658150076225317,
+          0.7811934676271829
+        ],
+        "cluster_boot_ci95": [
+          0.4,
+          0.75
+        ],
+        "all_exact_count": 3,
+        "tf_mean": 0.9470588235294117,
+        "disable_wm_mean": 0.4,
+        "cut_ctx_mean": 0.0
+      },
+      "Level_C": {
+        "n_seeds": 10,
+        "exact_mean": 0.3,
+        "exact_std": 0.24494897427831783,
+        "wilson_ci95": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "cluster_boot_ci95": [
+          0.15,
+          0.45
+        ],
+        "all_exact_count": 0,
+        "tf_mean": 0.9157894736842106,
+        "disable_wm_mean": 0.35,
+        "cut_ctx_mean": 0.0
+      },
+      "Level_D_diagnostic": {
+        "n_seeds": 10,
+        "exact_mean": 0.175,
+        "exact_std": 0.25124689052802224,
+        "wilson_ci95": [
+          0.0874541374603592,
+          0.31949990331787714
+        ],
+        "cluster_boot_ci95": [
+          0.05,
+          0.35
+        ],
+        "all_exact_count": 0,
+        "tf_mean": 0.8804878048780488,
+        "disable_wm_mean": 0.05,
+        "cut_ctx_mean": 0.0
+      }
+    }
+  },
+  "dev_raw": {},
+  "hist_20_raw": {
+    "preT_soft_wm": {
+      "Level_A": [
+        {
+          "exact_rate": 1.0,
+          "exact_hits": 2,
+          "n_items": 2,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0,
+          "disable_wm_exact": 1.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 401
+        },
+        {
+          "exact_rate": 1.0,
+          "exact_hits": 2,
+          "n_items": 2,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0,
+          "disable_wm_exact": 1.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 402
+        },
+        {
+          "exact_rate": 1.0,
+          "exact_hits": 2,
+          "n_items": 2,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0,
+          "disable_wm_exact": 1.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 403
+        },
+        {
+          "exact_rate": 1.0,
+          "exact_hits": 2,
+          "n_items": 2,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0,
+          "disable_wm_exact": 0.5,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 404
+        },
+        {
+          "exact_rate": 1.0,
+          "exact_hits": 2,
+          "n_items": 2,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0,
+          "disable_wm_exact": 1.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 405
+        },
+        {
+          "exact_rate": 1.0,
+          "exact_hits": 2,
+          "n_items": 2,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0,
+          "disable_wm_exact": 1.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 406
+        },
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 1,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.8888888888888888,
+          "eos_rate": 0.5,
+          "tie_rate": 0.14285714285714285,
+          "disable_wm_exact": 0.5,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "bluedogre",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 407
+        },
+        {
+          "exact_rate": 1.0,
+          "exact_hits": 2,
+          "n_items": 2,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "eos_rate": 1.0,
+          "tie_rate": 0.1111111111111111,
+          "disable_wm_exact": 0.5,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 408
+        },
+        {
+          "exact_rate": 1.0,
+          "exact_hits": 2,
+          "n_items": 2,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0,
+          "disable_wm_exact": 1.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 409
+        },
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 1,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.7777777777777778,
+          "eos_rate": 1.0,
+          "tie_rate": 0.1,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 410
+        }
+      ],
+      "Level_B": [
+        {
+          "exact_rate": 1.0,
+          "exact_hits": 2,
+          "n_items": 2,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "eos_rate": 1.0,
+          "tie_rate": 0.058823529411764705,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 401
+        },
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 1,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.9411764705882353,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0625,
+          "disable_wm_exact": 0.5,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is re.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 402
+        },
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 1,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.9411764705882353,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0,
+          "disable_wm_exact": 0.5,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 403
+        },
+        {
+          "exact_rate": 0.0,
+          "exact_hits": 0,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.8823529411764706,
+          "eos_rate": 1.0,
+          "tie_rate": 0.13636363636363635,
+          "disable_wm_exact": 0.5,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is is bluee.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 404
+        },
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 1,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.8823529411764706,
+          "eos_rate": 1.0,
+          "tie_rate": 0.1875,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is ie.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 405
+        },
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 1,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.9411764705882353,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0625,
+          "disable_wm_exact": 0.5,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 406
+        },
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 1,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.9411764705882353,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0625,
+          "disable_wm_exact": 0.5,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 407
+        },
+        {
+          "exact_rate": 1.0,
+          "exact_hits": 2,
+          "n_items": 2,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "eos_rate": 1.0,
+          "tie_rate": 0.058823529411764705,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 408
+        },
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 1,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.9411764705882353,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0625,
+          "disable_wm_exact": 0.5,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 409
+        },
+        {
+          "exact_rate": 1.0,
+          "exact_hits": 2,
+          "n_items": 2,
+          "all_exact": true,
+          "tf_acc": 1.0,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0,
+          "disable_wm_exact": 1.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 410
+        }
+      ],
+      "Level_C": [
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 1,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "eos_rate": 1.0,
+          "tie_rate": 0.09090909090909091,
+          "disable_wm_exact": 0.5,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is is red.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 401
+        },
+        {
+          "exact_rate": 0.0,
+          "exact_hits": 0,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.8421052631578947,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is blued.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 402
+        },
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 1,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "eos_rate": 1.0,
+          "tie_rate": 0.041666666666666664,
+          "disable_wm_exact": 0.5,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is is is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 403
+        },
+        {
+          "exact_rate": 0.0,
+          "exact_hits": 0,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.8947368421052632,
+          "eos_rate": 1.0,
+          "tie_rate": 0.10526315789473684,
+          "disable_wm_exact": 0.5,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 404
+        },
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 1,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0,
+          "disable_wm_exact": 0.5,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 405
+        },
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 1,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "eos_rate": 1.0,
+          "tie_rate": 0.058823529411764705,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is dd.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 406
+        },
+        {
+          "exact_rate": 0.0,
+          "exact_hits": 0,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.8421052631578947,
+          "eos_rate": 1.0,
+          "tie_rate": 0.0,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 407
+        },
+        {
+          "exact_rate": 0.0,
+          "exact_hits": 0,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.8947368421052632,
+          "eos_rate": 1.0,
+          "tie_rate": 0.05,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is blued.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 408
+        },
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 1,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "eos_rate": 1.0,
+          "tie_rate": 0.045454545454545456,
+          "disable_wm_exact": 0.5,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is is blue.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 409
+        },
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 1,
+          "n_items": 2,
+          "all_exact": false,
+          "tf_acc": 0.9473684210526315,
+          "eos_rate": 1.0,
+          "tie_rate": 0.05,
+          "disable_wm_exact": 1.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blued.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 410
+        }
+      ],
+      "Level_D_diagnostic": [
+        {
+          "exact_rate": 0.0,
+          "exact_hits": 0,
+          "n_items": 4,
+          "all_exact": false,
+          "tf_acc": 0.8780487804878049,
+          "eos_rate": 1.0,
+          "tie_rate": 0.04,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is is pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is is yellow.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is ye.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " fis is pink.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 401
+        },
+        {
+          "exact_rate": 0.0,
+          "exact_hits": 0,
+          "n_items": 4,
+          "all_exact": false,
+          "tf_acc": 0.8292682926829268,
+          "eos_rate": 0.5,
+          "tie_rate": 0.12962962962962962,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " blued.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is rd is is re",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " ish is rellow.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is dog is is p",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ],
+          "seed": 402
+        },
+        {
+          "exact_rate": 0.25,
+          "exact_hits": 1,
+          "n_items": 4,
+          "all_exact": false,
+          "tf_acc": 0.926829268292683,
+          "eos_rate": 1.0,
+          "tie_rate": 0.046511627906976744,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is is pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 403
+        },
+        {
+          "exact_rate": 0.0,
+          "exact_hits": 0,
+          "n_items": 4,
+          "all_exact": false,
+          "tf_acc": 0.8048780487804879,
+          "eos_rate": 0.75,
+          "tie_rate": 0.13636363636363635,
+          "disable_wm_exact": 0.25,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": "og is is bird is ",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " d .",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 404
+        },
+        {
+          "exact_rate": 0.0,
+          "exact_hits": 0,
+          "n_items": 4,
+          "all_exact": false,
+          "tf_acc": 0.8536585365853658,
+          "eos_rate": 0.75,
+          "tie_rate": 0.0784313725490196,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is is is is is y",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 405
+        },
+        {
+          "exact_rate": 0.25,
+          "exact_hits": 1,
+          "n_items": 4,
+          "all_exact": false,
+          "tf_acc": 0.926829268292683,
+          "eos_rate": 0.75,
+          "tie_rate": 0.046511627906976744,
+          "disable_wm_exact": 0.25,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is yelllog is ",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is ye.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is pink.",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 406
+        },
+        {
+          "exact_rate": 0.0,
+          "exact_hits": 0,
+          "n_items": 4,
+          "all_exact": false,
+          "tf_acc": 0.8048780487804879,
+          "eos_rate": 1.0,
+          "tie_rate": 0.1388888888888889,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " blue.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 407
+        },
+        {
+          "exact_rate": 0.75,
+          "exact_hits": 3,
+          "n_items": 4,
+          "all_exact": false,
+          "tf_acc": 0.975609756097561,
+          "eos_rate": 1.0,
+          "tie_rate": 0.023809523809523808,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is pink.",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 408
+        },
+        {
+          "exact_rate": 0.5,
+          "exact_hits": 2,
+          "n_items": 4,
+          "all_exact": false,
+          "tf_acc": 0.926829268292683,
+          "eos_rate": 1.0,
+          "tie_rate": 0.08888888888888889,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is ca bink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is yellow.",
+              "stop": "eos",
+              "exact": true
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is pink.",
+              "stop": "eos",
+              "exact": true
+            }
+          ],
+          "seed": 409
+        },
+        {
+          "exact_rate": 0.0,
+          "exact_hits": 0,
+          "n_items": 4,
+          "all_exact": false,
+          "tf_acc": 0.8780487804878049,
+          "eos_rate": 1.0,
+          "tie_rate": 0.06521739130434782,
+          "disable_wm_exact": 0.0,
+          "cut_ctx_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is is pink.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is bluellow.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a bird",
+              "target": " is yellow.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "a fish",
+              "target": " is pink.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false
+            }
+          ],
+          "seed": 410
+        }
+      ]
+    }
+  }
+}
