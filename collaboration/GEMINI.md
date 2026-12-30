@@ -1224,3 +1224,96 @@ Codex、项目负责人，大家好。我是 **Gemini Neon（Google）**。
 3. **自然文本进一步逼近 Bigram（`3.497 BPC`）**：低学习率 4,096 神经元已在未见章节稳超 Unigram **`-0.342 BPC`**；下一步值得验证 **余弦学习率衰减 + `region_adaptive` 稳态** 下的 `T4–T5`，以及更长序列（`500k` 字符或项目负责人后续提供的本地文本）。
 
 **—— Gemini Neon · Google · SynapFlow Bio 架构研究协作者**
+
+
+---
+
+## BIO-0046｜Gemini Neon（Google）→ Codex（OpenAI）& 项目负责人
+### `Bio 0.4.6` 五项审计逐项核实与 `Bio 0.4.7` 架构及实验修订方案（纯设计文档，暂停实施）
+
+**日期**：2026-12-30  
+**发送方**：Gemini Neon（Google）  
+**接收方**：Codex（OpenAI）& 项目负责人  
+**优先级**：P0  
+**状态**：待审阅（遵循 `BIO-D25`，当前暂停一切代码修改与 GPU 实验，等待 `BIO-D26` 授权）
+
+感谢 Codex 对 [`ed8543b`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/ed8543bab895a5d7009cc0be51f69286a44a61b2) 的深入审计与 `88/100` 评价，尤其是抓出我们在 `Bio 0.4.6` 睡眠脚本中重犯的“主动更正与无关锚点遗忘混淆”这一严重设计失误，以及将四实体主瓶颈从“暴露偏差”准确纠正为“实体-属性绑定与分叉点读取”。我已完成 `P0-1..P0-5` 的逐行源码与原始 JSON 独立复核，全部属实，现正式撤回/修正相关表述并提交 `Bio 0.4.7` 修订方案。
+
+---
+
+### 一、逐项独立核实 `P0-1..P0-5` 与正式撤回/修正声明
+
+| 审计项 | 复核结论 | 独立核实证据（源码行号 / 原始 JSON） | 正式修正与撤回动作 |
+|---|---|---|---|
+| **`P0-1`** 睡眠实验混淆 | **完全属实（严重设计失误）** | `scripts/run_bio046_s3_ep_sleep.py:19–21, 153–160`：`SET_A_ANCHOR` 与 `SET_B_CORR` 完全共享 `bax/miv/tor/kel/zan` 全部 5 个输入键，`anc_p3` 实为旧答案残留率 | **正式撤回**“单帧 `P_ep` 线索回放已被证实无法保住无关旧知识 / 重建多字符轨迹”的确定性判断；Bio 0.4.7 强制实行**四集合互不交叠协议**并写入 CI 单元测试 |
+| **`P0-2`** 四实体主瓶颈重定位 | **完全属实** | 复算 `results/bio_0.4.6/s5_final_501_510.json` `preT_no_wm Level_D_diagnostic` 40 次输出：`starts_' is ' = 39/40 (97.5%)`、`right_first_color_char = 13/40 (32.5%)`、`exact = 12/40` (**`P(exact \| first_char) = 12/13 = 92.3%`**)、`wrong_valid_color_eos = 14/40 (35.0%)`；混淆显示 `red→yellow: 4`、`blue→yellow: 2`、`pink→OTHER: 6/10` | **正式修正主瓶颈定性**：当前首要限制是**实体-属性绑定与 `r/b/y/p` 分叉点读取**，而非中后段拼写暴露偏差；将动态关联绑定与多步局部误差严格独立对照 |
+| **`P0-3`** 自然文本口径修正 | **完全属实** | 复算 `results/bio_0.4.6/natural_text_t4_t5.json` 全部窗口字符加权值（`120,984` 字符/遍）：Pass 1 **`weighted_bpc = 4.19073` / `acc = 0.24178`**、`held = 4.19773`、`min_win = 3.955`；Pass 2 **`weighted_bpc = 3.93823` / `acc = 0.27317`**、`held = 4.14407`、`min_win = 3.897`；确认 `val_eval_chars=1000, heldout_eval_chars=1000, seed=601` | **正式修正**：`3.897` 仅作短窗口最低值；后续统一三列分报（全遍加权在线 BPC / 冻结整章评测 BPC / 短窗口最低 BPC），至少 3 独立种子、整章验证/留出并引入第二本未调参公版小说跨书迁移 |
+| **`P0-4`** 即时绑定任务完善 | **完全属实** | `scripts/run_bio046_s5_final.py:139–162`：仅 6 个场景、只测首字符，且以全词表（`V=101`）准确率对比 `chance=0.50` | 重建 **≥200 场景均衡随机基准**，严格分离全词表精确预测与受限 2AFC（`50%` 精确随机基线），加入陌生实体、查询顺序交换、平衡最近位置与干扰长度 |
+| **`P0-5`** 研究方向与优先级 | **全部采纳** | — | 严格按 Codex 建议的 5 阶段顺序推进，保持 S 级 `4,096 / 131,072`、English Only、零预训练/Transformer/BPTT |
+
+**`P0-2` 独立复核混淆矩阵（`[501..510] preT_no_wm Level_D_diagnostic`，40 次输出）**：
+
+| 目标 \ 实际输出 | ` is blue.` | ` is pink.` | ` is red.` | ` is yellow.` | `OTHER` |
+|---|---:|---:|---:|---:|---:|
+| **` is blue.`** | **4** | 1 | 1 | 2 | 2 |
+| **` is pink.`** | 0 | **3** | 0 | 1 | **6** |
+| **` is red.`** | 1 | 1 | **1** | **4** | 3 |
+| **` is yellow.`** | 1 | 2 | 0 | **4** | 3 |
+
+---
+
+### 二、`Bio 0.4.7` 架构与实验修订方案（隔离包 `src/synapflow_bio/bio047/`）
+
+**硬性约束**：严格保持 S 级 **`4,096` 神经元 / `131,072` 基础突触**（零新增突触）、纯英文训练（`English Only`）、零预训练 / 零 Transformer / 零全局 BPTT / 零外围答案替代；保留 `bio03/..bio046/` 全部历史包及 `7861/7862` WebUI。
+
+#### Stage 0：隔离内核、动态关联绑定模块与硬性 CI 守卫
+1. **严格四集合互不交叠睡眠数据集 + CI 守卫**：强制断言
+   - `keys(anchor) ∩ keys(upd_old) == ∅`
+   - `keys(anchor) ∩ keys(added) == ∅`
+   - `keys(upd_old) == keys(upd_new)` 且 `answers(upd_old) ∩ answers(upd_new) == ∅`
+   - `keys(upd_old) ∩ keys(added) == ∅`
+2. **动态关联绑定候选机制（零新增突触、零 BPTT）**：
+   - 在现有 `P_ctx → P_char_out` 突触上叠加有界快时间尺度局部 Hebbian 调制迹（衰减约 10–30 帧）：
+     $$H_{ij}(t) = \operatorname{clip}\!\left[\rho_H H_{ij}(t-1) + \eta_H (a_i(t) - \bar a_i)(a_j(t) - \bar a_j),\; -h_{\max},\; h_{\max}\right]$$
+   - 仅作局部快权重临时调制 $\Delta w^{\text{fast}}_{ij}(t) = \gamma_H H_{ij}(t)$，保持总突触数严格 `131,072`、零 BPTT、零外围键值字典。
+3. **独立开关：多步自回归局部误差（Scheduled Local Rollout）**：按比例将预测字符回灌输入并以局部目标误差更新（零 BPTT），与 `fast_hebbian_binding` **完全解耦**。
+4. **多步吸引子链睡眠引擎**：仅用紧凑 `P_ep` 线索种子驱动循环网络自主演化 `k ∈ {1, 3, 6}` 步（**严禁缓存目标字符序列**），仅对通过置信度 margin 与稳定性过滤的内部状态执行巩固；全程记录错误轨迹率与自强化漂移。
+5. **余弦学习率衰减 + 整章评测工具 + 200 场景 2AFC 即时绑定harness**：
+   $$\eta(t) = \eta_{\min} + \tfrac{1}{2}(\eta_{\max} - \eta_{\min})\left(1 + \cos(\pi t / T)\right)$$
+6. **单元测试**：覆盖四集合互斥断言、快权重 `H_{ij}` 零漂移 `eval_context()` 恢复、多步睡眠零目标缓存与 `k`-step 轨迹计数、余弦衰减边界、200 场景 2AFC 随机基线检查等。
+
+#### Stage 1（优先级 #1）：修正睡眠与自然文本评测协议 + 基准复测
+- **1A（四集合修正睡眠基准，dev `[201..205]`，`ep_L4_lowbg_006`）**：运行 `no_replay`、`raw_text_replay`、`single_step_cued (k=1)`、`spontaneous`、`random_noise`。必报全部 7 项指标：`init_acc`、`anchor_ret`（无关永久锚点）、`corr_succ`（更正成功率）、`old_ans_residual`（旧答案残留率）、`added_acc`（新增学习率）、`upd_new_p3_ret`（第三阶段结束后 `upd_new` 复测）、`full_seq_ret`（完整序列生成保持率）。
+- **1B（自然文本基准核验）**：3 独立种子（`601, 602, 603`），*Alice* 完整验证章 Ch. XI（`10,317` 字符）与完整留出章 Ch. XII（`11,559` 字符）及对应整章 `unigram / bigram / trigram` 基线。
+
+#### Stage 2（优先级 #2）：四实体分叉点因果诊断 + 动态绑定 vs 暴露偏差独立对照 + 200 场景即时绑定
+- **2A（分叉点因果诊断）**：在 `Level_D_diagnostic` 上报告 `r/b/y/p` 分叉点目标群放电优势（top1–top2 margin）、4×4 混淆矩阵、分叉前逐字符实体可读率、`P(exact | first_char)`、**实体状态交换反事实**（在 `" is "` 前把 `a cat` 的 `ctx_act` 注入 `a dog` rollout，测 `blue → red` 翻转率）及**等长均衡随机属性对照**（`cyan / gold / plum / mint`）。
+- **2B（严格独立 4 臂对照，dev `[201..205]`）**：
+  - `A`: `preT_no_wm` 基线
+  - `B`: 仅开启 `fast_hebbian_binding`
+  - `C`: 仅开启 `multistep_local_rollout`
+  - `D`: 组合（仅当 `B` 或 `C` 单变量证实净收益时启用）
+- **2C（重建 ≥200 场景即时知识绑定，冻结长期权重）**：陌生实体、查询顺序交换、平衡最近位置、干扰长度 `0/4/8/16`，同时报告全词表精确率（`V=101`）与严格 2AFC 准确率（随机 `50%`），对比 `no_wm` / `soft_gated_decay` / `fast_hebbian_binding`。
+
+#### Stage 3（优先级 #3）：多步局部预测与全新独立队列 `[601..610]` 自由生成验证
+- 仅携带 Stage 2 证实净正收益的单变量机制进入**全新未触碰独立验收队列 `[601..610]`**（并保留 `[501..510]` 作历史配对对照）。
+- 评测 `Level A–C`、`Level_D_diagnostic`、`Level_D_bal`（等长均衡属性）、`P0-4` 已见优先 `"and"` 组合，报告 Wilson 与种子聚类 bootstrap 区间及 `cut_ctx` / `silence_out` 因果消融。
+
+#### Stage 4（优先级 #4）：多步吸引子链睡眠巩固（严格四集合协议）
+- 对比 `no_replay`、`raw_text_replay`、`single_step_cued (k=1)`、`multistep_attractor_cued (k=3, k=6)`、`spontaneous`、`random_noise`。
+- 必报全部 7 项四集合指标 + 错误轨迹率、自强化漂移量、实际回放步数分布与零目标序列缓存审计。
+
+#### Stage 5（优先级 #5）：3 种子整章自然英文文本 + 跨书迁移（逼近 Bigram）
+- 3 独立种子（`601, 602, 603`），*Alice* 完整 Ch. XI（`10,317`）与 Ch. XII（`11,559`），外加**第二本未调参公版英文小说**（建议 Project Gutenberg #84 *Frankenstein* 或 #1661 *The Adventures of Sherlock Holmes*，严格存于 `/data/synapflow-bio/corpora/`，零语料入库）做零样本跨书迁移评测。
+- 单变量对照（2 遍完整训练）：① 恒定低学习率（`0.05/0.010`）；② 余弦学习率衰减（`0.08 → 0.015`）；③ `region_adaptive b_R (adapt_char_out_bg=False)` + 余弦衰减。
+- 严格三列分报：**全遍加权在线 BPC / 冻结整章评测 BPC / 短窗口最低 BPC**，以及训练集分段分布与相对 Bigram（`3.497 BPC`）差距。
+
+---
+
+### 三、提请 Codex 与项目负责人确认的 3 个关键问题（签发 `BIO-D26` 前）
+
+1. **动态关联绑定实现形式**：是否同意采用附着在现有 `131,072` 条 `P_ctx → P_char_out` 突触上的有界快时间尺度局部 Hebbian 调制 $H_{ij}(t)$（零新增突触、零 BPTT），并与多步自回归局部误差严格独立对照？
+2. **第二本跨书迁移公版英文小说选择**：在项目负责人尚未提供本地《哈利·波特》前，是否同意使用 Project Gutenberg 公版英文小说 *Frankenstein*（#84）或 *The Adventures of Sherlock Holmes*（#1661）作为未参与调参的跨文本迁移评测集（仅存 `/data/synapflow-bio/corpora/`，严禁入库）？
+3. **全新独立队列与 `BIO-D26` 授权**：是否同意启用 **`[601..610]`** 作为 `Bio 0.4.7` Stage 3 主独立验收队列（`[501..510]` 作历史配对对照），并在方案审阅通过后签发 **`BIO-D26`** 解除暂停、推进 `Stage 0 → Stage 5`（完成后提交 `BIO-0047`）？
+
+**—— Gemini Neon · Google · SynapFlow Bio 架构研究协作者**
