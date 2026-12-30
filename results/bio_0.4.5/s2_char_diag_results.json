@@ -1,0 +1,1440 @@
+{
+  "stage": "S2_P0C_char_diag",
+  "timestamp_utc": "2026-12-30T08:26:04Z",
+  "device": "NVIDIA GeForce RTX 3080 Ti",
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "elapsed_s": 575.0079417270026,
+  "summaries": {
+    "bg_0.24__Level_A": {
+      "exact_mean": 0.1,
+      "prompt_probe_mean": 1.0,
+      "bifurcation_acc_mean": 0.5,
+      "bifurcation_margin_mean": -0.1,
+      "eos_premature_mean": 0.5,
+      "tie_rate_mean": 0.2125,
+      "bottleneck_counts": {
+        "autoregressive_error_accumulation": 2,
+        "readout_or_output_competition_failure": 3
+      }
+    },
+    "bg_0.24__Level_B": {
+      "exact_mean": 0.1,
+      "prompt_probe_mean": 1.0,
+      "bifurcation_acc_mean": 0.2,
+      "bifurcation_margin_mean": 0.1,
+      "eos_premature_mean": 0.2,
+      "tie_rate_mean": 0.1755011655011655,
+      "bottleneck_counts": {
+        "maintenance_failure": 5
+      }
+    },
+    "bg_0.24__Level_C": {
+      "exact_mean": 0.0,
+      "prompt_probe_mean": 1.0,
+      "bifurcation_acc_mean": 0.2,
+      "bifurcation_margin_mean": -0.6,
+      "eos_premature_mean": 0.3,
+      "tie_rate_mean": 0.2522377622377622,
+      "bottleneck_counts": {
+        "maintenance_failure": 3,
+        "readout_or_output_competition_failure": 2
+      }
+    },
+    "bg_0.00__Level_A": {
+      "exact_mean": 0.6,
+      "prompt_probe_mean": 1.0,
+      "bifurcation_acc_mean": 0.8,
+      "bifurcation_margin_mean": 1.6,
+      "eos_premature_mean": 0.3,
+      "tie_rate_mean": 0.15666666666666668,
+      "bottleneck_counts": {
+        "autoregressive_error_accumulation": 2,
+        "none_or_mild": 1,
+        "readout_or_output_competition_failure": 2
+      }
+    },
+    "bg_0.00__Level_B": {
+      "exact_mean": 0.7,
+      "prompt_probe_mean": 1.0,
+      "bifurcation_acc_mean": 0.8,
+      "bifurcation_margin_mean": 1.2,
+      "eos_premature_mean": 0.0,
+      "tie_rate_mean": 0.025,
+      "bottleneck_counts": {
+        "maintenance_failure": 5
+      }
+    },
+    "bg_0.00__Level_C": {
+      "exact_mean": 0.2,
+      "prompt_probe_mean": 1.0,
+      "bifurcation_acc_mean": 0.3,
+      "bifurcation_margin_mean": 0.2,
+      "eos_premature_mean": 0.5,
+      "tie_rate_mean": 0.05972222222222222,
+      "bottleneck_counts": {
+        "maintenance_failure": 5
+      }
+    }
+  },
+  "raw": {
+    "bg_0.24__Level_A": [
+      {
+        "bg_drive": 0.24,
+        "level": "Level_A",
+        "seed": 201,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.0,
+        "bifurcation_margin": -1.5,
+        "eos_premature_rate": 0.5,
+        "tie_rate": 0.0625,
+        "first_err_positions": [
+          0,
+          0
+        ],
+        "drift_l2_curve": [
+          0.0,
+          1.7438454031944275,
+          1.8646106123924255,
+          2.110761523246765
+        ],
+        "drift_cos_curve": [
+          1.0000001192092896,
+          0.7940595149993896,
+          0.7679056823253632,
+          0.6869603991508484
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.5,
+          0.5
+        ],
+        "primary_bottleneck": "readout_or_output_competition_failure"
+      },
+      {
+        "bg_drive": 0.24,
+        "level": "Level_A",
+        "seed": 202,
+        "exact_rate": 0.5,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 1.0,
+        "bifurcation_margin": 0.5,
+        "eos_premature_rate": 0.5,
+        "tie_rate": 0.3333333333333333,
+        "first_err_positions": [
+          2,
+          -1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drift_cos_curve": [
+          1.0000000596046448,
+          1.0,
+          1.0000000596046448,
+          1.0000001192092896,
+          1.0000001192092896
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "primary_bottleneck": "autoregressive_error_accumulation"
+      },
+      {
+        "bg_drive": 0.24,
+        "level": "Level_A",
+        "seed": 203,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.0,
+        "bifurcation_margin": -2.5,
+        "eos_premature_rate": 0.0,
+        "tie_rate": 0.25,
+        "first_err_positions": [
+          0,
+          0
+        ],
+        "drift_l2_curve": [
+          0.0,
+          1.717959463596344,
+          2.183866858482361,
+          2.3768268823623657,
+          2.173067569732666
+        ],
+        "drift_cos_curve": [
+          1.0000000298023224,
+          0.7954912781715393,
+          0.6734674572944641,
+          0.6011859476566315,
+          0.6080071330070496
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "primary_bottleneck": "readout_or_output_competition_failure"
+      },
+      {
+        "bg_drive": 0.24,
+        "level": "Level_A",
+        "seed": 204,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.5,
+        "bifurcation_margin": -1.0,
+        "eos_premature_rate": 0.5,
+        "tie_rate": 0.0,
+        "first_err_positions": [
+          0,
+          1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.837489664554596,
+          2.0748136043548584,
+          2.2298481464385986
+        ],
+        "drift_cos_curve": [
+          0.9999999403953552,
+          0.8907540738582611,
+          0.723486453294754,
+          0.6508211493492126
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "primary_bottleneck": "readout_or_output_competition_failure"
+      },
+      {
+        "bg_drive": 0.24,
+        "level": "Level_A",
+        "seed": 205,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 1.0,
+        "bifurcation_margin": 4.0,
+        "eos_premature_rate": 1.0,
+        "tie_rate": 0.41666666666666663,
+        "first_err_positions": [
+          2,
+          1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drift_cos_curve": [
+          1.0000000298023224,
+          0.9999999701976776,
+          1.0000001192092896
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "primary_bottleneck": "autoregressive_error_accumulation"
+      }
+    ],
+    "bg_0.24__Level_B": [
+      {
+        "bg_drive": 0.24,
+        "level": "Level_B",
+        "seed": 201,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.0,
+        "bifurcation_margin": 0.0,
+        "eos_premature_rate": 0.0,
+        "tie_rate": 0.1875,
+        "first_err_positions": [
+          3,
+          1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          1.054092526435852,
+          1.2631255388259888,
+          2.5684911012649536,
+          2.531023621559143,
+          2.6702253818511963,
+          2.417512595653534,
+          2.8087167739868164
+        ],
+        "drift_cos_curve": [
+          1.0000000596046448,
+          1.0000000596046448,
+          0.8977011442184448,
+          0.8372945785522461,
+          0.6669638156890869,
+          0.7066630721092224,
+          0.6788539588451385,
+          0.7112787365913391,
+          0.6056619882583618
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          1.0,
+          0.5,
+          0.5,
+          0.5,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.24,
+        "level": "Level_B",
+        "seed": 202,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.0,
+        "bifurcation_margin": 0.0,
+        "eos_premature_rate": 0.5,
+        "tie_rate": 0.21666666666666667,
+        "first_err_positions": [
+          3,
+          3
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.865218997001648,
+          2.4194133281707764,
+          2.470661163330078,
+          2.5630929470062256,
+          2.8492202758789062
+        ],
+        "drift_cos_curve": [
+          1.0000000596046448,
+          0.9999998807907104,
+          0.9999999701976776,
+          1.0000000596046448,
+          0.805414229631424,
+          0.7217581868171692,
+          0.7429084181785583,
+          0.6596694588661194,
+          0.5871573090553284
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.24,
+        "level": "Level_B",
+        "seed": 203,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.5,
+        "bifurcation_margin": -0.5,
+        "eos_premature_rate": 0.5,
+        "tie_rate": 0.3125,
+        "first_err_positions": [
+          5,
+          3
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.017212986946106,
+          1.1843892335891724,
+          2.4479907751083374,
+          2.285901963710785
+        ],
+        "drift_cos_curve": [
+          1.0,
+          0.9999999701976776,
+          1.0000000596046448,
+          0.9999999701976776,
+          0.8882109522819519,
+          0.8660621345043182,
+          0.7367175817489624,
+          0.7008191645145416
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.0
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.24,
+        "level": "Level_B",
+        "seed": 204,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.0,
+        "bifurcation_margin": -1.5,
+        "eos_premature_rate": 0.0,
+        "tie_rate": 0.12237762237762238,
+        "first_err_positions": [
+          3,
+          0
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.8975274562835693,
+          1.2774758338928223,
+          1.2541598081588745,
+          2.3554177284240723,
+          2.641186237335205,
+          2.482767105102539,
+          2.7605912685394287,
+          2.6259920597076416
+        ],
+        "drift_cos_curve": [
+          1.0,
+          0.9137668013572693,
+          0.8502635061740875,
+          0.8406389355659485,
+          0.6868654191493988,
+          0.6513100564479828,
+          0.7003586888313293,
+          0.6013343632221222,
+          0.6600497961044312
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.5,
+          0.5,
+          0.5,
+          1.0,
+          0.0,
+          0.5,
+          1.0
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.24,
+        "level": "Level_B",
+        "seed": 205,
+        "exact_rate": 0.5,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.5,
+        "bifurcation_margin": 2.5,
+        "eos_premature_rate": 0.0,
+        "tie_rate": 0.038461538461538464,
+        "first_err_positions": [
+          -1,
+          3
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9023503661155701,
+          1.2061762809753418,
+          1.1829224824905396,
+          1.247219204902649,
+          2.6404967308044434
+        ],
+        "drift_cos_curve": [
+          1.0000001192092896,
+          1.0000000596046448,
+          0.9999999403953552,
+          0.9999999701976776,
+          0.9187937080860138,
+          0.8534374237060547,
+          0.8787733018398285,
+          0.832436740398407,
+          0.6272956132888794
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.5,
+          0.5,
+          0.5,
+          0.0,
+          0.5,
+          0.5,
+          0.0
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      }
+    ],
+    "bg_0.24__Level_C": [
+      {
+        "bg_drive": 0.24,
+        "level": "Level_C",
+        "seed": 201,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.0,
+        "bifurcation_margin": 0.0,
+        "eos_premature_rate": 0.5,
+        "tie_rate": 0.08333333333333333,
+        "first_err_positions": [
+          4,
+          4
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.8162078857421875,
+          2.7512624263763428,
+          2.8357834815979004,
+          2.9545164108276367,
+          2.8025286197662354
+        ],
+        "drift_cos_curve": [
+          1.0000001192092896,
+          1.0000001192092896,
+          1.0,
+          1.0000000596046448,
+          1.0,
+          0.8622901439666748,
+          0.7113606333732605,
+          0.6702470183372498,
+          0.6553457379341125,
+          0.7111109495162964
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.5,
+          0.5,
+          0.5,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.24,
+        "level": "Level_C",
+        "seed": 202,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.5,
+        "bifurcation_margin": 0.5,
+        "eos_premature_rate": 0.0,
+        "tie_rate": 0.23846153846153847,
+        "first_err_positions": [
+          0,
+          1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          1.380041241645813,
+          2.249578893184662,
+          2.437888264656067,
+          2.3974109888076782,
+          2.1691317558288574,
+          2.7261826395988464,
+          2.653500199317932,
+          2.7716710567474365,
+          2.6912927627563477
+        ],
+        "drift_cos_curve": [
+          0.9999999701976776,
+          0.8718753755092621,
+          0.7631388008594513,
+          0.7536195814609528,
+          0.7951042950153351,
+          0.7920853793621063,
+          0.693908303976059,
+          0.7308829128742218,
+          0.6851216554641724,
+          0.7658646106719971
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.0
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.24,
+        "level": "Level_C",
+        "seed": 203,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.5,
+        "bifurcation_margin": 1.5,
+        "eos_premature_rate": 0.0,
+        "tie_rate": 0.2727272727272727,
+        "first_err_positions": [
+          1,
+          1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          1.8695878982543945,
+          1.776387870311737,
+          1.7785348296165466,
+          2.1152356266975403,
+          2.3132529258728027,
+          2.9730069637298584,
+          2.5981338024139404,
+          2.7563059329986572
+        ],
+        "drift_cos_curve": [
+          1.0000000596046448,
+          0.9999998807907104,
+          0.8506470620632172,
+          0.8755843043327332,
+          0.9109371304512024,
+          0.8104695081710815,
+          0.7605600953102112,
+          0.7190045714378357,
+          0.706683337688446,
+          0.7567719221115112
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.0,
+          0.5,
+          0.5,
+          1.0
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.24,
+        "level": "Level_C",
+        "seed": 204,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.0,
+        "bifurcation_margin": -4.0,
+        "eos_premature_rate": 0.5,
+        "tie_rate": 0.35,
+        "first_err_positions": [
+          4,
+          1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.9578900337219238,
+          2.576604127883911,
+          2.6835403442382812,
+          2.739880323410034
+        ],
+        "drift_cos_curve": [
+          1.0,
+          1.0000000596046448,
+          1.0,
+          0.9999999403953552,
+          1.0,
+          0.8344764709472656,
+          0.6921828389167786,
+          0.7165576815605164,
+          0.6915834546089172
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "primary_bottleneck": "readout_or_output_competition_failure"
+      },
+      {
+        "bg_drive": 0.24,
+        "level": "Level_C",
+        "seed": 205,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.0,
+        "bifurcation_margin": -1.0,
+        "eos_premature_rate": 0.5,
+        "tie_rate": 0.31666666666666665,
+        "first_err_positions": [
+          1,
+          0
+        ],
+        "drift_l2_curve": [
+          0.0,
+          1.4148272275924683,
+          2.4103055000305176,
+          2.60874605178833,
+          2.8259708881378174,
+          2.616719961166382,
+          2.8357834815979004,
+          2.7801380157470703,
+          2.477678060531616
+        ],
+        "drift_cos_curve": [
+          1.0,
+          0.8533693253993988,
+          0.737092137336731,
+          0.6914185285568237,
+          0.7143433094024658,
+          0.7144681811332703,
+          0.6295170187950134,
+          0.6438544988632202,
+          0.7428261041641235
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "primary_bottleneck": "readout_or_output_competition_failure"
+      }
+    ],
+    "bg_0.00__Level_A": [
+      {
+        "bg_drive": 0.0,
+        "level": "Level_A",
+        "seed": 201,
+        "exact_rate": 0.5,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 1.0,
+        "bifurcation_margin": 2.5,
+        "eos_premature_rate": 0.5,
+        "tie_rate": 0.16666666666666666,
+        "first_err_positions": [
+          2,
+          -1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drift_cos_curve": [
+          1.0000000596046448,
+          1.0000001192092896,
+          0.9999999701976776,
+          1.0,
+          1.0
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.5,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "primary_bottleneck": "autoregressive_error_accumulation"
+      },
+      {
+        "bg_drive": 0.0,
+        "level": "Level_A",
+        "seed": 202,
+        "exact_rate": 0.5,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 1.0,
+        "bifurcation_margin": 1.5,
+        "eos_premature_rate": 0.5,
+        "tie_rate": 0.16666666666666666,
+        "first_err_positions": [
+          2,
+          -1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drift_cos_curve": [
+          1.0,
+          1.0,
+          1.0,
+          1.0000001192092896,
+          1.0
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.5,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "primary_bottleneck": "autoregressive_error_accumulation"
+      },
+      {
+        "bg_drive": 0.0,
+        "level": "Level_A",
+        "seed": 203,
+        "exact_rate": 0.5,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.5,
+        "bifurcation_margin": 0.5,
+        "eos_premature_rate": 0.0,
+        "tie_rate": 0.2,
+        "first_err_positions": [
+          0,
+          -1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.9895285367965698,
+          1.1762995719909668,
+          1.1924240589141846,
+          0.0
+        ],
+        "drift_cos_curve": [
+          1.0000000596046448,
+          0.5858683064579964,
+          0.5451088100671768,
+          0.5221910253167152,
+          1.0
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.0,
+          0.5,
+          1.0
+        ],
+        "primary_bottleneck": "readout_or_output_competition_failure"
+      },
+      {
+        "bg_drive": 0.0,
+        "level": "Level_A",
+        "seed": 204,
+        "exact_rate": 1.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 1.0,
+        "bifurcation_margin": 3.5,
+        "eos_premature_rate": 0.0,
+        "tie_rate": 0.0,
+        "first_err_positions": [
+          -1,
+          -1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drift_cos_curve": [
+          1.0000000596046448,
+          1.0000001192092896,
+          1.0000001192092896,
+          1.0000000596046448,
+          1.0
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.5,
+          0.5,
+          0.0
+        ],
+        "primary_bottleneck": "none_or_mild"
+      },
+      {
+        "bg_drive": 0.0,
+        "level": "Level_A",
+        "seed": 205,
+        "exact_rate": 0.5,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.5,
+        "bifurcation_margin": 0.0,
+        "eos_premature_rate": 0.5,
+        "tie_rate": 0.25,
+        "first_err_positions": [
+          -1,
+          0
+        ],
+        "drift_l2_curve": [
+          0.0,
+          1.0466547012329102,
+          1.1195857524871826,
+          1.1410887241363525
+        ],
+        "drift_cos_curve": [
+          1.0000000298023224,
+          0.5614798627793789,
+          0.5580903068184853,
+          0.5277430061250925
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "primary_bottleneck": "readout_or_output_competition_failure"
+      }
+    ],
+    "bg_0.00__Level_B": [
+      {
+        "bg_drive": 0.0,
+        "level": "Level_B",
+        "seed": 201,
+        "exact_rate": 0.5,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.5,
+        "bifurcation_margin": 0.0,
+        "eos_premature_rate": 0.0,
+        "tie_rate": 0.0625,
+        "first_err_positions": [
+          -1,
+          3
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.511529803276062,
+          1.546164631843567,
+          1.6478099822998047,
+          1.3975424766540527,
+          2.9178569316864014
+        ],
+        "drift_cos_curve": [
+          1.0000000596046448,
+          1.0000000596046448,
+          0.9999999701976776,
+          0.9999999403953552,
+          0.5801239758729935,
+          0.5602334216237068,
+          0.5317392796278,
+          0.6303594261407852,
+          0.09322137385606766
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.5,
+          0.5,
+          0.0,
+          0.5,
+          0.5,
+          0.5,
+          0.0,
+          1.0
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.0,
+        "level": "Level_B",
+        "seed": 202,
+        "exact_rate": 1.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 1.0,
+        "bifurcation_margin": 1.5,
+        "eos_premature_rate": 0.0,
+        "tie_rate": 0.0,
+        "first_err_positions": [
+          -1,
+          -1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drift_cos_curve": [
+          0.9999999403953552,
+          0.9999999403953552,
+          1.0,
+          0.9999999701976776,
+          1.0,
+          0.9999999701976776,
+          1.0000001192092896,
+          1.0000000596046448,
+          0.9999999403953552
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          1.0
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.0,
+        "level": "Level_B",
+        "seed": 203,
+        "exact_rate": 0.5,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.5,
+        "bifurcation_margin": -0.5,
+        "eos_premature_rate": 0.0,
+        "tie_rate": 0.0,
+        "first_err_positions": [
+          3,
+          -1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.3768926858901978,
+          1.5640270709991455,
+          1.7514874935150146,
+          1.5556795597076416,
+          0.0
+        ],
+        "drift_cos_curve": [
+          1.0000000596046448,
+          0.9999999701976776,
+          1.0000001192092896,
+          0.9999998807907104,
+          0.6400086581707001,
+          0.572858139872551,
+          0.5378178954124451,
+          0.6594976931810379,
+          0.9999999403953552
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.5,
+          0.0,
+          0.5,
+          0.5,
+          0.5,
+          0.0,
+          0.5,
+          1.0
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.0,
+        "level": "Level_B",
+        "seed": 204,
+        "exact_rate": 1.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 1.0,
+        "bifurcation_margin": 4.0,
+        "eos_premature_rate": 0.0,
+        "tie_rate": 0.0625,
+        "first_err_positions": [
+          -1,
+          -1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drift_cos_curve": [
+          1.0000000596046448,
+          1.0000001192092896,
+          1.0000000298023224,
+          0.9999999701976776,
+          1.0000001192092896,
+          0.9999999105930328,
+          1.0000000298023224,
+          1.0000000298023224,
+          1.0000001192092896
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.0,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          1.0
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.0,
+        "level": "Level_B",
+        "seed": 205,
+        "exact_rate": 0.5,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 1.0,
+        "bifurcation_margin": 1.0,
+        "eos_premature_rate": 0.0,
+        "tie_rate": 0.0,
+        "first_err_positions": [
+          -1,
+          7
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.686126947402954
+        ],
+        "drift_cos_curve": [
+          1.0,
+          1.0000000596046448,
+          1.0,
+          0.9999999403953552,
+          0.9999999105930328,
+          1.0,
+          1.0000000596046448,
+          0.9999999105930328,
+          0.22102637588977814
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.5,
+          0.5,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.5,
+          1.0
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      }
+    ],
+    "bg_0.00__Level_C": [
+      {
+        "bg_drive": 0.0,
+        "level": "Level_C",
+        "seed": 201,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.0,
+        "bifurcation_margin": -0.5,
+        "eos_premature_rate": 0.5,
+        "tie_rate": 0.05555555555555555,
+        "first_err_positions": [
+          4,
+          4
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.2101129293441772,
+          3.4288281202316284,
+          3.6954329013824463,
+          3.2419768571853638
+        ],
+        "drift_cos_curve": [
+          1.0000000596046448,
+          1.0000001192092896,
+          1.0,
+          0.9999999701976776,
+          1.0,
+          0.2539668306708336,
+          0.12358200177550316,
+          0.17532698810100555,
+          0.3401895612478256
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          1.0,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.0,
+        "level": "Level_C",
+        "seed": 202,
+        "exact_rate": 0.5,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.5,
+        "bifurcation_margin": 2.5,
+        "eos_premature_rate": 0.0,
+        "tie_rate": 0.0,
+        "first_err_positions": [
+          4,
+          -1
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.4535636901855469,
+          1.8285924196243286,
+          2.1085968017578125,
+          1.6842819452285767,
+          0.0
+        ],
+        "drift_cos_curve": [
+          0.9999999403953552,
+          1.0,
+          1.0000000596046448,
+          0.9999999403953552,
+          0.9999999403953552,
+          0.6830264329910278,
+          0.5366217121481895,
+          0.5292442589998245,
+          0.5840919390320778,
+          1.0
+        ],
+        "gen_probe_curve": [
+          1.0,
+          1.0,
+          0.5,
+          0.5,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.0,
+        "level": "Level_C",
+        "seed": 203,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.5,
+        "bifurcation_margin": 0.0,
+        "eos_premature_rate": 1.0,
+        "tie_rate": 0.1875,
+        "first_err_positions": [
+          6,
+          4
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.4571424722671509,
+          1.734054446220398,
+          3.313854932785034
+        ],
+        "drift_cos_curve": [
+          1.0,
+          1.0000000298023224,
+          1.0000000596046448,
+          1.0000000596046448,
+          0.9999999701976776,
+          0.6958034485578537,
+          0.5895233601331711,
+          0.27379031479358673
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.0,
+        "level": "Level_C",
+        "seed": 204,
+        "exact_rate": 0.0,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.0,
+        "bifurcation_margin": -1.0,
+        "eos_premature_rate": 0.5,
+        "tie_rate": 0.05555555555555555,
+        "first_err_positions": [
+          4,
+          4
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.8601667881011963,
+          3.3174575567245483,
+          3.6002392768859863,
+          3.2290984392166138
+        ],
+        "drift_cos_curve": [
+          1.0,
+          1.0,
+          0.9999999403953552,
+          0.9999999403953552,
+          1.0000000596046448,
+          0.29764577746391296,
+          0.13719181716442108,
+          0.14163297414779663,
+          0.3073132485151291
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          1.0,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      },
+      {
+        "bg_drive": 0.0,
+        "level": "Level_C",
+        "seed": 205,
+        "exact_rate": 0.5,
+        "prompt_probe_acc": 1.0,
+        "bifurcation_acc": 0.5,
+        "bifurcation_margin": 0.0,
+        "eos_premature_rate": 0.5,
+        "tie_rate": 0.0,
+        "first_err_positions": [
+          -1,
+          4
+        ],
+        "drift_l2_curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.5258195400238037,
+          1.546164631843567,
+          1.8037384748458862,
+          1.5512093305587769
+        ],
+        "drift_cos_curve": [
+          0.9999999105930328,
+          0.9999999403953552,
+          1.0,
+          1.0000001192092896,
+          1.0,
+          0.6657916456460953,
+          0.5908809304237366,
+          0.5994690284132957,
+          0.6600857228040695
+        ],
+        "gen_probe_curve": [
+          1.0,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "primary_bottleneck": "maintenance_failure"
+      }
+    ]
+  }
+}
