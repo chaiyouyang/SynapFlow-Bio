@@ -1,0 +1,799 @@
+{
+  "stage": "P0-5",
+  "timestamp_utc": "2026-12-30T05:17:01Z",
+  "device": "NVIDIA GeForce RTX 3080 Ti",
+  "config": {
+    "pop_k": 8,
+    "use_wta": false,
+    "use_homeo": true,
+    "eta_readout": 0.3,
+    "eta_hidden": 0.06,
+    "t_frame": 16
+  },
+  "seeds": [
+    301,
+    302,
+    303
+  ],
+  "elapsed_s": 770.9504875500061,
+  "peak_vram_mib": 25.00537109375,
+  "summaries": [
+    {
+      "level": "L1",
+      "name": "ab",
+      "loss_last": 0.018387892632745206,
+      "tf_acc": 1.0,
+      "tf_tie_rate": 0.0,
+      "free_gen_exact": 1.0,
+      "mean_correct_prefix_len": 1.0,
+      "target_len": 1.0,
+      "eos_timing_ok_rate": 1.0,
+      "gen_tie_rate": 0.0,
+      "ctx_sep_cos": 0.0,
+      "ci_silence_pass_frac": 1.0
+    },
+    {
+      "level": "L2",
+      "name": "abc",
+      "loss_last": 0.10471073203694281,
+      "tf_acc": 1.0,
+      "tf_tie_rate": 0.0,
+      "free_gen_exact": 1.0,
+      "mean_correct_prefix_len": 2.0,
+      "target_len": 2.0,
+      "eos_timing_ok_rate": 1.0,
+      "gen_tie_rate": 0.0,
+      "ctx_sep_cos": 0.0,
+      "ci_silence_pass_frac": 1.0
+    },
+    {
+      "level": "L3",
+      "name": "cat",
+      "loss_last": 0.2765170177703516,
+      "tf_acc": 1.0,
+      "tf_tie_rate": 0.0,
+      "free_gen_exact": 1.0,
+      "mean_correct_prefix_len": 2.0,
+      "target_len": 2.0,
+      "eos_timing_ok_rate": 1.0,
+      "gen_tie_rate": 0.0,
+      "ctx_sep_cos": 0.0,
+      "ci_silence_pass_frac": 1.0
+    },
+    {
+      "level": "L4",
+      "name": "cats",
+      "loss_last": 0.3161956702824682,
+      "tf_acc": 1.0,
+      "tf_tie_rate": 0.08333333333333333,
+      "free_gen_exact": 0.6666666666666666,
+      "mean_correct_prefix_len": 2.6666666666666665,
+      "target_len": 3.0,
+      "eos_timing_ok_rate": 0.6666666666666666,
+      "gen_tie_rate": 0.05555555555555555,
+      "ctx_sep_cos": 0.0,
+      "ci_silence_pass_frac": 1.0
+    },
+    {
+      "level": "L5",
+      "name": "a_cat",
+      "loss_last": 0.09818994904247423,
+      "tf_acc": 1.0,
+      "tf_tie_rate": 0.0,
+      "free_gen_exact": 1.0,
+      "mean_correct_prefix_len": 4.0,
+      "target_len": 4.0,
+      "eos_timing_ok_rate": 1.0,
+      "gen_tie_rate": 0.0,
+      "ctx_sep_cos": 0.0,
+      "ci_silence_pass_frac": 1.0
+    },
+    {
+      "level": "L6",
+      "name": "a_cat_is_red",
+      "loss_last": 1.1295819499243338,
+      "tf_acc": 0.6666666666666666,
+      "tf_tie_rate": 0.23076923076923075,
+      "free_gen_exact": 0.3333333333333333,
+      "mean_correct_prefix_len": 3.6666666666666665,
+      "target_len": 8.0,
+      "eos_timing_ok_rate": 0.3333333333333333,
+      "gen_tie_rate": 0.19444444444444442,
+      "ctx_sep_cos": 0.0,
+      "ci_silence_pass_frac": 1.0
+    },
+    {
+      "level": "L7",
+      "name": "multi_entity_4",
+      "loss_last": 3.064530154240542,
+      "tf_acc": 0.21839080459770113,
+      "tf_tie_rate": 0.367816091954023,
+      "free_gen_exact": 0.0,
+      "mean_correct_prefix_len": 0.08333333333333333,
+      "target_len": 9.0,
+      "eos_timing_ok_rate": 0.0,
+      "gen_tie_rate": 0.3130511463844797,
+      "ctx_sep_cos": 0.9667274355888367,
+      "ci_silence_pass_frac": 1.0
+    }
+  ],
+  "raw": {
+    "L1": [
+      {
+        "level": "L1",
+        "name": "ab",
+        "seed": 301,
+        "loss_first": 5.575628995895386,
+        "loss_last": 0.005272058653645217,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.0,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 1.0,
+        "target_len": 1.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.0,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a",
+            "text": "b",
+            "expected": "b",
+            "stop": "eos"
+          }
+        ]
+      },
+      {
+        "level": "L1",
+        "name": "ab",
+        "seed": 302,
+        "loss_first": 4.413105726242065,
+        "loss_last": 0.02001235564239323,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.0,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 1.0,
+        "target_len": 1.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.0,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a",
+            "text": "b",
+            "expected": "b",
+            "stop": "eos"
+          }
+        ]
+      },
+      {
+        "level": "L1",
+        "name": "ab",
+        "seed": 303,
+        "loss_first": 6.39329981803894,
+        "loss_last": 0.02987926360219717,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.0,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 1.0,
+        "target_len": 1.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.0,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a",
+            "text": "b",
+            "expected": "b",
+            "stop": "eos"
+          }
+        ]
+      }
+    ],
+    "L2": [
+      {
+        "level": "L2",
+        "name": "abc",
+        "seed": 301,
+        "loss_first": 5.766793092091878,
+        "loss_last": 0.008284802141133696,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.0,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 2.0,
+        "target_len": 2.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.0,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a",
+            "text": "bc",
+            "expected": "bc",
+            "stop": "eos"
+          }
+        ]
+      },
+      {
+        "level": "L2",
+        "name": "abc",
+        "seed": 302,
+        "loss_first": 6.078061739603679,
+        "loss_last": 0.20352724815408388,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.0,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 2.0,
+        "target_len": 2.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.0,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a",
+            "text": "bc",
+            "expected": "bc",
+            "stop": "eos"
+          }
+        ]
+      },
+      {
+        "level": "L2",
+        "name": "abc",
+        "seed": 303,
+        "loss_first": 5.870012124379476,
+        "loss_last": 0.10232014581561089,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.0,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 2.0,
+        "target_len": 2.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.0,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a",
+            "text": "bc",
+            "expected": "bc",
+            "stop": "eos"
+          }
+        ]
+      }
+    ],
+    "L3": [
+      {
+        "level": "L3",
+        "name": "cat",
+        "seed": 301,
+        "loss_first": 6.672922293345134,
+        "loss_last": 0.07115150654378037,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.0,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 2.0,
+        "target_len": 2.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.0,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "c",
+            "text": "at",
+            "expected": "at",
+            "stop": "eos"
+          }
+        ]
+      },
+      {
+        "level": "L3",
+        "name": "cat",
+        "seed": 302,
+        "loss_first": 5.142232577006022,
+        "loss_last": 0.030792629346251488,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.0,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 2.0,
+        "target_len": 2.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.0,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "c",
+            "text": "at",
+            "expected": "at",
+            "stop": "eos"
+          }
+        ]
+      },
+      {
+        "level": "L3",
+        "name": "cat",
+        "seed": 303,
+        "loss_first": 5.089089552561442,
+        "loss_last": 0.727606917421023,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.0,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 2.0,
+        "target_len": 2.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.0,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "c",
+            "text": "at",
+            "expected": "at",
+            "stop": "eos"
+          }
+        ]
+      }
+    ],
+    "L4": [
+      {
+        "level": "L4",
+        "name": "cats",
+        "seed": 301,
+        "loss_first": 6.036304354667664,
+        "loss_last": 0.11983979144133627,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.0,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 3.0,
+        "target_len": 3.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.0,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "c",
+            "text": "ats",
+            "expected": "ats",
+            "stop": "eos"
+          }
+        ]
+      },
+      {
+        "level": "L4",
+        "name": "cats",
+        "seed": 302,
+        "loss_first": 5.556671380996704,
+        "loss_last": 0.02117261942476034,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.0,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 3.0,
+        "target_len": 3.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.0,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "c",
+            "text": "ats",
+            "expected": "ats",
+            "stop": "eos"
+          }
+        ]
+      },
+      {
+        "level": "L4",
+        "name": "cats",
+        "seed": 303,
+        "loss_first": 5.9544594287872314,
+        "loss_last": 0.807574599981308,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.25,
+        "free_gen_exact": 0.0,
+        "mean_correct_prefix_len": 2.0,
+        "target_len": 3.0,
+        "eos_timing_ok_rate": 0.0,
+        "gen_tie_rate": 0.16666666666666666,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "c",
+            "text": "atats",
+            "expected": "ats",
+            "stop": "eos"
+          }
+        ]
+      }
+    ],
+    "L5": [
+      {
+        "level": "L5",
+        "name": "a_cat",
+        "seed": 301,
+        "loss_first": 7.285671615600586,
+        "loss_last": 0.09903490198776126,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.0,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 4.0,
+        "target_len": 4.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.0,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a",
+            "text": " cat",
+            "expected": " cat",
+            "stop": "eos"
+          }
+        ]
+      },
+      {
+        "level": "L5",
+        "name": "a_cat",
+        "seed": 302,
+        "loss_first": 6.774208736419678,
+        "loss_last": 0.11914027170278133,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.0,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 4.0,
+        "target_len": 4.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.0,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a",
+            "text": " cat",
+            "expected": " cat",
+            "stop": "eos"
+          }
+        ]
+      },
+      {
+        "level": "L5",
+        "name": "a_cat",
+        "seed": 303,
+        "loss_first": 6.911297130584717,
+        "loss_last": 0.07639467343688011,
+        "tf_acc": 1.0,
+        "tf_tie_rate": 0.0,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 4.0,
+        "target_len": 4.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.0,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a",
+            "text": " cat",
+            "expected": " cat",
+            "stop": "eos"
+          }
+        ]
+      }
+    ],
+    "L6": [
+      {
+        "level": "L6",
+        "name": "a_cat_is_red",
+        "seed": 301,
+        "loss_first": 6.476814306699312,
+        "loss_last": 1.4130008117510722,
+        "tf_acc": 0.7692307692307693,
+        "tf_tie_rate": 0.15384615384615385,
+        "free_gen_exact": 0.0,
+        "mean_correct_prefix_len": 3.0,
+        "target_len": 8.0,
+        "eos_timing_ok_rate": 0.0,
+        "gen_tie_rate": 0.2222222222222222,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 0,
+          "silent": 0,
+          "hard_cutoff": 1
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "text": " isis is i reed re",
+            "expected": " is red.",
+            "stop": "hard_cutoff"
+          }
+        ]
+      },
+      {
+        "level": "L6",
+        "name": "a_cat_is_red",
+        "seed": 302,
+        "loss_first": 6.711969705728384,
+        "loss_last": 0.9281854216869061,
+        "tf_acc": 0.46153846153846156,
+        "tf_tie_rate": 0.46153846153846156,
+        "free_gen_exact": 0.0,
+        "mean_correct_prefix_len": 0.0,
+        "target_len": 8.0,
+        "eos_timing_ok_rate": 0.0,
+        "gen_tie_rate": 0.25,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "text": "ed.",
+            "expected": " is red.",
+            "stop": "eos"
+          }
+        ]
+      },
+      {
+        "level": "L6",
+        "name": "a_cat_is_red",
+        "seed": 303,
+        "loss_first": 7.018947472939124,
+        "loss_last": 1.047559616335023,
+        "tf_acc": 0.7692307692307693,
+        "tf_tie_rate": 0.07692307692307693,
+        "free_gen_exact": 1.0,
+        "mean_correct_prefix_len": 8.0,
+        "target_len": 8.0,
+        "eos_timing_ok_rate": 1.0,
+        "gen_tie_rate": 0.1111111111111111,
+        "ctx_sep_cos": 0.0,
+        "stop_counts": {
+          "eos": 1,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "text": " is red.",
+            "expected": " is red.",
+            "stop": "eos"
+          }
+        ]
+      }
+    ],
+    "L7": [
+      {
+        "level": "L7",
+        "name": "multi_entity_4",
+        "seed": 301,
+        "loss_first": 6.026388362756577,
+        "loss_last": 3.0679736055176834,
+        "tf_acc": 0.1724137931034483,
+        "tf_tie_rate": 0.39655172413793105,
+        "free_gen_exact": 0.0,
+        "mean_correct_prefix_len": 0.0,
+        "target_len": 9.0,
+        "eos_timing_ok_rate": 0.0,
+        "gen_tie_rate": 0.14285714285714285,
+        "ctx_sep_cos": 0.9670628905296326,
+        "stop_counts": {
+          "eos": 4,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "text": "",
+            "expected": " is red.",
+            "stop": "eos"
+          },
+          {
+            "prompt": "a dog",
+            "text": "sir",
+            "expected": " is blue.",
+            "stop": "eos"
+          },
+          {
+            "prompt": "a bird",
+            "text": "",
+            "expected": " is green.",
+            "stop": "eos"
+          },
+          {
+            "prompt": "a fish",
+            "text": "",
+            "expected": " is gray.",
+            "stop": "eos"
+          }
+        ]
+      },
+      {
+        "level": "L7",
+        "name": "multi_entity_4",
+        "seed": 302,
+        "loss_first": 5.954756387348833,
+        "loss_last": 3.1194423823777973,
+        "tf_acc": 0.22413793103448276,
+        "tf_tie_rate": 0.3620689655172414,
+        "free_gen_exact": 0.0,
+        "mean_correct_prefix_len": 0.25,
+        "target_len": 9.0,
+        "eos_timing_ok_rate": 0.0,
+        "gen_tie_rate": 0.5,
+        "ctx_sep_cos": 0.965244710445404,
+        "stop_counts": {
+          "eos": 4,
+          "silent": 0,
+          "hard_cutoff": 0
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "text": "",
+            "expected": " is red.",
+            "stop": "eos"
+          },
+          {
+            "prompt": "a dog",
+            "text": " rerd e",
+            "expected": " is blue.",
+            "stop": "eos"
+          },
+          {
+            "prompt": "a bird",
+            "text": "iis..",
+            "expected": " is green.",
+            "stop": "eos"
+          },
+          {
+            "prompt": "a fish",
+            "text": "",
+            "expected": " is gray.",
+            "stop": "eos"
+          }
+        ]
+      },
+      {
+        "level": "L7",
+        "name": "multi_entity_4",
+        "seed": 303,
+        "loss_first": 5.45677554556008,
+        "loss_last": 3.006174474826147,
+        "tf_acc": 0.25862068965517243,
+        "tf_tie_rate": 0.3448275862068966,
+        "free_gen_exact": 0.0,
+        "mean_correct_prefix_len": 0.0,
+        "target_len": 9.0,
+        "eos_timing_ok_rate": 0.0,
+        "gen_tie_rate": 0.2962962962962963,
+        "ctx_sep_cos": 0.9678747057914734,
+        "stop_counts": {
+          "eos": 3,
+          "silent": 0,
+          "hard_cutoff": 1
+        },
+        "ci_silence_pass_frac": 1.0,
+        "samples": [
+          {
+            "prompt": "a cat",
+            "text": "esr grerei.igrarh ",
+            "expected": " is red.",
+            "stop": "hard_cutoff"
+          },
+          {
+            "prompt": "a dog",
+            "text": ".brs s",
+            "expected": " is blue.",
+            "stop": "eos"
+          },
+          {
+            "prompt": "a bird",
+            "text": "",
+            "expected": " is green.",
+            "stop": "eos"
+          },
+          {
+            "prompt": "a fish",
+            "text": "",
+            "expected": " is gray.",
+            "stop": "eos"
+          }
+        ]
+      }
+    ]
+  }
+}

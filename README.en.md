@@ -4,18 +4,20 @@
 
 SynapFlow Bio is a recurrent spiking neural network trained from scratch. We call its learning algorithm **SynapGenesis**. Our research asks whether local synaptic updates can teach the network to predict English characters, retain information through distractions, and generate new sequences from its own spikes.
 
-**Bio 0.4.1 · Scale S** · [Data](results/bio_0.4.1/m0_results.json) · [Implementation](src/synapflow_bio/bio041/substrate.py) · [Reproduce M0](#reproduce-m0) · [Development log](collaboration/PROGRESS.md)
+**Bio 0.4.2 · SynapGenesis · Scale S** · [Bio 0.4.2 Data](results/bio_0.4.2/) · [Implementation](src/synapflow_bio/bio042/substrate.py) · [Reproduce Bio 0.4.2](#reproduce-bio-042) · [Development log](collaboration/PROGRESS.md)
 
-> The M0 dynamics sweep is complete. Ten of 18 configurations met the screening criteria. M1 will test whether training improves prediction and whether learning in the recurrent hidden population adds value. The network has yet to demonstrate autonomous conversation in English.
+> **Latest milestone**: Under the strict 4,096-neuron / 131,072-synapse budget with no pretrained weights, Transformer, BPTT, string assembly, or EOS suppression, Bio 0.4.2 completed `P0-1..P0-5`: `P0-1` confirmed the `<EOS>` ID tie-break bias (`tie_sel 1.000 → 0.098`), `P0-3` raised equal-budget `k=8` population coding to **91.7%** on balanced 12-pair mapping, and `P0-5` achieved **100% exact generation on `L1–L5` (including `'a' → ' cat'`)** plus the first spike-only **`'a cat' → ' is red.' (eos)`** exact match (`L6 seed=303`, 8/8 chars, autonomous stop). **`L6` reliability (`1/3`), `L7` multi-sentence (`0/3`, `ctx_sep_cos=0.967`), and `P0-2` autonomous gating (`0.528`) remain unsolved.**
 
 ## Research progress
 
 | Stage | Research question | Current evidence |
 |---|---|---|
-| **M0 · Dynamics** | Does each spike arrive once at the specified delay? Do different characters produce distinct internal responses? | Kernel, unit tests, and 54 runs published |
-| **M1 · Character associations** | Can training improve next-character prediction when decoding uses only output spikes? | Local updates and readout implemented. Learning curves and causal ablations pending |
-| **M2 · Working memory** | Can the network learn when to write, hold, or clear a cue that appears at a random position? | Gating and delayed reward updates implemented. Distractor tests pending |
-| **M3 · English generation** | Can the network feed its output back, continue a sequence, and stop on its own? | Generation loop implemented. Replay, unseen prefixes, and novel combinations require separate tests |
+| **Bio 0.4.1 `M0`** | Does each spike arrive once at the specified delay? Does E/I calibration stop collapse? | ✅ Pass (`5c78e1d`, `E=0.0236, cos=0.249`) |
+| **Bio 0.4.2 `P0-1`** | How much of M3's premature `<EOS>` stop came from lowest-ID tie-breaking? | ✅ Confirmed & fixed (`2c77e0a`, `tie_sel 1.000 → 0.098`, `mean_len 1.21 → 10.76`) |
+| **Bio 0.4.2 `P0-3`** | How do equal-budget population coding (`k=1,4,8`), lateral WTA, and homeostasis affect ties? | ✅ Done (`f01d8fa`, `eq_k8_pop_homeo bal=0.917, tie=0.111`; `WTA+homeo` shows negative interaction) |
+| **Bio 0.4.2 `P0-4`** | Does learning hold on balanced targets, 5 seeds, splits, and real growth ablations? | ✅ Done (`2803e0b`, `hybrid_growth intact=0.658`, `silence=0.000`, `cut_ctx=0.058`, `no_growth=0.567`; param-matched static control pending) |
+| **Bio 0.4.2 `P0-2`** | Can a fixed 4-action on-policy PBWM gate learn random-cue retention? | ❌ Fail (`45483c6`, `lowdim=0.528 / frozen=0.523 / shuffled_M=0.514`; `0.25^17` exploration deadlock) |
+| **Bio 0.4.2 `P0-5`** | Can the network generate English sequences `L1–L7` purely from spikes? | ⚠️ Partial breakthrough (`L1–L3/L5 3/3`, `L4 v1=3/3`, **`L6 1/3` `'a cat' → ' is red.' (eos)`**; `L7 0/3`) |
 
 Scale S starts with **4,096 neurons and 131,072 synapses**. Scaling and the earlier U3/U4 dialogue tests are on hold while we evaluate learning. Structural growth, long-term memory, and asynchronous consolidation during online operation remain research goals.
 
@@ -86,6 +88,53 @@ With the 80/20 split, calibration and an inhibitory gain of 1.0 reduced overlap.
 - Peak CUDA tensor allocation was about 13.47 MiB for this sweep. Full training and WebUI memory requirements remain unmeasured by this benchmark.
 
 </details>
+
+## Bio 0.4.2 · SynapGenesis verified highlights
+
+### 1. `P0-1` `<EOS>` ID-bias controlled ablation on identical snapshots ([`2c77e0a`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/2c77e0a19e1b68b9b59dab9f46a5b5cf50f02753))
+
+Switching tie-breaking on the exact same trained snapshot (3-seed mean): `lowest_id` (`eos_id=1`) gave `eos_tie_selected = 1.000` and `mean_len = 1.21` (sole `<EOS>` win rate was only `0.026`). `random_tie` / `ttfs_tie` dropped `eos_tie_selected` to `0.118 / 0.098` and raised `mean_len` to `8.94 / 10.76`. Permuting token IDs (`perm_ttfs_tie`) dropped it to **`0.085`** (`mean_len = 11.73`).
+
+### 2. `P0-3` equal-budget population coding & `P0-4` 5-seed causal ablations ([`f01d8fa`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/f01d8fafa6d4b97548bd19810bbacae856865802) · [`2803e0b`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/2803e0bd9d119d114adc89783de5209b088670a2))
+
+| Config (strict 4,096 neurons, all `sat=0.000`) | `bal_12` | `bal_tie` | `sent_tf` |
+|---|---:|---:|---:|
+| `eq_k1_pop_only` (`n_ctx=1,708`) | `0.139` | `0.806` | `0.207` |
+| `eq_k4_pop_homeo` (`n_ctx=1,432`) | `0.778` | `0.222` | `0.339` |
+| `eq_k8_pop_wta` (`n_ctx=1,028`) | `0.889` | **`0.028`** | `0.368` |
+| **`eq_k8_pop_homeo` (`n_ctx=1,028`)** | **`0.917`** | `0.111` | `0.431` |
+| `eq_k8_pop_only` (`n_ctx=1,028`) | `0.833` | `0.250` | **`0.494`** |
+
+Five-seed `P0-4` (`eq_k8_pop_homeo`): `hybrid_growth` **`intact=0.658`** (`rand10 p1=0.98 / rev=0.98 / old=0.02`, `struct_gen=0.266`) → `1_silence_char_out=0.000`, `2_cut_ctx_to_out=0.058`, `4_freeze_hidden_retrain=0.583`, `6_no_growth_matched=0.567` (a parameter-matched static `133,760`-synapse control remains pending).
+
+### 3. `P0-5` progressive English sequence curriculum ([p05_seq_results.json](results/bio_0.4.2/p05_seq_results.json))
+
+| Level (Prompt → Target) | `tf_acc` | `free_gen_exact` | `correct_pfx` | Representative spike-only output (all `CI_sil=1.00`) |
+|---|---:|---:|---:|---|
+| `L1` `ab` (`'a'→'b'`) | `1.000` | **`1.000`** | `1.0/1.0` | `3/3`: `'b'(eos)` |
+| `L2` `abc` (`'a'→'bc'`) | `1.000` | **`1.000`** | `2.0/2.0` | `3/3`: `'bc'(eos)` |
+| `L3` `cat` (`'c'→'at'`) | `1.000` | **`1.000`** | `2.0/2.0` | `3/3`: `'at'(eos)` |
+| `L4` `cats` (`'c'→'ats'`) | `1.000` | **`0.667`** *(v1: `1.000`)* | `2.7/3.0` | `301/302`: `'ats'(eos)`; `303`: `'atats'(eos)` |
+| `L5` `a cat` (`'a'→' cat'`) | `1.000` | **`1.000`** *(v1: `0.667`)* | `4.0/4.0` | `3/3`: `' cat'(eos)` |
+| **`L6`** `a cat is red.` (`'a cat'→' is red.'`) | `0.667` | **`0.333` (1/3)** | `3.7/8.0` | **`303`: `' is red.'(eos)`**; `301`: `' isis is i reed re'`; `302`: `'ed.'(eos)` |
+| `L7` 4 sentences sharing `'a '` | `0.218` | **`0.000`** *(fail)* | `0.1/9.0` | `ctx_sep_cos=0.967` prefix collapse |
+
+## Reproduce Bio 0.4.2
+
+```bash
+git clone https://github.com/chaiyouyang/SynapFlow-Bio.git
+cd SynapFlow-Bio
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+python -m pytest -q   # 56 passed (incl. AST anti-bypass & theta=1e6 silence audit)
+
+python scripts/run_bio042_p01_eos.py
+python scripts/run_bio042_p03_pop.py
+python scripts/run_bio042_p04_m1.py --pop-k 8 --use-homeo
+python scripts/run_bio042_p02_pbwm.py
+python scripts/run_bio042_p05_seq.py --pop-k 8 --use-homeo --eta-readout 0.30 --eta-hidden 0.06 --t-frame 16
+```
 
 ## Reproduce M0
 

@@ -4,18 +4,20 @@
 
 SynapFlow Bio 是一个从零训练的循环脉冲神经网络研究项目。我们将底层仿生学习算法命名为 **SynapGenesis（突触创生）**。研究的核心问题是，网络能否通过局部突触更新学会预测英文字符，在干扰中保留信息，并用自身的放电活动生成新序列？
 
-**当前进度 · Bio 0.4.1 · S 级**　[实验数据](results/bio_0.4.1/m0_results.json) · [算法实现](src/synapflow_bio/bio041/substrate.py) · [复现方法](#复现-m0) · [研发日志](collaboration/PROGRESS.md)
+**当前进度 · Bio 0.4.2 · SynapGenesis · S 级**　[Bio 0.4.2 数据](results/bio_0.4.2/) · [算法实现](src/synapflow_bio/bio042/substrate.py) · [复现方法](#复现-bio-042) · [研发日志](collaboration/PROGRESS.md)
 
-> 已完成 M0 神经动力学扫描。18 组配置中有 10 组通过脚本筛选。下一步 M1 将检验训练是否真正改善预测，以及循环隐藏层的学习能否带来额外收益。当前版本尚未证明自主英文对话能力。
+> **最新里程碑**：在严格 `4,096` 神经元 / `131,072` 突触、零预训练、零 Transformer、零 BPTT、零外围拼接与零屏蔽 `<EOS>` 条件下，Bio 0.4.2 已完成 `P0-1..P0-5` 单变量修复与渐进验证：`P0-1` 证实 `<EOS>` 编号偏置（`tie_sel 1.000 → 0.098`），`P0-3` 等预算 `k=8` 群体编码将均衡 12 类准确率推升至 **`91.7%`**，`P0-5` 在 `L1–L5` 达成 **`100%`（含 `'a' → ' cat'`）** 并在 **`L6 seed=303` 首次纯脉冲自主输出 `'a cat' → ' is red.' (eos)`**（`8/8` 精确匹配、自主终止）。当前 **`L6` 稳定率 `1/3`、`L7` 多句（`0/3`，`ctx_sep_cos=0.967`）及 `P0-2` 自主门控（`0.528`）仍未通过**，尚未证明开放式英文对话能力。
 
 ## 研究进度
 
 | 阶段 | 需要回答的问题 | 公开进度 |
 |---|---|---|
-| **M0 · 神经动力学** | 脉冲是否按延迟只投递一次？不同字符能否引起不同的内部活动？ | 已提交内核、单元测试和 54 次运行记录 |
-| **M1 · 字符关联** | 只根据输出神经元放电，训练后能否预测下一个字符？ | 已有局部学习与读出实现，待提交学习曲线和因果消融 |
-| **M2 · 工作记忆** | 线索随机出现时，网络能否自行决定写入、保持或清除？ | 已有门控与延迟奖励更新，待验证抗干扰能力 |
-| **M3 · 英文生成** | 生成的字符回到输入端后，网络能否连续输出并自主停止？ | 已有生成循环，待分别验证回放、未见前缀续写和新组合 |
+| **Bio 0.4.1 `M0`** | 脉冲是否按延迟只投递一次？E/I 校准能否消除高兴奋坍缩？ | ✅ 已通过（`5c78e1d`，`E=0.0236, cos=0.249`） |
+| **Bio 0.4.2 `P0-1`** | M3 的 `<EOS>` 早停有多少来自最小编号偏置？ | ✅ 已证实并修复（`2c77e0a`，`tie_sel 1.000 → 0.098`，`mean_len 1.21 → 10.76`） |
+| **Bio 0.4.2 `P0-3`** | 等预算群体编码（`k=1,4,8`）、侧向 WTA 与稳态如何打破平局？ | ✅ 已完成（`f01d8fa`，`eq_k8_pop_homeo bal=0.917, tie=0.111`；`WTA+homeo` 存在负交互） |
+| **Bio 0.4.2 `P0-4`** | 均衡分布、多随机种子与真生长消融下是否真正学习？ | ✅ 已完成（`2803e0b`，5 种子 `hybrid_growth intact=0.658`，`silence=0.000`, `cut_ctx=0.058`, `no_growth=0.567`；待补等终参静态对照） |
+| **Bio 0.4.2 `P0-2`** | 修复 4 动作 on-policy PBWM 后能否自主学会随机线索门控？ | ❌ 未通过（`45483c6`，`lowdim=0.528 / frozen=0.523 / shuffled_M=0.514`，存在 `0.25^17` 探索死锁） |
+| **Bio 0.4.2 `P0-5`** | 英文序列 `L1–L7` 渐进训练能否由真实放电自主生成并停止？ | ⚠️ 突破并部分通过（`L1–L3/L5 3/3`、`L4 v1=3/3`、**`L6 1/3` 跑出 `'a cat' → ' is red.' (eos)`**；`L7 0/3`） |
 
 S 级固定使用 **4,096 个神经元、131,072 条初始突触**。当前优先验证学习机制，暂停扩容和旧版 U3/U4 对话评测。动态生长、长期记忆以及在线运行时的异步巩固仍是后续研究目标。
 
@@ -86,6 +88,55 @@ M1 需要区分以下五组，尤其要比较完整训练与只训练输出层�
 - 此次扫描记录的 CUDA 张量峰值分配约 13.47 MiB，范围仅限 M0 脚本，不能用来估算完整训练或 WebUI 的显存需求。
 
 </details>
+
+## Bio 0.4.2 · SynapGenesis 核心实测
+
+### 1. `P0-1` 同快照 `<EOS>` 编号偏置对照（[`2c77e0a`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/2c77e0a19e1b68b9b59dab9f46a5b5cf50f02753)）
+
+在同一已训练快照上切换平局裁决方式（3 种子均值）：`lowest_id` (`eos_id=1`) 的 `eos_tie_selected = 1.000`、`mean_len = 1.21`（而 `<EOS>` 单独胜出率仅 `0.026`）；切为 `random_tie` / `ttfs_tie` 后立即降至 `0.118 / 0.098`、`mean_len` 升至 `8.94 / 10.76`；固定随机置换编号 `perm_ttfs_tie` 降至 **`0.085`**、`mean_len = 11.73`。
+
+### 2. `P0-3` 等预算群体编码 & `P0-4` 5 种子因果消融（[`f01d8fa`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/f01d8fafa6d4b97548bd19810bbacae856865802) · [`2803e0b`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/2803e0bd9d119d114adc89783de5209b088670a2)）
+
+| 配置（严格 `4,096` 神经元，全部 `sat=0.000`） | `bal_12` | `bal_tie` | `sent_tf` |
+|---|---:|---:|---:|
+| `eq_k1_pop_only` (`n_ctx=1,708`) | `0.139` | `0.806` | `0.207` |
+| `eq_k4_pop_homeo` (`n_ctx=1,432`) | `0.778` | `0.222` | `0.339` |
+| `eq_k8_pop_wta` (`n_ctx=1,028`) | `0.889` | **`0.028`** | `0.368` |
+| **`eq_k8_pop_homeo` (`n_ctx=1,028`)** | **`0.917`** | `0.111` | `0.431` |
+| `eq_k8_pop_only` (`n_ctx=1,028`) | `0.833` | `0.250` | **`0.494`** |
+
+5 种子 `P0-4`（`eq_k8_pop_homeo`）：`hybrid_growth` **`intact=0.658`**（`rand10 p1=0.98 / rev=0.98 / old=0.02`，`struct_gen=0.266`）→ `1_silence_char_out=0.000`、`2_cut_ctx_to_out=0.058`、`4_freeze_hidden_retrain=0.583`、`6_no_growth_matched=0.567`（尚缺 `133,760` 等终参静态对照）。
+
+### 3. `P0-5` 英文序列 `L1–L7` 渐进训练（[p05_seq_results.json](results/bio_0.4.2/p05_seq_results.json)）
+
+| 等级（Prompt → Target） | `tf_acc` | `free_gen_exact` | `correct_pfx` | 代表真实脉冲输出（全部 `CI_sil=1.00`） |
+|---|---:|---:|---:|---|
+| `L1` `ab` (`'a'→'b'`) | `1.000` | **`1.000`** | `1.0/1.0` | `3/3`: `'b'(eos)` |
+| `L2` `abc` (`'a'→'bc'`) | `1.000` | **`1.000`** | `2.0/2.0` | `3/3`: `'bc'(eos)` |
+| `L3` `cat` (`'c'→'at'`) | `1.000` | **`1.000`** | `2.0/2.0` | `3/3`: `'at'(eos)` |
+| `L4` `cats` (`'c'→'ats'`) | `1.000` | **`0.667`** *(v1: `1.000`)* | `2.7/3.0` | `301/302`: `'ats'(eos)`; `303`: `'atats'(eos)` |
+| `L5` `a cat` (`'a'→' cat'`) | `1.000` | **`1.000`** *(v1: `0.667`)* | `4.0/4.0` | `3/3`: `' cat'(eos)` |
+| **`L6`** `a cat is red.` (`'a cat'→' is red.'`) | `0.667` | **`0.333` (1/3)** | `3.7/8.0` | **`303`: `' is red.'(eos)`**; `301`: `' isis is i reed re'`; `302`: `'ed.'(eos)` |
+| `L7` 4 句共享 `'a '` 前缀 | `0.218` | **`0.000`** *(未通过)* | `0.1/9.0` | `ctx_sep_cos=0.967` 前缀表征坍缩 |
+
+## 复现 Bio 0.4.2
+
+需要 Python 3.11+、Linux 与 CUDA 版 PyTorch（`P0-1..P0-5` 均支持单卡复现）：
+
+```bash
+git clone https://github.com/chaiyouyang/SynapFlow-Bio.git
+cd SynapFlow-Bio
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+python -m pytest -q   # 56 passed（含 AST 反作弊扫描与 theta=1e6 静默审计）
+
+python scripts/run_bio042_p01_eos.py
+python scripts/run_bio042_p03_pop.py
+python scripts/run_bio042_p04_m1.py --pop-k 8 --use-homeo
+python scripts/run_bio042_p02_pbwm.py
+python scripts/run_bio042_p05_seq.py --pop-k 8 --use-homeo --eta-readout 0.30 --eta-hidden 0.06 --t-frame 16
+```
 
 ## 复现 M0
 

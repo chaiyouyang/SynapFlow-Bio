@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.4.2 — SynapGenesis (2026-12-30) — `BIO-0029` / `BIO-D17` 单变量修复与渐进验证
+- 底层仿生学习算法正式命名为 **SynapGenesis（突触创生）**，新增隔离包 `src/synapflow_bio/bio042/`（支持群体编码 `k∈{1,4,8}`、ID 置换、TTFS 平局裁决、token 无关侧向抑制 WTA、输出频率稳态、真实有界突触萌芽、显式 4 动作 on-policy PBWM 与低维 TD-critic）。
+- **`P0-1`**（`2c77e0a`）：同快照证实 `<EOS>` 编号偏置（`lowest_id tie_sel=1.000, mean_len=1.21` → `ttfs_tie tie_sel=0.098, mean_len=10.76`）。
+- **`P0-3`**（`f01d8fa`）：严格 `4,096` 等预算下 `k=8` 显著跃升（`eq_k8_pop_homeo bal=0.917, tie=0.111, sent_tf=0.431`；`eq_k8_pop_wta tie=0.028, loss=0.92`）；揭示 `WTA+homeo` 负交互。
+- **`P0-4`**（`2803e0b`）：5 种子 `M1` 重定义验证，`hybrid_growth intact=0.658` vs `silence=0.000` / `cut_ctx=0.058` / `freeze_hidden=0.583` / `no_growth=0.567`；`rand10=0.98/rev=0.98`。
+- **`P0-2`**（`45483c6`）：修复 4 动作 on-policy 策略-资格迹一致性与独立 `shuffle_rng`，诚实记录 `0.25^17` 探索死锁（`lowdim=0.528 / frozen=0.523 / shuffled_M=0.514`）。
+- **`P0-5`**：**纯脉冲零捷径首次自主输出 `'a cat' → ' is red.' (eos)`**（`L1–L3 3/3`, `L4 v1=3/3`, `L5 v2=3/3`, `L6 v2 seed=303 8/8 exact`）；诚实保留 `L6 1/3` 与 `L7 0/3`（`ctx_sep_cos=0.967`）。
+- 全量 **`pytest 56/56 passed`**，同步中英文 README 并提交 **`BIO-0030`**。
+
 ## v0.4.1 (2026-12-30) — `BIO-0027` / `BIO-D16` 无捷径底层验证
 - 新增隔离包 `src/synapflow_bio/bio041/`（单路径 `spike_hist` 延迟投递、严格延迟 `syn_z_pre`、Dale 与成熟 `I→E` 冻结、全张量 `eval_context()`、AST 反作弊扫描与纯离散脉冲计数解码）；保留 `bio03/`、`bio04/` 与 `7861/7862` WebUI 不变。
 - **`M0` 通过**（`5c78e1d`）：实证 `legacy_91_9|cal=0`（`E=0.2352, cos=0.741`）vs `balanced_80_20|cal=0`（`E=0.1470, cos=0.704`）vs `balanced_80_20|cal=1|g=1.0`（`E=0.0236, I=0.0191, sat=0.000, χ=0.057, cos=0.249`）。
