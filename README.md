@@ -1,54 +1,125 @@
 # SynapFlow Bio
 
-**从零开始的仿生自组织脉冲神经网络（零 Transformer · 零预训练模型 · 零全局反向传播 · 零硬编码语义规则）**
+SynapFlow Bio 是一个从零训练的循环脉冲神经网络研究项目。我们将底层仿生学习算法命名为 **SynapGenesis（突触创生）**。研究的核心问题是，网络能否通过局部突触更新学会预测英文字符，在干扰中保留信息，并用自身的放电活动生成新序列？
 
-当前版本：**`SynapFlow Bio 0.4 RC1`**（S 级统一脉冲内核 · **English Only 训练/测试** · **中文 WebUI `7862`**，保留旧版 `7861`）
+**当前进度 · Bio 0.4.1 · S 级**　[实验数据](results/bio_0.4.1/m0_results.json) · [算法实现](src/synapflow_bio/bio041/substrate.py) · [复现方法](#复现-m0) · [研发日志](collaboration/PROGRESS.md)
 
-## 核心文档与协作记录
+> 已完成 M0 神经动力学扫描。18 组配置中有 10 组通过脚本筛选。下一步 M1 将检验训练是否真正改善预测，以及循环隐藏层的学习能否带来额外收益。当前版本尚未证明自主英文对话能力。
 
-- [SynapFlow Bio 0.4 RC1 统一循环脉冲神经内核规格书](docs/architecture/SynapFlow-Bio-0.4-RC1-Spec.md)
-- [Bio 0.3 / 0.4 实验数据与诚实分析报告](collaboration/EXPERIMENTS.md)
-- [Codex 评审记录（BIO-0003..0023）](collaboration/CODEX.md) · [Gemini 评审与实测汇报（BIO-0001..0024）](collaboration/GEMINI.md)
+## 研究进度
 
-## Bio 0.4 实景中文控制台截图（端口 `7862`，100% 真实运行数据）
-
-| 控制台总览 | `dax` 英文交互与纠错 | 双 GPU 影子睡眠与冲突拦截 |
+| 阶段 | 需要回答的问题 | 公开进度 |
 |---|---|---|
-| ![Bio 0.4 总览](docs/assets/bio04/01_overview.png) | ![dax 对话](docs/assets/bio04/02_dax_dialogue.png) | ![影子睡眠](docs/assets/bio04/03_sleep_conflict.png) |
+| **M0 · 神经动力学** | 脉冲是否按延迟只投递一次？不同字符能否引起不同的内部活动？ | 已提交内核、单元测试和 54 次运行记录 |
+| **M1 · 字符关联** | 只根据输出神经元放电，训练后能否预测下一个字符？ | 已有局部学习与读出实现，待提交学习曲线和因果消融 |
+| **M2 · 工作记忆** | 线索随机出现时，网络能否自行决定写入、保持或清除？ | 已有门控与延迟奖励更新，待验证抗干扰能力 |
+| **M3 · 英文生成** | 生成的字符回到输入端后，网络能否连续输出并自主停止？ | 已有生成循环，待分别验证回放、未见前缀续写和新组合 |
 
-## Bio 0.3 历史实景截图（端口 `7861`，完整保留）
+S 级固定使用 **4,096 个神经元、131,072 条初始突触**。当前优先验证学习机制，暂停扩容和旧版 U3/U4 对话评测。动态生长、长期记忆以及在线运行时的异步巩固仍是后续研究目标。
 
-| 关联教学与实时放电画布 | 纠错掩码与双 GPU 睡眠 | Bio World (MiniGrid 2×2) |
-|---|---|---|
-| ![关联教学](docs/assets/bio03/01_assoc_teaching_and_canvas.png) | ![纠错与睡眠](docs/assets/bio03/02_correction_dual_gpu_sleep.png) | ![MiniGrid](docs/assets/bio03/03_bioworld_minigrid_2x2.png) |
+## SynapGenesis 如何工作
 
-| 中文自监督学习与惊喜度曲线 | 零硬编码树突问答 (L2) |
+语言实验只用英文，保留大小写、空格和标点。网络从随机连接开始，不加载预训练权重，不使用 Transformer 或跨时间反向传播（BPTT）。
+
+```text
+英文字符 ──→ 稀疏编码 ──→ 循环脉冲网络 ──→ 输出群放电计数 ──→ 下一个字符
+                           ↑    │                              │
+                           │    └── 训练时记录突触资格迹        │
+                           └──────── 生成时将字符送回输入端 ─────┘
+```
+
+### 1. 字符进入网络
+
+[字符编码器](src/synapflow_bio/bio041/char_codec.py)覆盖 95 个可打印 ASCII 字符和 6 个特殊符号。每个符号通过固定映射激活 128 个输入通道中的 8 个。默认每帧运行 8 个神经时间步（tick）。
+
+### 2. 脉冲传播与兴奋抑制平衡
+
+每条突触有 1–4 tick 的传导延迟。内核从 `spike_hist` 读取对应时刻的突触前脉冲，分别汇总兴奋与抑制电流。泄漏积分发放神经元（LIF）在膜电位越阈时放电，随后复位并进入不应期。放电后的适应电流会暂时降低再次放电的概率。
+
+初始化时可按每个神经元实际收到的连接数校准权重。M0 比较两种兴奋性与抑制性神经元比例（E/I）、不同抑制增益和输入强度。当前内核按目标神经元汇总电流，尚未验证设计稿中的独立树突分支能完成语义绑定。
+
+### 3. 突触如何学习
+
+内核为每条突触保存一条随时间衰减的**资格迹**，记录近期输入与突触后神经元接近放电阈值的程度。传播与资格迹使用同一批延迟到达的脉冲。
+
+训练时，网络先封存本帧放电计数和资格迹，再用目标字符计算输出误差。隐藏层可使用自身活动相对近期均值的偏差，也可通过固定随机反馈矩阵接收输出误差（DFA）。更新幅度取决于学习率、资格迹和学习信号，冻结掩码限制哪些突触可写。具体实现见 [`apply_eprop_update`](src/synapflow_bio/bio041/substrate.py#L520-L606)。
+
+M1 需要区分以下五组，尤其要比较完整训练与只训练输出层的差距。
+
+| 对照组 | 更新范围或隐藏层信号 |
 |---|---|
-| ![序列学习](docs/assets/bio03/04_seq_learning_and_surprisal.png) | ![树突问答](docs/assets/bio03/05_zero_hardcoding_dendritic_qa.png) |
+| `frozen_random` | 保持随机初始化，不学习 |
+| `readout_only` | 仅训练读出，测量固定网络已有的可分性 |
+| `self_only` | 隐藏层使用局部活动偏差 |
+| `dfa_only` | 隐藏层使用固定随机反馈 |
+| `hybrid` | 混合局部活动偏差与随机反馈 |
 
-## 快速启动与复现
+### 4. 工作记忆与字符输出
+
+[工作记忆门控](src/synapflow_bio/bio041/substrate.py#L610-L659)从上下文活动计算写入、保持和清除倾向，利用延迟反馈更新门控权重。目前同一份记忆向量广播到四组神经元，四组独立存储不同实体的能力尚待验证。
+
+[生成循环](src/synapflow_bio/bio041/substrate.py#L665-L717)从输出群的实际放电计数选择字符，并把结果送回输入端。评测应单独记录平局、零放电（`silent`）、结束符（`eos`）和长度截断（`hard_cutoff`）。只有生成结束符才计为自主结束。
+
+## M0 实测结果
+
+实验基于 [`5c78e1d`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/5c78e1d88dbf4fbea1292cf11e26b5d14a1cfd90)，使用单张 RTX 3090 Ti 和三个配对种子 `301 / 302 / 303`。下表选取输入增益为 1.0 的配置，数值为三种子的均值。
+
+| E/I 数量 | 扇入校准 | 抑制增益 | 兴奋群放电率 | 抑制群放电率 | 字符间平均余弦 | 脚本筛选 |
+|---|---|---:|---:|---:|---:|---|
+| 3,744 / 352 | 关 | — | 0.2352 | 0.2680 | 0.741 | 未通过 |
+| 3,276 / 820 | 关 | — | 0.1470 | 0.1845 | 0.704 | 未通过 |
+| 3,276 / 820 | 开 | 1.0 | 0.0236 | 0.0191 | 0.249 | 通过 |
+| 3,276 / 820 | 开 | 4.5 | 0.0169 | 0.0141 | 0.247 | 未通过 |
+
+**如何读这张表**　放电率按每个神经元每 tick 的平均脉冲数计算。余弦相似度来自分别重置网络后输入 26 个小写字母得到的上下文活动。相似度降低表示不同输入的响应重叠减少，不能据此推断网络已学会字符含义。
+
+在 80/20 配置下，开启校准且抑制增益为 1.0 时，响应重叠明显减少。增益提高到 4.5 后，兴奋群活动低于脚本的下限。实验脚本使用背景驱动 `0.12`，直接实例化 [默认配置](src/synapflow_bio/bio041/config.py) 则为 `0.0`，复现时需区分。
+
+<details>
+<summary>查看实验口径与筛选条件</summary>
+
+- 每组运行先记录 40 tick 无输入活动，再记录 80 tick 字符刺激和 80 tick 撤去刺激后的活动。另做 26 字母独立响应测试。
+- [M0 脚本](scripts/run_bio041_m0.py)对三种子均值执行筛选。刺激期兴奋群放电率须在 0.02–0.14 之间，刺激期及撤去刺激后的兴奋群饱和比例均低于 5%，刺激期静默比例低于 75%，字符间平均余弦低于 0.75。
+- [原始 JSON](results/bio_0.4.1/m0_results.json) 的 `summaries` 保存 18 组汇总，`raw_runs` 保存 54 条逐种子结果。同步性、放电间隔变异系数和电流比也有记录。脚本通过不等于完整验证了异步不规则放电。
+- 此次扫描记录的 CUDA 张量峰值分配约 13.47 MiB，范围仅限 M0 脚本，不能用来估算完整训练或 WebUI 的显存需求。
+
+</details>
+
+## 复现 M0
+
+需要 Python 3.11 或更新版本。以下命令适用于 Linux。GPU 扫描需要可用的 CUDA 版 PyTorch 和一张可见的 NVIDIA GPU。
 
 ```bash
-# 1. 运行全部单元测试（含零硬编码扫描、CPU↔GPU 一致性、P0-1..P0-7）
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /data/synapflow-bio/.venv/bin/pytest -v tests
-
-# 2. 启动中文实验台 WebUI（默认仅监听本机，LAN 访问可指定 0.0.0.0）
-/data/synapflow-bio/.venv/bin/python scripts/run_bio_webui.py --host 0.0.0.0 --port 7861
-
-# 3. 复现 3 种子全栈基准实验与 3 分钟双 GPU 稳定性测试
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
-  /data/synapflow-bio/.venv/bin/python scripts/run_bio03_benchmarks.py --out-dir /data/synapflow-bio/runs/bio03_eval --seeds 101,102,103
+git clone https://github.com/chaiyouyang/SynapFlow-Bio.git
+cd SynapFlow-Bio
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+python -m pytest -v tests/test_bio041_m0.py
 ```
 
-远程访问 SSH 端口转发示例：
+[测试](tests/test_bio041_m0.py)覆盖单脉冲延迟、E/I 数量、评测状态恢复、冻结突触保护等。运行下方扫描前请保存需要保留的本地结果，脚本会覆盖 `results/bio_0.4.1/m0_results.json`。
+
 ```bash
-ssh -L 7861:127.0.0.1:7861 <user>@<server-ip>
+python -c "import torch; print(torch.cuda.is_available())"
+python scripts/run_bio041_m0.py
 ```
 
-## 关键实测摘要（`3506dca`，3 种子配对）
+## 历史版本与研究记录
 
-- `CPU ↔ GPU` 位级一致：**`8/8`**；`L (100k/1.6M)` 吞吐 **`1.01M` 投递/秒**（显存 `353 MiB`）。
-- **雪花电视驻留率**：原始误差 **`94.6%`** → 滑动窗口 LCB 学习进展 **`7.5%`**。
-- **跨位置迁移（左训→右测）**：位置独立 `0%` → 主动中央凹+`gaze_p` **`100%`**。
-- **L2 未见实体多属性问答（零硬编码）**：树突乘法 **`72.2%`** > 加法 LIF `61.1%` > HRR `50.0%`。
-- **诚实未达标项**：100 轮相反更正下锚点保持率坍缩至 `0%`、`0.2-B` 8 字间隔 `50%`、2×2 缺失拒答 `0%`（特征余弦 `0.886`）、`L3_ungrounded` 拒答 `0%`。详见 [EXPERIMENTS.md](collaboration/EXPERIMENTS.md)。
+Bio 0.4 的英文演示曾在固定句式上取得 100% 命中率。代码审查发现，位置矩阵直接决定字符，部分任务由程序指定记忆槽或拼接答案。因此这些结果只作为工程对照。Bio 0.4.1 改用独立的 [`bio041` 内核](src/synapflow_bio/bio041/)，重新验证放电、学习和输出之间的因果关系。
+
+| 版本 | 保留内容 | 资料 |
+|---|---|---|
+| Bio 0.4 | 英文问答与双卡快照实验，中文 WebUI 端口 7862 | [实验数据](results/bio_0.4/) · [界面截图](docs/assets/bio04/) |
+| Bio 0.3 | 早期视觉、语言与记忆实验，中文 WebUI 端口 7861 | [内核](src/synapflow_bio/bio03/) · [界面截图](docs/assets/bio03/) |
+
+两个历史 WebUI 均对应旧版内核，不能用来验收 Bio 0.4.1。
+
+- [算法设计稿](docs/architecture/SynapFlow-Bio-0.4-RC1-Spec.md) · [实验报告](collaboration/EXPERIMENTS.md) · [决策记录](collaboration/DECISIONS.md)
+- [Codex 审查意见](collaboration/CODEX.md) · [Gemini 实验与修订记录](collaboration/GEMINI.md) · [任务清单](collaboration/TASKS.md)
+- 参考研究：[Brunel，稀疏脉冲网络动力学](https://webhome.phy.duke.edu/~nb170/pdfs/brunel00JCNS.pdf) · [Bellec 等，循环脉冲网络的局部学习](https://pmc.ncbi.nlm.nih.gov/articles/PMC7367848/)
+
+## 许可证
+
+[GNU Affero General Public License v3.0](LICENSE)
