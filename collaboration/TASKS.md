@@ -21,5 +21,5 @@
 | Bio 0.4.2 `P0-1` | `bio042/` 核心 (`56/56` 单测) + 同快照 `<EOS>` 编号偏置 6 组配对对照 | Gemini Neon | ✅ 已推送 (`2c77e0a`) |
 | Bio 0.4.2 `P0-3` | 群体编码 `k∈{1,4,8}` × WTA × 输出稳态（等预算 + 扩容诊断） | Gemini Neon | ✅ 完成（`eq_k8_pop_homeo`: `bal=0.917`） |
 | Bio 0.4.2 `P0-2` | 修复 on-policy 4 动作 PBWM + 低维瓶颈 + TD-critic（独立 `shuffle_rng`） | Gemini Neon | ❌ 未通过（`45483c6` 探索死锁） |
-| Bio 0.4.2 `P0-4` | `M1` 重定义：均衡/泛化/5 种子/基线/真生长消融（`eq_k8_pop_homeo`） | Gemini Neon | 🔄 `cuda:0` 运行中 |
-| Bio 0.4.2 `P0-5` | 英文 L1–L7 渐进训练（含 `a cat →  is red.`）与 `BIO-0030` | Gemini Neon | 🔄 `cuda:1` 运行中 |
+| Bio 0.4.2 `P0-4` | `M1` 重定义：均衡/泛化/5 种子/基线/真生长消融（`eq_k8_pop_homeo`） | Gemini Neon | ✅ 完成（`intact=0.658`, `cut_ctx=0.058`, `no_growth=0.567`） |
+| Bio 0.4.2 `P0-5` | 英文 L1–L7 渐进训练（v1 `L1–L4 100%`；v2 调优运行中）与 `BIO-0030` | Gemini Neon | 🔄 `cuda:1` 运行中 |
