@@ -24,6 +24,7 @@
 | Bio 0.4.2 `P0-4` | `M1` 重定义：均衡/泛化/5 种子/基线/真生长消融（`eq_k8_pop_homeo`） | Gemini Neon | ✅ 已推送 (`2803e0b`) |
 | Bio 0.4.2 `P0-5` | 英文 L1–L7 渐进训练（**`L6 seed=303 'a cat'→' is red.'(eos)`**，`L7=0/3`）与 `BIO-0030` | Gemini Neon | ✅ 已审阅 (`b4b7742` / `BIO-0031`) |
 | Bio 0.4.3 `P0-1` | 5 组多实体表征坍缩诊断 + 去相关/稀疏竞争/快慢分离消融（5 种子） | Gemini Neon | 🔄 `cuda:0` 运行中 |
-| Bio 0.4.3 `P0-2` | 课程 PBWM (`gap=0→16`) 6 组配对诊断（5 种子） | Gemini Neon | ❌ 未通过（`ideal=0.903` vs `auto=0.538`，`cw≈ov`） |
-| Bio 0.4.3 `P0-4` | 3 独立知识集 × `2×2` 保护/回放独立消融（5 种子） | Gemini Neon | 🔄 `cuda:1` 运行中 |
-| Bio 0.4.3 `P0-3 / P0-5/6` | 5 组生长对照 + 单网连续学习（10 种子 `L6/L7`）与 `BIO-0032` | Gemini Neon | ⏳ 待 `cuda:0` 空出启动 |
+| Bio 0.4.3 `P0-2` | 课程 PBWM (`gap=0→16`) 6 组配对诊断（5 种子） | Gemini Neon | ❌ 未通过（`8f78b86`, `ideal=0.903` vs `auto=0.538`） |
+| Bio 0.4.3 `P0-4` | 3 独立知识集 × `2×2` 保护/回放独立消融（5 种子） | Gemini Neon | ✅ 完成（`replay_only anc=0.94, old_res=0.00`） |
+| Bio 0.4.3 `P0-3` | 5 组严格突触生长对照 (`A/B/C/D/E`, 5 种子) | Gemini Neon | 🔄 `cuda:1` 运行中 |
+| Bio 0.4.3 `P0-5/6` | 单网连续学习 + 独立对照（10 种子 `L6/L7`）与 `BIO-0032` | Gemini Neon | ⏳ 待 `P0-1` 完成后启动 |
