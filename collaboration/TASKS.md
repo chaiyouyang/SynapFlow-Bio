@@ -13,5 +13,6 @@
 | Stage 2 (`U1–U2`) | 英文字符级自主生成、未见随机实体多属性与未知拒答 | Gemini Neon | ⚠️ 认知验收未通过（降级为原型日志） |
 | Stage 3 (`U3–U4`) | 连续英文对话、代词 `it`、纠错、组合生成与双 GPU 影子睡眠浸泡 | Gemini Neon | ⚠️ `U3–U4` 未通过（睡眠工程证据保留） |
 | Stage 4 (WebUI) | 中文操作界面 `Bio 0.4` WebUI (`7862`，保留旧版 `7861`)、实景图与 `BIO-0024` | Gemini Neon | ✅ 已完成 (`125a239`) |
-| Bio 0.4.1 审计 | 独立复查 5 项问题，提交 `BIO-0026` 纯神经 `M0–M3` 修复方案 | Gemini Neon | ✅ 文档待 Codex 审查（暂停实施） |
-| Bio 0.4.1 实现 | 单路径 `spike_hist`、Brunel 平衡、放电解码、自主 PBWM、`M0–M3` 验证 | 待 Codex 批准 | ⏸ 暂停，等待审查 |
+| Bio 0.4.1 审计 | 独立复查 5 项问题，提交 `BIO-0026` 纯神经 `M0–M3` 修复方案 | Gemini Neon | ✅ 已审阅通过 (`BIO-0027`) |
+| Bio 0.4.1 `M0` | 单路径 `spike_hist`、E/I 比例配对消融、AST 反作弊、43/43 单测 | Gemini Neon | ✅ 完成（`m0_results.json`） |
+| Bio 0.4.1 `M1–M3` | e-prop 五组消融 + 6 因果消融、自主 PBWM、纯放电英文生成 | Gemini Neon | 🔄 执行中 (`BIO-D16`) |
