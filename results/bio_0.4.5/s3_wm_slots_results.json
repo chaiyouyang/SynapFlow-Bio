@@ -1,0 +1,6141 @@
+{
+  "stage": "S3_wm_slots",
+  "timestamp_utc": "2026-12-30T09:00:49Z",
+  "device": "NVIDIA GeForce RTX 3080 Ti",
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "elapsed_s": 1961.5042715000018,
+  "summaries_3a": {
+    "equal_freq_competing": {
+      "soft_gated_decay": {
+        "g4": 0.51,
+        "g8": 0.49000000000000005,
+        "g16": 0.53,
+        "g16_std": 0.07483314773547883,
+        "g16_ci": [
+          0.47000000000000003,
+          0.5900000000000001
+        ],
+        "pairwise_slot_cos": -0.003398703228740487,
+        "mean_write_ent": 1.3862939529948766
+      },
+      "soft_fixed_decay": {
+        "g4": 0.56,
+        "g8": 0.45999999999999996,
+        "g16": 0.49000000000000005,
+        "g16_std": 0.07348469228349537,
+        "g16_ci": [
+          0.41999999999999993,
+          0.54
+        ],
+        "pairwise_slot_cos": -0.0034849198570009324,
+        "mean_write_ent": 1.386293950792816
+      },
+      "soft_scalar_rpe": {
+        "g4": 0.5900000000000001,
+        "g8": 0.48999999999999994,
+        "g16": 0.48,
+        "g16_std": 0.10295630140987001,
+        "g16_ci": [
+          0.38,
+          0.56
+        ],
+        "pairwise_slot_cos": -0.0031331193662481383,
+        "mean_write_ent": 1.3862922751075692
+      },
+      "soft_frozen_gate": {
+        "g4": 0.4800000000000001,
+        "g8": 0.48,
+        "g16": 0.5,
+        "g16_std": 0.08366600265340757,
+        "g16_ci": [
+          0.43999999999999995,
+          0.58
+        ],
+        "pairwise_slot_cos": -0.0032143938141234686,
+        "mean_write_ent": 1.386293949915303
+      },
+      "soft_time_shuffled_fb": {
+        "g4": 0.44000000000000006,
+        "g8": 0.45999999999999996,
+        "g16": 0.48,
+        "g16_std": 0.06782329983125267,
+        "g16_ci": [
+          0.43,
+          0.54
+        ],
+        "pairwise_slot_cos": -0.002218672288581729,
+        "mean_write_ent": 1.3862939497331779
+      },
+      "soft_zero_fb": {
+        "g4": 0.4800000000000001,
+        "g8": 0.48,
+        "g16": 0.5,
+        "g16_std": 0.08366600265340757,
+        "g16_ci": [
+          0.43999999999999995,
+          0.58
+        ],
+        "pairwise_slot_cos": -0.0032143938141234686,
+        "mean_write_ent": 1.386293949915303
+      },
+      "discrete_4act_pbwm": {
+        "g4": 0.45999999999999996,
+        "g8": 0.45,
+        "g16": 0.48,
+        "g16_std": 0.09273618495495704,
+        "g16_ci": [
+          0.4,
+          0.5599999999999999
+        ],
+        "pairwise_slot_cos": 0.0017591141222510491,
+        "mean_write_ent": 0.0
+      },
+      "discrete_4act_random": {
+        "g4": 0.47000000000000003,
+        "g8": 0.5199999999999999,
+        "g16": 0.51,
+        "g16_std": 0.10677078252031309,
+        "g16_ci": [
+          0.43,
+          0.61
+        ],
+        "pairwise_slot_cos": -0.006788398433127442,
+        "mean_write_ent": 0.0
+      },
+      "ideal_gate_diag": {
+        "g4": 0.96,
+        "g8": 0.9600000000000002,
+        "g16": 0.9400000000000001,
+        "g16_std": 0.05830951894845301,
+        "g16_ci": [
+          0.8800000000000001,
+          0.99
+        ],
+        "pairwise_slot_cos": 0.9999999403953552,
+        "mean_write_ent": 0.0
+      },
+      "no_wm": {
+        "g4": 0.5599999999999999,
+        "g8": 0.5,
+        "g16": 0.58,
+        "g16_std": 0.08717797887081348,
+        "g16_ci": [
+          0.5,
+          0.65
+        ],
+        "pairwise_slot_cos": 0.0,
+        "mean_write_ent": 0.0
+      }
+    },
+    "role_swap": {
+      "soft_gated_decay": {
+        "g4": 0.53,
+        "g8": 0.54,
+        "g16": 0.48,
+        "g16_std": 0.0812403840463596,
+        "g16_ci": [
+          0.41,
+          0.55
+        ],
+        "pairwise_slot_cos": -0.007708836531528504,
+        "mean_write_ent": 1.386293974335377
+      },
+      "soft_fixed_decay": {
+        "g4": 0.53,
+        "g8": 0.5,
+        "g16": 0.49000000000000005,
+        "g16_std": 0.08602325267042628,
+        "g16_ci": [
+          0.41000000000000003,
+          0.5599999999999999
+        ],
+        "pairwise_slot_cos": -0.009104142541036708,
+        "mean_write_ent": 1.3862939736323479
+      },
+      "soft_scalar_rpe": {
+        "g4": 0.54,
+        "g8": 0.53,
+        "g16": 0.5199999999999999,
+        "g16_std": 0.12083045973594572,
+        "g16_ci": [
+          0.41,
+          0.6100000000000001
+        ],
+        "pairwise_slot_cos": -0.00797382678577378,
+        "mean_write_ent": 1.3862923016762125
+      },
+      "soft_frozen_gate": {
+        "g4": 0.5,
+        "g8": 0.58,
+        "g16": 0.51,
+        "g16_std": 0.10677078252031309,
+        "g16_ci": [
+          0.43,
+          0.61
+        ],
+        "pairwise_slot_cos": -0.006795698625210206,
+        "mean_write_ent": 1.3862939800971594
+      },
+      "soft_time_shuffled_fb": {
+        "g4": 0.54,
+        "g8": 0.55,
+        "g16": 0.47000000000000003,
+        "g16_std": 0.10295630140987001,
+        "g16_ci": [
+          0.39,
+          0.56
+        ],
+        "pairwise_slot_cos": -0.0066306223135325125,
+        "mean_write_ent": 1.3862939707743815
+      },
+      "soft_zero_fb": {
+        "g4": 0.5,
+        "g8": 0.58,
+        "g16": 0.51,
+        "g16_std": 0.10677078252031309,
+        "g16_ci": [
+          0.43,
+          0.61
+        ],
+        "pairwise_slot_cos": -0.006795698625210206,
+        "mean_write_ent": 1.3862939800971594
+      },
+      "discrete_4act_pbwm": {
+        "g4": 0.51,
+        "g8": 0.62,
+        "g16": 0.55,
+        "g16_std": 0.07745966692414832,
+        "g16_ci": [
+          0.47000000000000003,
+          0.6
+        ],
+        "pairwise_slot_cos": -0.002003383692353964,
+        "mean_write_ent": 0.0
+      },
+      "discrete_4act_random": {
+        "g4": 0.5,
+        "g8": 0.5599999999999999,
+        "g16": 0.5000000000000001,
+        "g16_std": 0.08366600265340757,
+        "g16_ci": [
+          0.41999999999999993,
+          0.57
+        ],
+        "pairwise_slot_cos": 0.00271341504805605,
+        "mean_write_ent": 0.0
+      },
+      "ideal_gate_diag": {
+        "g4": 0.9099999999999999,
+        "g8": 0.8699999999999999,
+        "g16": 0.8300000000000001,
+        "g16_std": 0.10295630140987,
+        "g16_ci": [
+          0.74,
+          0.9200000000000002
+        ],
+        "pairwise_slot_cos": 0.9999999403953552,
+        "mean_write_ent": 0.0
+      },
+      "no_wm": {
+        "g4": 0.5,
+        "g8": 0.5199999999999999,
+        "g16": 0.45,
+        "g16_std": 0.08366600265340758,
+        "g16_ci": [
+          0.38,
+          0.52
+        ],
+        "pairwise_slot_cos": 0.0,
+        "mean_write_ent": 0.0
+      }
+    }
+  },
+  "summaries_3b": {
+    "shared_1x128": {
+      "g16": 0.54,
+      "g16_std": 0.15297058540778355,
+      "clear_slot0_acc_16": null,
+      "swap_01_acc_16": null,
+      "pairwise_slot_cos": 1.0,
+      "mean_write_ent": 0.0,
+      "budget": {
+        "n_neurons": 4096,
+        "n_synapses": 131072,
+        "wm_arch_slots": 1,
+        "wm_slot_vec_dim": 128,
+        "wm_state_floats": 128,
+        "wm_trainable_params": 4389,
+        "wm_fixed_proj_params": 177408
+      }
+    },
+    "single_1x512": {
+      "g16": 0.53,
+      "g16_std": 0.07483314773547883,
+      "clear_slot0_acc_16": null,
+      "swap_01_acc_16": null,
+      "pairwise_slot_cos": 1.0,
+      "mean_write_ent": 0.0,
+      "budget": {
+        "n_neurons": 4096,
+        "n_synapses": 131072,
+        "wm_arch_slots": 1,
+        "wm_slot_vec_dim": 512,
+        "wm_state_floats": 512,
+        "wm_trainable_params": 17061,
+        "wm_fixed_proj_params": 610944
+      }
+    },
+    "indep_4x128": {
+      "g16": 0.53,
+      "g16_std": 0.07483314773547883,
+      "clear_slot0_acc_16": 0.55,
+      "swap_01_acc_16": 0.53,
+      "pairwise_slot_cos": -0.003398703228740487,
+      "mean_write_ent": 1.3862939529948766,
+      "budget": {
+        "n_neurons": 4096,
+        "n_synapses": 131072,
+        "wm_arch_slots": 4,
+        "wm_slot_vec_dim": 128,
+        "wm_state_floats": 512,
+        "wm_trainable_params": 17061,
+        "wm_fixed_proj_params": 610944
+      }
+    },
+    "indep_4x128_comp_write": {
+      "g16": 0.54,
+      "g16_std": 0.13564659966250536,
+      "clear_slot0_acc_16": 0.53,
+      "swap_01_acc_16": 0.5,
+      "pairwise_slot_cos": -0.0039794876557425595,
+      "mean_write_ent": 1.3862094573676587,
+      "budget": {
+        "n_neurons": 4096,
+        "n_synapses": 131072,
+        "wm_arch_slots": 4,
+        "wm_slot_vec_dim": 128,
+        "wm_state_floats": 512,
+        "wm_trainable_params": 17061,
+        "wm_fixed_proj_params": 610944
+      }
+    },
+    "indep_4x128_comp_read": {
+      "g16": 0.49000000000000005,
+      "g16_std": 0.10677078252031312,
+      "clear_slot0_acc_16": 0.53,
+      "swap_01_acc_16": 0.53,
+      "pairwise_slot_cos": -0.0019760367319395303,
+      "mean_write_ent": 1.386293952746524,
+      "budget": {
+        "n_neurons": 4096,
+        "n_synapses": 131072,
+        "wm_arch_slots": 4,
+        "wm_slot_vec_dim": 128,
+        "wm_state_floats": 512,
+        "wm_trainable_params": 17061,
+        "wm_fixed_proj_params": 610944
+      }
+    }
+  },
+  "summaries_distinct_entity": {
+    "soft_gated_decay": {
+      "d1": 0.74,
+      "d4": 0.42000000000000004,
+      "d9": 0.42000000000000004,
+      "d18": 0.30999999999999994
+    },
+    "soft_frozen_gate": {
+      "d1": 0.73,
+      "d4": 0.5,
+      "d9": 0.33999999999999997,
+      "d18": 0.22000000000000003
+    },
+    "ideal_gate_diag": {
+      "d1": 0.95,
+      "d4": 0.9099999999999999,
+      "d9": 0.75,
+      "d18": 0.9099999999999999
+    },
+    "no_wm": {
+      "d1": 0.72,
+      "d4": 0.43999999999999995,
+      "d9": 0.37,
+      "d18": 0.14
+    }
+  },
+  "fast_binding_exploration": {
+    "summary": {
+      "acc_frozen_weights": 0.44666666666666666,
+      "acc_no_wm": 0.4866666666666667,
+      "chance": 0.5
+    },
+    "raw": [
+      {
+        "mode": "soft_gated_decay",
+        "seed": 201,
+        "acc_frozen_weights": 0.4,
+        "acc_no_wm": 0.3333333333333333,
+        "chance": 0.5
+      },
+      {
+        "mode": "soft_gated_decay",
+        "seed": 202,
+        "acc_frozen_weights": 0.5666666666666667,
+        "acc_no_wm": 0.6,
+        "chance": 0.5
+      },
+      {
+        "mode": "soft_gated_decay",
+        "seed": 203,
+        "acc_frozen_weights": 0.4666666666666667,
+        "acc_no_wm": 0.43333333333333335,
+        "chance": 0.5
+      },
+      {
+        "mode": "soft_gated_decay",
+        "seed": 204,
+        "acc_frozen_weights": 0.4,
+        "acc_no_wm": 0.5,
+        "chance": 0.5
+      },
+      {
+        "mode": "soft_gated_decay",
+        "seed": 205,
+        "acc_frozen_weights": 0.4,
+        "acc_no_wm": 0.5666666666666667,
+        "chance": 0.5
+      }
+    ]
+  },
+  "level_d_formal_gate": {
+    "checks": {
+      "equal_freq_competing": {
+        "best_auto_g16": 0.53,
+        "frozen_g16": 0.5,
+        "no_wm_g16": 0.58,
+        "pass": false
+      },
+      "role_swap": {
+        "best_auto_g16": 0.55,
+        "frozen_g16": 0.51,
+        "no_wm_g16": 0.45,
+        "pass": false
+      }
+    },
+    "level_d_formal_pass": false
+  },
+  "raw_3a": {
+    "equal_freq_competing": {
+      "soft_gated_decay": [
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_gated_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.0,
+            "4": 0.25,
+            "8": 0.4,
+            "16": 0.55
+          },
+          "gap_16": 0.55,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.6,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": 0.010537081892834976,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.379902796819806,
+              35.994222113862634,
+              35.986490812152624,
+              35.86602544412017
+            ],
+            "slot_utilization": [
+              0.24993561700191513,
+              0.24996845527072223,
+              0.2499993154959219,
+              0.25009661223144075
+            ],
+            "mean_write_entropy": 1.3862940256794294,
+            "pairwise_slot_cos": 0.028488636016845703
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_gated_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.75,
+            "4": 0.6,
+            "8": 0.6,
+            "16": 0.65
+          },
+          "gap_16": 0.65,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.65,
+          "swap_01_acc_16": 0.65,
+          "pairwise_slot_cos_16": -0.01853915168903768,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.518597811460495,
+              37.10693506151438,
+              36.35145563818514,
+              36.05845900811255
+            ],
+            "slot_utilization": [
+              0.2500979230183383,
+              0.2498844610527107,
+              0.25002709214244506,
+              0.24999052378650596
+            ],
+            "mean_write_entropy": 1.3862939698828591,
+            "pairwise_slot_cos": -0.0527256615459919
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_gated_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.0,
+            "4": 0.7,
+            "8": 0.4,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": -0.015653770021162926,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              35.114323733374476,
+              36.06431313883513,
+              35.069259183481336,
+              35.516525499522686
+            ],
+            "slot_utilization": [
+              0.2500589960938776,
+              0.24994996089903235,
+              0.2499673439153192,
+              0.25002369909177086
+            ],
+            "mean_write_entropy": 1.3862941067251895,
+            "pairwise_slot_cos": -0.008429219014942646
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_gated_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.15,
+            "4": 0.45,
+            "8": 0.5,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": 0.014641986337665003,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              35.48127516359091,
+              35.8096017409116,
+              35.67188542895019,
+              36.570844780653715
+            ],
+            "slot_utilization": [
+              0.2498906373356066,
+              0.25003712627516705,
+              0.24992083726249348,
+              0.2501513991267329
+            ],
+            "mean_write_entropy": 1.3862938522464698,
+            "pairwise_slot_cos": 0.0068468390963971615
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_gated_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.7,
+            "4": 0.55,
+            "8": 0.55,
+            "16": 0.55
+          },
+          "gap_16": 0.55,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.6,
+          "swap_01_acc_16": 0.6,
+          "pairwise_slot_cos_16": -0.007979662664001807,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.67937991954386,
+              36.307994747534394,
+              36.006922667846084,
+              36.57409015484154
+            ],
+            "slot_utilization": [
+              0.24991937530325722,
+              0.2499868404549393,
+              0.2501948798586161,
+              0.24989890438318738
+            ],
+            "mean_write_entropy": 1.3862938104404343,
+            "pairwise_slot_cos": 0.06541121751070023
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "soft_fixed_decay": [
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_fixed_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.15,
+            "4": 0.4,
+            "8": 0.35,
+            "16": 0.55
+          },
+          "gap_16": 0.55,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.6,
+          "swap_01_acc_16": 0.65,
+          "pairwise_slot_cos_16": 0.012117303779814393,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.38471626676619,
+              35.971135053783655,
+              36.022288259118795,
+              35.9406474661082
+            ],
+            "slot_utilization": [
+              0.24992905860174716,
+              0.24996862106538162,
+              0.24998057422199277,
+              0.25012174611087845
+            ],
+            "mean_write_entropy": 1.3862940184772015,
+            "pairwise_slot_cos": 0.008373161777853966
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_fixed_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.0,
+            "4": 0.6,
+            "8": 0.55,
+            "16": 0.35
+          },
+          "gap_16": 0.35,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.35,
+          "swap_01_acc_16": 0.35,
+          "pairwise_slot_cos_16": -0.017588090267963707,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.52714070118964,
+              37.06211857032031,
+              36.33726126886904,
+              36.021650644019246
+            ],
+            "slot_utilization": [
+              0.2500773166546795,
+              0.24989941553562256,
+              0.2500446504666831,
+              0.24997861734301483
+            ],
+            "mean_write_entropy": 1.3862939736081494,
+            "pairwise_slot_cos": -0.04013969376683235
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_fixed_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.7,
+            "8": 0.45,
+            "16": 0.55
+          },
+          "gap_16": 0.55,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.55,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": -0.015650529740378262,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              35.10496340692043,
+              36.12961736135185,
+              35.05616995319724,
+              35.507766098715365
+            ],
+            "slot_utilization": [
+              0.2500475021748651,
+              0.2499667299749291,
+              0.2499703221841681,
+              0.2500154456660377
+            ],
+            "mean_write_entropy": 1.3862941201362344,
+            "pairwise_slot_cos": -0.005036825314164162
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_fixed_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.0,
+            "4": 0.65,
+            "8": 0.4,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": 0.014380970090860501,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              35.51910521183163,
+              35.81854886189103,
+              35.69297958444804,
+              36.62430374510586
+            ],
+            "slot_utilization": [
+              0.2498809555701069,
+              0.25004625880933673,
+              0.24992400979910373,
+              0.2501487758214527
+            ],
+            "mean_write_entropy": 1.3862938435541259,
+            "pairwise_slot_cos": 0.01829455979168415
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_fixed_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.45,
+            "4": 0.45,
+            "8": 0.55,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.4,
+          "pairwise_slot_cos_16": -0.010684253147337586,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.709181716665626,
+              36.28862304054201,
+              36.014834525063634,
+              36.58606683090329
+            ],
+            "slot_utilization": [
+              0.24990459485636043,
+              0.24999232886463976,
+              0.2501969496622907,
+              0.24990612661670908
+            ],
+            "mean_write_entropy": 1.3862937981883685,
+            "pairwise_slot_cos": 0.0660993903875351
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "soft_scalar_rpe": [
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_scalar_rpe",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.0,
+            "4": 0.55,
+            "8": 0.4,
+            "16": 0.55
+          },
+          "gap_16": 0.55,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.55,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": 0.010157345281913876,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.44821997731924,
+              35.92709216941148,
+              36.18556024134159,
+              35.897503819316626
+            ],
+            "slot_utilization": [
+              0.24998173358690978,
+              0.24930991152787352,
+              0.2508701000074283,
+              0.24983825487778835
+            ],
+            "mean_write_entropy": 1.3862915481130282,
+            "pairwise_slot_cos": 0.015433184802532196
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_scalar_rpe",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.0,
+            "4": 0.7,
+            "8": 0.6,
+            "16": 0.3
+          },
+          "gap_16": 0.3,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.3,
+          "swap_01_acc_16": 0.4,
+          "pairwise_slot_cos_16": -0.016913049161667006,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.48284826055169,
+              37.13027344737202,
+              36.23608352616429,
+              35.99266056343913
+            ],
+            "slot_utilization": [
+              0.2499766649229157,
+              0.250555861734133,
+              0.2496011985719243,
+              0.24986627477102696
+            ],
+            "mean_write_entropy": 1.3862930378152265,
+            "pairwise_slot_cos": -0.051237303763628006
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_scalar_rpe",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.6,
+            "8": 0.4,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.4,
+          "pairwise_slot_cos_16": -0.012262691580690443,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              35.19294838234782,
+              36.19251301512122,
+              34.92091437987983,
+              35.36359890643507
+            ],
+            "slot_utilization": [
+              0.25070335045893505,
+              0.2505047547749935,
+              0.24931558856898164,
+              0.24947630619708983
+            ],
+            "mean_write_entropy": 1.3862911328673362,
+            "pairwise_slot_cos": 0.004724665079265833
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_scalar_rpe",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.15,
+            "4": 0.55,
+            "8": 0.4,
+            "16": 0.6
+          },
+          "gap_16": 0.6,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.6,
+          "swap_01_acc_16": 0.55,
+          "pairwise_slot_cos_16": 0.013661023683380336,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              35.5660527292639,
+              35.62958701234311,
+              35.5929063372314,
+              36.570263262838125
+            ],
+            "slot_utilization": [
+              0.25058161328327866,
+              0.249349060292784,
+              0.24964685528655314,
+              0.25042247113738425
+            ],
+            "mean_write_entropy": 1.3862918163339297,
+            "pairwise_slot_cos": 0.018903959542512894
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_scalar_rpe",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 1.0,
+            "4": 0.55,
+            "8": 0.65,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": -0.010308225054177455,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.677943613380194,
+              36.30318025127053,
+              35.937204314395785,
+              36.61201735958457
+            ],
+            "slot_utilization": [
+              0.24986137237919473,
+              0.25009244523610785,
+              0.25007660212637356,
+              0.2499695802583239
+            ],
+            "mean_write_entropy": 1.3862938404083252,
+            "pairwise_slot_cos": 0.06870035827159882
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "soft_frozen_gate": [
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_frozen_gate",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.0,
+            "4": 0.5,
+            "8": 0.4,
+            "16": 0.65
+          },
+          "gap_16": 0.65,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.65,
+          "swap_01_acc_16": 0.65,
+          "pairwise_slot_cos_16": 0.011949516739696265,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.35401518456638,
+              35.982093915343285,
+              36.008511954918504,
+              35.9369785990566
+            ],
+            "slot_utilization": [
+              0.24994886757364787,
+              0.24994221508493855,
+              0.249993047044969,
+              0.25011587029644455
+            ],
+            "mean_write_entropy": 1.3862940154969692,
+            "pairwise_slot_cos": 0.02312082052230835
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_frozen_gate",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.25,
+            "4": 0.55,
+            "8": 0.45,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": -0.017001096880994736,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.54304815270007,
+              37.11895287781954,
+              36.398879112675786,
+              36.080024706199765
+            ],
+            "slot_utilization": [
+              0.25009608655024995,
+              0.2498615401982173,
+              0.2500448231481981,
+              0.2499975501033346
+            ],
+            "mean_write_entropy": 1.3862939436402586,
+            "pairwise_slot_cos": -0.05769577994942665
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_frozen_gate",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.6,
+            "4": 0.55,
+            "8": 0.4,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": -0.016240343311801554,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              35.12383104674518,
+              36.07748707290739,
+              35.0860256748274,
+              35.53501812648028
+            ],
+            "slot_utilization": [
+              0.2500813479837484,
+              0.24993857971117533,
+              0.24994415299416145,
+              0.2500359193109148
+            ],
+            "mean_write_entropy": 1.3862940875192484,
+            "pairwise_slot_cos": 0.005998054053634405
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_frozen_gate",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.35,
+            "8": 0.55,
+            "16": 0.4
+          },
+          "gap_16": 0.4,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": 0.015223697543842719,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              35.52182920649648,
+              35.781371898949146,
+              35.68088046181947,
+              36.55042144469917
+            ],
+            "slot_utilization": [
+              0.24991526550708448,
+              0.2500281003024723,
+              0.24992411175089466,
+              0.2501325224395486
+            ],
+            "mean_write_entropy": 1.386293874349859,
+            "pairwise_slot_cos": 0.012952043674886227
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_frozen_gate",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.45,
+            "4": 0.45,
+            "8": 0.6,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": -0.010003743161360035,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.63771483115852,
+              36.30567563325167,
+              35.9562085326761,
+              36.63004213757813
+            ],
+            "slot_utilization": [
+              0.24992976739732944,
+              0.2499947671574836,
+              0.2501745553657325,
+              0.24990091007945447
+            ],
+            "mean_write_entropy": 1.3862938285701805,
+            "pairwise_slot_cos": 0.060935065150260925
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "soft_time_shuffled_fb": [
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_time_shuffled_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.15,
+            "4": 0.4,
+            "8": 0.45,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": 0.010820941533893347,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.38004564680159,
+              35.93192036822438,
+              36.019119448028505,
+              35.93180347234011
+            ],
+            "slot_utilization": [
+              0.24993559095601955,
+              0.24995419280599318,
+              0.24997355417699482,
+              0.25013666206099244
+            ],
+            "mean_write_entropy": 1.386294023361471,
+            "pairwise_slot_cos": 0.013955635018646717
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_time_shuffled_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.0,
+            "4": 0.35,
+            "8": 0.55,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": -0.016891914245206863,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.55515289865434,
+              37.102992594242096,
+              36.33626672253013,
+              36.041436567902565
+            ],
+            "slot_utilization": [
+              0.2500408916455063,
+              0.2499188047148738,
+              0.2500250539368635,
+              0.25001524970275646
+            ],
+            "mean_write_entropy": 1.3862939940558539,
+            "pairwise_slot_cos": -0.062380433082580566
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_time_shuffled_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.6,
+            "8": 0.4,
+            "16": 0.6
+          },
+          "gap_16": 0.6,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.55,
+          "swap_01_acc_16": 0.6,
+          "pairwise_slot_cos_16": -0.012463654985185712,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              35.11919687688351,
+              36.03271400369704,
+              35.04645891580731,
+              35.41940979659557
+            ],
+            "slot_utilization": [
+              0.2500483462534287,
+              0.24996244214207605,
+              0.2499374882579425,
+              0.2500517233465528
+            ],
+            "mean_write_entropy": 1.386294098281198,
+            "pairwise_slot_cos": 0.010378955863416195
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_time_shuffled_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.45,
+            "8": 0.45,
+            "16": 0.4
+          },
+          "gap_16": 0.4,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.4,
+          "pairwise_slot_cos_16": 0.014236659579910337,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              35.5195917468518,
+              35.823611930944026,
+              35.67849447205663,
+              36.554094003513455
+            ],
+            "slot_utilization": [
+              0.24989238078181084,
+              0.2500363356221317,
+              0.24989948086558966,
+              0.25017180273046785
+            ],
+            "mean_write_entropy": 1.3862938295635912,
+            "pairwise_slot_cos": 0.0029406908433884382
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_time_shuffled_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.7,
+            "4": 0.4,
+            "8": 0.45,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": -0.0067953933263197545,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.70819124765694,
+              36.25039641186595,
+              35.94365965947509,
+              36.5949352812022
+            ],
+            "slot_utilization": [
+              0.24989130991038536,
+              0.2500092182933216,
+              0.25018090233871315,
+              0.2499185694575799
+            ],
+            "mean_write_entropy": 1.3862938034037748,
+            "pairwise_slot_cos": 0.0709819570183754
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "soft_zero_fb": [
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_zero_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.0,
+            "4": 0.5,
+            "8": 0.4,
+            "16": 0.65
+          },
+          "gap_16": 0.65,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.65,
+          "swap_01_acc_16": 0.65,
+          "pairwise_slot_cos_16": 0.011949516739696265,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.35401518456638,
+              35.982093915343285,
+              36.008511954918504,
+              35.9369785990566
+            ],
+            "slot_utilization": [
+              0.24994886757364787,
+              0.24994221508493855,
+              0.249993047044969,
+              0.25011587029644455
+            ],
+            "mean_write_entropy": 1.3862940154969692,
+            "pairwise_slot_cos": 0.02312082052230835
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_zero_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.25,
+            "4": 0.55,
+            "8": 0.45,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": -0.017001096880994736,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.54304815270007,
+              37.11895287781954,
+              36.398879112675786,
+              36.080024706199765
+            ],
+            "slot_utilization": [
+              0.25009608655024995,
+              0.2498615401982173,
+              0.2500448231481981,
+              0.2499975501033346
+            ],
+            "mean_write_entropy": 1.3862939436402586,
+            "pairwise_slot_cos": -0.05769577994942665
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_zero_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.6,
+            "4": 0.55,
+            "8": 0.4,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": -0.016240343311801554,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              35.12383104674518,
+              36.07748707290739,
+              35.0860256748274,
+              35.53501812648028
+            ],
+            "slot_utilization": [
+              0.2500813479837484,
+              0.24993857971117533,
+              0.24994415299416145,
+              0.2500359193109148
+            ],
+            "mean_write_entropy": 1.3862940875192484,
+            "pairwise_slot_cos": 0.005998054053634405
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_zero_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.35,
+            "8": 0.55,
+            "16": 0.4
+          },
+          "gap_16": 0.4,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": 0.015223697543842719,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              35.52182920649648,
+              35.781371898949146,
+              35.68088046181947,
+              36.55042144469917
+            ],
+            "slot_utilization": [
+              0.24991526550708448,
+              0.2500281003024723,
+              0.24992411175089466,
+              0.2501325224395486
+            ],
+            "mean_write_entropy": 1.386293874349859,
+            "pairwise_slot_cos": 0.012952043674886227
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "soft_zero_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.45,
+            "4": 0.45,
+            "8": 0.6,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": -0.010003743161360035,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              36.63771483115852,
+              36.30567563325167,
+              35.9562085326761,
+              36.63004213757813
+            ],
+            "slot_utilization": [
+              0.24992976739732944,
+              0.2499947671574836,
+              0.2501745553657325,
+              0.24990091007945447
+            ],
+            "mean_write_entropy": 1.3862938285701805,
+            "pairwise_slot_cos": 0.060935065150260925
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "discrete_4act_pbwm": [
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "discrete_4act_pbwm",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.0,
+            "4": 0.35,
+            "8": 0.25,
+            "16": 0.55
+          },
+          "gap_16": 0.55,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.55,
+          "swap_01_acc_16": 0.55,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "discrete_4act_pbwm",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.25,
+            "4": 0.4,
+            "8": 0.6,
+            "16": 0.6
+          },
+          "gap_16": 0.6,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.6,
+          "swap_01_acc_16": 0.6,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "discrete_4act_pbwm",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.05,
+            "4": 0.5,
+            "8": 0.45,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.55,
+          "pairwise_slot_cos_16": -0.010006401897408068,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": -0.019435562193393707
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "discrete_4act_pbwm",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.45,
+            "8": 0.55,
+            "16": 0.4
+          },
+          "gap_16": 0.4,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.4,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": 0.008298966090660543,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": -0.02813868783414364
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "discrete_4act_pbwm",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.45,
+            "4": 0.6,
+            "8": 0.4,
+            "16": 0.35
+          },
+          "gap_16": 0.35,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.35,
+          "swap_01_acc_16": 0.4,
+          "pairwise_slot_cos_16": 0.01050300641800277,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 1440,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.05254288390278816
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "discrete_4act_random": [
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "discrete_4act_random",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.0,
+            "4": 0.4,
+            "8": 0.3,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.65,
+          "pairwise_slot_cos_16": -0.006430558563442901,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 371,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": -0.006567506119608879
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "discrete_4act_random",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.45,
+            "8": 0.55,
+            "16": 0.4
+          },
+          "gap_16": 0.4,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.35,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": -0.016884302243124694,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 356,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.029217762872576714
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "discrete_4act_random",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.7,
+            "4": 0.4,
+            "8": 0.65,
+            "16": 0.7
+          },
+          "gap_16": 0.7,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.65,
+          "pairwise_slot_cos_16": -0.002749410457909107,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 348,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.040535371750593185
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "discrete_4act_random",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.5,
+            "8": 0.4,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.4,
+          "pairwise_slot_cos_16": -0.006810936870169826,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 349,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": -0.0010332167148590088
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "discrete_4act_random",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.7,
+            "4": 0.6,
+            "8": 0.7,
+            "16": 0.55
+          },
+          "gap_16": 0.55,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.55,
+          "swap_01_acc_16": 0.6,
+          "pairwise_slot_cos_16": -0.0010667840309906752,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 365,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.06464837491512299
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "ideal_gate_diag": [
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "ideal_gate_diag",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "gap_16": 1.0,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 1.0,
+          "swap_01_acc_16": 1.0,
+          "pairwise_slot_cos_16": 0.9999999403953552,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 120,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 1.0000001192092896
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "ideal_gate_diag",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 1.0,
+            "4": 0.85,
+            "8": 0.95,
+            "16": 0.85
+          },
+          "gap_16": 0.85,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.85,
+          "pairwise_slot_cos_16": 0.9999999403953552,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 120,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.9999999403953552
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "ideal_gate_diag",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.85,
+            "4": 0.95,
+            "8": 1.0,
+            "16": 0.9
+          },
+          "gap_16": 0.9,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.9,
+          "swap_01_acc_16": 0.9,
+          "pairwise_slot_cos_16": 0.9999999403953552,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 120,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 1.0000001192092896
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "ideal_gate_diag",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 1.0,
+            "4": 1.0,
+            "8": 0.85,
+            "16": 0.95
+          },
+          "gap_16": 0.95,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.95,
+          "swap_01_acc_16": 0.95,
+          "pairwise_slot_cos_16": 0.9999999403953552,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 120,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 1.0000001192092896
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "ideal_gate_diag",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 1.0,
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "gap_16": 1.0,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.95,
+          "swap_01_acc_16": 1.0,
+          "pairwise_slot_cos_16": 0.9999999403953552,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 120,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.9999999403953552
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "no_wm": [
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "no_wm",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.35,
+            "4": 0.5,
+            "8": 0.55,
+            "16": 0.65
+          },
+          "gap_16": 0.65,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.65,
+          "swap_01_acc_16": 0.65,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "no_wm",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.25,
+            "4": 0.55,
+            "8": 0.45,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "no_wm",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.7,
+            "4": 0.7,
+            "8": 0.5,
+            "16": 0.65
+          },
+          "gap_16": 0.65,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.65,
+          "swap_01_acc_16": 0.65,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "no_wm",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.0,
+            "4": 0.65,
+            "8": 0.4,
+            "16": 0.65
+          },
+          "gap_16": 0.65,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.65,
+          "swap_01_acc_16": 0.65,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "equal_freq_competing",
+          "wm_mode": "no_wm",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.45,
+            "4": 0.4,
+            "8": 0.6,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1440,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ]
+    },
+    "role_swap": {
+      "soft_gated_decay": [
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_gated_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.9,
+            "4": 0.45,
+            "8": 0.45,
+            "16": 0.35
+          },
+          "gap_16": 0.35,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.4,
+          "swap_01_acc_16": 0.35,
+          "pairwise_slot_cos_16": -0.009974963559216121,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.70797291956842,
+              38.73557950556278,
+              39.0078260153532,
+              39.00032280571759
+            ],
+            "slot_utilization": [
+              0.24989271449099848,
+              0.25000587508117555,
+              0.2499730852905381,
+              0.2501283251372879
+            ],
+            "mean_write_entropy": 1.3862939758942678,
+            "pairwise_slot_cos": 0.006570769008249044
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_gated_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 1.0,
+            "4": 0.55,
+            "8": 0.55,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": -0.015263774082995951,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              39.452823128551245,
+              39.97007583640516,
+              39.182262893766165,
+              39.24881425872445
+            ],
+            "slot_utilization": [
+              0.25007799235675016,
+              0.24987959817824104,
+              0.2500290711670009,
+              0.25001333829800787
+            ],
+            "mean_write_entropy": 1.386293975970684,
+            "pairwise_slot_cos": -0.006269481498748064
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_gated_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.8,
+            "4": 0.55,
+            "8": 0.55,
+            "16": 0.6
+          },
+          "gap_16": 0.6,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.6,
+          "swap_01_acc_16": 0.6,
+          "pairwise_slot_cos_16": -0.017405556864105165,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.08431767858565,
+              39.420841198414564,
+              38.210800260305405,
+              38.28231460414827
+            ],
+            "slot_utilization": [
+              0.25006002420271456,
+              0.2499689198596045,
+              0.249967488784134,
+              0.2500035671535469
+            ],
+            "mean_write_entropy": 1.3862941272747822,
+            "pairwise_slot_cos": -0.037907328456640244
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_gated_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.35,
+            "4": 0.4,
+            "8": 0.45,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": 0.01778313295217231,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.74065890815109,
+              39.445929827168584,
+              38.87960212584585,
+              40.20952804945409
+            ],
+            "slot_utilization": [
+              0.24990338162973863,
+              0.25003469231345593,
+              0.24989946594309784,
+              0.25016246011370763
+            ],
+            "mean_write_entropy": 1.3862939016941267,
+            "pairwise_slot_cos": 0.03553961589932442
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_gated_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.75,
+            "4": 0.7,
+            "8": 0.7,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": -0.013683021103497594,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              39.731582986190915,
+              39.57803671434522,
+              39.487933073192835,
+              39.55231757648289
+            ],
+            "slot_utilization": [
+              0.24991651482878877,
+              0.2499863437212308,
+              0.2501926901569409,
+              0.24990445129303956
+            ],
+            "mean_write_entropy": 1.3862938908430247,
+            "pairwise_slot_cos": 0.0880114734172821
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "soft_fixed_decay": [
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_fixed_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.6,
+            "4": 0.45,
+            "8": 0.4,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.4,
+          "pairwise_slot_cos_16": -0.011756891629192977,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.688567051663995,
+              38.78859964571893,
+              38.95353020168841,
+              38.97921280935407
+            ],
+            "slot_utilization": [
+              0.24988243850468855,
+              0.2500151700921841,
+              0.24997593401850682,
+              0.2501264573846205
+            ],
+            "mean_write_entropy": 1.3862939743659435,
+            "pairwise_slot_cos": 0.01341671496629715
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_fixed_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.65,
+            "4": 0.55,
+            "8": 0.45,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": -0.015974351231852778,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              39.38261845521629,
+              40.05408914759755,
+              39.185510916635394,
+              39.316210420802236
+            ],
+            "slot_utilization": [
+              0.25005854285568724,
+              0.24990021876640214,
+              0.25003399776899565,
+              0.25000724060891494
+            ],
+            "mean_write_entropy": 1.3862939895727695,
+            "pairwise_slot_cos": -0.00403690105304122
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_fixed_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.45,
+            "4": 0.5,
+            "8": 0.55,
+            "16": 0.55
+          },
+          "gap_16": 0.55,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.55,
+          "swap_01_acc_16": 0.55,
+          "pairwise_slot_cos_16": -0.018769792519742624,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.065106285735965,
+              39.45705891959369,
+              38.20696219988167,
+              38.25899138301611
+            ],
+            "slot_utilization": [
+              0.2500504110379262,
+              0.2499779756630803,
+              0.24998161661825383,
+              0.24998999668073965
+            ],
+            "mean_write_entropy": 1.3862941334644954,
+            "pairwise_slot_cos": -0.04981252923607826
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_fixed_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.7,
+            "4": 0.45,
+            "8": 0.55,
+            "16": 0.6
+          },
+          "gap_16": 0.6,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.55,
+          "pairwise_slot_cos_16": 0.015841568750329316,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.75265598483384,
+              39.465275179594755,
+              38.91050072014332,
+              40.21515251044184
+            ],
+            "slot_utilization": [
+              0.24989009812764396,
+              0.2500410384205341,
+              0.24989987721449342,
+              0.25016898623732853
+            ],
+            "mean_write_entropy": 1.3862938868693817,
+            "pairwise_slot_cos": 0.04040810093283653
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_fixed_decay",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.75,
+            "4": 0.7,
+            "8": 0.55,
+            "16": 0.35
+          },
+          "gap_16": 0.35,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.35,
+          "swap_01_acc_16": 0.4,
+          "pairwise_slot_cos_16": -0.014861246074724476,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              39.7387522906065,
+              39.58795435540378,
+              39.504736483097076,
+              39.51475561223924
+            ],
+            "slot_utilization": [
+              0.24990470845920548,
+              0.24998263332059592,
+              0.25019595352604646,
+              0.24991670469415214
+            ],
+            "mean_write_entropy": 1.3862938838891494,
+            "pairwise_slot_cos": 0.07335013896226883
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "soft_scalar_rpe": [
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_scalar_rpe",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.6,
+            "4": 0.45,
+            "8": 0.4,
+            "16": 0.55
+          },
+          "gap_16": 0.55,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.55,
+          "swap_01_acc_16": 0.55,
+          "pairwise_slot_cos_16": -0.0077963099892713215,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.94612564705312,
+              38.7263825442642,
+              39.15182174928486,
+              38.940236173570156
+            ],
+            "slot_utilization": [
+              0.2508803826304326,
+              0.24906890877595195,
+              0.25055685302659186,
+              0.2494938555670236
+            ],
+            "mean_write_entropy": 1.3862896139040972,
+            "pairwise_slot_cos": 0.018625875934958458
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_scalar_rpe",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 1.0,
+            "4": 0.85,
+            "8": 0.7,
+            "16": 0.6
+          },
+          "gap_16": 0.6,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.6,
+          "swap_01_acc_16": 0.65,
+          "pairwise_slot_cos_16": -0.017818656940653453,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              39.52946172468364,
+              39.98354942537844,
+              39.1844777315855,
+              39.30727710574865
+            ],
+            "slot_utilization": [
+              0.2506067751768935,
+              0.24937244058354655,
+              0.2500374340225437,
+              0.2499833502170162
+            ],
+            "mean_write_entropy": 1.3862924814988404,
+            "pairwise_slot_cos": 0.004224454518407583
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_scalar_rpe",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.8,
+            "4": 0.4,
+            "8": 0.45,
+            "16": 0.65
+          },
+          "gap_16": 0.65,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.65,
+          "swap_01_acc_16": 0.65,
+          "pairwise_slot_cos_16": -0.0206249095248495,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.06403254996985,
+              39.45077242329717,
+              38.346745336428285,
+              38.32500584796071
+            ],
+            "slot_utilization": [
+              0.25013907249725975,
+              0.2495261544718002,
+              0.2501947444719721,
+              0.25014002855896794
+            ],
+            "mean_write_entropy": 1.3862935262612808,
+            "pairwise_slot_cos": -0.039275821298360825
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_scalar_rpe",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.45,
+            "4": 0.4,
+            "8": 0.55,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": 0.018670633807778357,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.820564860478044,
+              39.419080160558224,
+              38.99231054075062,
+              40.12228251993656
+            ],
+            "slot_utilization": [
+              0.2499701109752613,
+              0.24995665659413976,
+              0.2501106330499742,
+              0.24996259938062473
+            ],
+            "mean_write_entropy": 1.386293974213111,
+            "pairwise_slot_cos": 0.031132414937019348
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_scalar_rpe",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.75,
+            "4": 0.6,
+            "8": 0.55,
+            "16": 0.3
+          },
+          "gap_16": 0.3,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.3,
+          "swap_01_acc_16": 0.3,
+          "pairwise_slot_cos_16": -0.012299891281872987,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              39.66675031371415,
+              39.46065259538591,
+              39.35546302050352,
+              39.73514600191265
+            ],
+            "slot_utilization": [
+              0.2496158946577808,
+              0.249801552988754,
+              0.2497022088435865,
+              0.2508803435098787
+            ],
+            "mean_write_entropy": 1.3862919125037316,
+            "pairwise_slot_cos": 0.0821598544716835
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "soft_frozen_gate": [
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_frozen_gate",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.45,
+            "8": 0.5,
+            "16": 0.55
+          },
+          "gap_16": 0.55,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.55,
+          "swap_01_acc_16": 0.6,
+          "pairwise_slot_cos_16": -0.008292136334057431,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.71053829416633,
+              38.81702549383044,
+              38.975708378478885,
+              38.97424993105233
+            ],
+            "slot_utilization": [
+              0.24992304010443164,
+              0.24995019787319012,
+              0.24999099281680104,
+              0.25013576920557723
+            ],
+            "mean_write_entropy": 1.3862939919416721,
+            "pairwise_slot_cos": 0.0200272798538208
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_frozen_gate",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.45,
+            "4": 0.6,
+            "8": 0.65,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.4,
+          "swap_01_acc_16": 0.4,
+          "pairwise_slot_cos_16": -0.015424290724331513,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              39.45326093584299,
+              39.89444478414953,
+              39.1988593749702,
+              39.27896657958627
+            ],
+            "slot_utilization": [
+              0.25008617915007936,
+              0.24987818022852648,
+              0.2500477957544848,
+              0.24998784486690934
+            ],
+            "mean_write_entropy": 1.3862939713857112,
+            "pairwise_slot_cos": -9.709347978059668e-06
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_frozen_gate",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.9,
+            "4": 0.45,
+            "8": 0.7,
+            "16": 0.7
+          },
+          "gap_16": 0.7,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.7,
+          "swap_01_acc_16": 0.65,
+          "pairwise_slot_cos_16": -0.018742387811653317,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.09920927044004,
+              39.461710119619966,
+              38.19958480633795,
+              38.320459798909724
+            ],
+            "slot_utilization": [
+              0.2500886335471128,
+              0.24993812003601296,
+              0.2499546092708751,
+              0.2500186371459992
+            ],
+            "mean_write_entropy": 1.3862941081707294,
+            "pairwise_slot_cos": -0.034791264683008194
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_frozen_gate",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.0,
+            "4": 0.4,
+            "8": 0.6,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.35,
+          "swap_01_acc_16": 0.4,
+          "pairwise_slot_cos_16": 0.020732529880478977,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.745160488411784,
+              39.470383713021874,
+              38.89326140098274,
+              40.21748645417392
+            ],
+            "slot_utilization": [
+              0.24991586469627686,
+              0.25002606074861833,
+              0.24990518800496797,
+              0.25015288655013684
+            ],
+            "mean_write_entropy": 1.3862939163660393,
+            "pairwise_slot_cos": 0.05000917240977287
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_frozen_gate",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.9,
+            "4": 0.6,
+            "8": 0.45,
+            "16": 0.4
+          },
+          "gap_16": 0.4,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.4,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": -0.012252208136487752,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              39.80727877467871,
+              39.62828287854791,
+              39.45981066301465,
+              39.50239825621247
+            ],
+            "slot_utilization": [
+              0.24993484026443558,
+              0.24998560551820198,
+              0.25017804005409444,
+              0.249901514163268
+            ],
+            "mean_write_entropy": 1.386293912621645,
+            "pairwise_slot_cos": 0.08974326401948929
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "soft_time_shuffled_fb": [
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_time_shuffled_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.7,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.35
+          },
+          "gap_16": 0.35,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.4,
+          "swap_01_acc_16": 0.35,
+          "pairwise_slot_cos_16": -0.00785955079481937,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.71599866449833,
+              38.816130232065916,
+              38.987165639176965,
+              38.99242951348424
+            ],
+            "slot_utilization": [
+              0.2498670158920413,
+              0.2500000412547541,
+              0.25000198120572503,
+              0.25013096164747955
+            ],
+            "mean_write_entropy": 1.3862939515174963,
+            "pairwise_slot_cos": 0.008858663029968739
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_time_shuffled_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.65,
+            "4": 0.5,
+            "8": 0.65,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": -0.01407756397529738,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              39.41974356211722,
+              39.9727624244988,
+              39.1187102291733,
+              39.200330330990255
+            ],
+            "slot_utilization": [
+              0.25005821609215595,
+              0.24991326951356507,
+              0.2500729562917628,
+              0.24995555810251618
+            ],
+            "mean_write_entropy": 1.3862939881972778,
+            "pairwise_slot_cos": 0.011364258825778961
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_time_shuffled_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.45,
+            "4": 0.65,
+            "8": 0.65,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.4,
+          "pairwise_slot_cos_16": -0.01882693856023252,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.02624397352338,
+              39.39963340759277,
+              38.15098305232823,
+              38.28284791484475
+            ],
+            "slot_utilization": [
+              0.25004408262116007,
+              0.24999315886302248,
+              0.2499614775387577,
+              0.2500012809770598
+            ],
+            "mean_write_entropy": 1.3862941400362896,
+            "pairwise_slot_cos": -0.05075779929757118
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_time_shuffled_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.7,
+            "4": 0.45,
+            "8": 0.4,
+            "16": 0.65
+          },
+          "gap_16": 0.65,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.6,
+          "swap_01_acc_16": 0.65,
+          "pairwise_slot_cos_16": 0.01959747294022236,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.79589685983956,
+              39.48195472359657,
+              38.96579674817622,
+              40.21066053956747
+            ],
+            "slot_utilization": [
+              0.2498793822287827,
+              0.2500797066807837,
+              0.24990867197596847,
+              0.2501322391144651
+            ],
+            "mean_write_entropy": 1.3862939097178288,
+            "pairwise_slot_cos": 0.055504318326711655
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_time_shuffled_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.9,
+            "4": 0.6,
+            "8": 0.55,
+            "16": 0.4
+          },
+          "gap_16": 0.4,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.4,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": -0.011986531177535653,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              39.74013837240636,
+              39.610322846099734,
+              39.44560541212559,
+              39.476963898167014
+            ],
+            "slot_utilization": [
+              0.2498594381482151,
+              0.25001998985178675,
+              0.25020094089612327,
+              0.24991963110387486
+            ],
+            "mean_write_entropy": 1.3862938644030156,
+            "pairwise_slot_cos": 0.08566678315401077
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "soft_zero_fb": [
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_zero_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.45,
+            "8": 0.5,
+            "16": 0.55
+          },
+          "gap_16": 0.55,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.55,
+          "swap_01_acc_16": 0.6,
+          "pairwise_slot_cos_16": -0.008292136334057431,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.71053829416633,
+              38.81702549383044,
+              38.975708378478885,
+              38.97424993105233
+            ],
+            "slot_utilization": [
+              0.24992304010443164,
+              0.24995019787319012,
+              0.24999099281680104,
+              0.25013576920557723
+            ],
+            "mean_write_entropy": 1.3862939919416721,
+            "pairwise_slot_cos": 0.0200272798538208
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_zero_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.45,
+            "4": 0.6,
+            "8": 0.65,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.4,
+          "swap_01_acc_16": 0.4,
+          "pairwise_slot_cos_16": -0.015424290724331513,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              39.45326093584299,
+              39.89444478414953,
+              39.1988593749702,
+              39.27896657958627
+            ],
+            "slot_utilization": [
+              0.25008617915007936,
+              0.24987818022852648,
+              0.2500477957544848,
+              0.24998784486690934
+            ],
+            "mean_write_entropy": 1.3862939713857112,
+            "pairwise_slot_cos": -9.709347978059668e-06
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_zero_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.9,
+            "4": 0.45,
+            "8": 0.7,
+            "16": 0.7
+          },
+          "gap_16": 0.7,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.7,
+          "swap_01_acc_16": 0.65,
+          "pairwise_slot_cos_16": -0.018742387811653317,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.09920927044004,
+              39.461710119619966,
+              38.19958480633795,
+              38.320459798909724
+            ],
+            "slot_utilization": [
+              0.2500886335471128,
+              0.24993812003601296,
+              0.2499546092708751,
+              0.2500186371459992
+            ],
+            "mean_write_entropy": 1.3862941081707294,
+            "pairwise_slot_cos": -0.034791264683008194
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_zero_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.0,
+            "4": 0.4,
+            "8": 0.6,
+            "16": 0.45
+          },
+          "gap_16": 0.45,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.35,
+          "swap_01_acc_16": 0.4,
+          "pairwise_slot_cos_16": 0.020732529880478977,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              38.745160488411784,
+              39.470383713021874,
+              38.89326140098274,
+              40.21748645417392
+            ],
+            "slot_utilization": [
+              0.24991586469627686,
+              0.25002606074861833,
+              0.24990518800496797,
+              0.25015288655013684
+            ],
+            "mean_write_entropy": 1.3862939163660393,
+            "pairwise_slot_cos": 0.05000917240977287
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "soft_zero_fb",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.9,
+            "4": 0.6,
+            "8": 0.45,
+            "16": 0.4
+          },
+          "gap_16": 0.4,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.4,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": -0.012252208136487752,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1560,
+            "slot_delta_sums": [
+              39.80727877467871,
+              39.62828287854791,
+              39.45981066301465,
+              39.50239825621247
+            ],
+            "slot_utilization": [
+              0.24993484026443558,
+              0.24998560551820198,
+              0.25017804005409444,
+              0.249901514163268
+            ],
+            "mean_write_entropy": 1.386293912621645,
+            "pairwise_slot_cos": 0.08974326401948929
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "discrete_4act_pbwm": [
+        {
+          "regime": "role_swap",
+          "wm_mode": "discrete_4act_pbwm",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.6,
+            "4": 0.3,
+            "8": 0.45,
+            "16": 0.6
+          },
+          "gap_16": 0.6,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.6,
+          "swap_01_acc_16": 0.6,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "discrete_4act_pbwm",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.5,
+            "4": 0.65,
+            "8": 0.7,
+            "16": 0.55
+          },
+          "gap_16": 0.55,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.55,
+          "swap_01_acc_16": 0.55,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "discrete_4act_pbwm",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.55,
+            "8": 0.65,
+            "16": 0.4
+          },
+          "gap_16": 0.4,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.55,
+          "pairwise_slot_cos_16": -0.01001691846176982,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 1558,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": -0.05587880313396454
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "discrete_4act_pbwm",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.4,
+            "8": 0.7,
+            "16": 0.6
+          },
+          "gap_16": 0.6,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.6,
+          "swap_01_acc_16": 0.6,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "discrete_4act_pbwm",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.75,
+            "4": 0.65,
+            "8": 0.6,
+            "16": 0.6
+          },
+          "gap_16": 0.6,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.6,
+          "swap_01_acc_16": 0.6,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "discrete_4act_random": [
+        {
+          "regime": "role_swap",
+          "wm_mode": "discrete_4act_random",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.45,
+            "4": 0.3,
+            "8": 0.6,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.35,
+          "swap_01_acc_16": 0.6,
+          "pairwise_slot_cos_16": 0.003928833198733628,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 391,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.01518242433667183
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "discrete_4act_random",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.65,
+            "4": 0.4,
+            "8": 0.3,
+            "16": 0.6
+          },
+          "gap_16": 0.6,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.45,
+          "swap_01_acc_16": 0.45,
+          "pairwise_slot_cos_16": 0.005602438555797562,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 448,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.04475373029708862
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "discrete_4act_random",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.9,
+            "4": 0.7,
+            "8": 0.6,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.6,
+          "swap_01_acc_16": 0.3,
+          "pairwise_slot_cos_16": 0.0044796961359679695,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 414,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.06004665791988373
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "discrete_4act_random",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.45,
+            "8": 0.6,
+            "16": 0.55
+          },
+          "gap_16": 0.55,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.55,
+          "swap_01_acc_16": 0.35,
+          "pairwise_slot_cos_16": 0.002627924527041614,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 389,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.020221641287207603
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "discrete_4act_random",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.7,
+            "4": 0.65,
+            "8": 0.7,
+            "16": 0.35
+          },
+          "gap_16": 0.35,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.35,
+          "swap_01_acc_16": 0.4,
+          "pairwise_slot_cos_16": -0.0030718171772605276,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 392,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.00852610170841217
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "ideal_gate_diag": [
+        {
+          "regime": "role_swap",
+          "wm_mode": "ideal_gate_diag",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 1.0,
+            "4": 0.95,
+            "8": 0.9,
+            "16": 0.95
+          },
+          "gap_16": 0.95,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.95,
+          "swap_01_acc_16": 0.95,
+          "pairwise_slot_cos_16": 0.9999999403953552,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 120,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 1.0000001192092896
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "ideal_gate_diag",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 0.85,
+            "4": 0.9,
+            "8": 0.95,
+            "16": 0.7
+          },
+          "gap_16": 0.7,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.55,
+          "swap_01_acc_16": 0.7,
+          "pairwise_slot_cos_16": 0.9999999403953552,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 120,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 1.0000001192092896
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "ideal_gate_diag",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 1.0,
+            "4": 0.9,
+            "8": 0.85,
+            "16": 0.8
+          },
+          "gap_16": 0.8,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.75,
+          "swap_01_acc_16": 0.8,
+          "pairwise_slot_cos_16": 0.9999999403953552,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 120,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.9999999403953552
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "ideal_gate_diag",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 1.0,
+            "4": 0.8,
+            "8": 0.8,
+            "16": 0.75
+          },
+          "gap_16": 0.75,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.65,
+          "swap_01_acc_16": 0.75,
+          "pairwise_slot_cos_16": 0.9999999403953552,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 120,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.9999999403953552
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "ideal_gate_diag",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.75,
+            "4": 1.0,
+            "8": 0.85,
+            "16": 0.95
+          },
+          "gap_16": 0.95,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.95,
+          "swap_01_acc_16": 0.95,
+          "pairwise_slot_cos_16": 0.9999999403953552,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 120,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.9999999403953552
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ],
+      "no_wm": [
+        {
+          "regime": "role_swap",
+          "wm_mode": "no_wm",
+          "wm_arch": "indep_4x128",
+          "seed": 201,
+          "acc_by_intervening": {
+            "0": 0.55,
+            "4": 0.4,
+            "8": 0.35,
+            "16": 0.35
+          },
+          "gap_16": 0.35,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.35,
+          "swap_01_acc_16": 0.35,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "no_wm",
+          "wm_arch": "indep_4x128",
+          "seed": 202,
+          "acc_by_intervening": {
+            "0": 1.0,
+            "4": 0.65,
+            "8": 0.75,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "no_wm",
+          "wm_arch": "indep_4x128",
+          "seed": 203,
+          "acc_by_intervening": {
+            "0": 0.8,
+            "4": 0.5,
+            "8": 0.4,
+            "16": 0.55
+          },
+          "gap_16": 0.55,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.55,
+          "swap_01_acc_16": 0.55,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "no_wm",
+          "wm_arch": "indep_4x128",
+          "seed": 204,
+          "acc_by_intervening": {
+            "0": 1.0,
+            "4": 0.35,
+            "8": 0.55,
+            "16": 0.5
+          },
+          "gap_16": 0.5,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.5,
+          "swap_01_acc_16": 0.5,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        },
+        {
+          "regime": "role_swap",
+          "wm_mode": "no_wm",
+          "wm_arch": "indep_4x128",
+          "seed": 205,
+          "acc_by_intervening": {
+            "0": 0.75,
+            "4": 0.6,
+            "8": 0.55,
+            "16": 0.35
+          },
+          "gap_16": 0.35,
+          "query_dist_16": 17,
+          "clear_slot0_acc_16": 0.35,
+          "swap_01_acc_16": 0.35,
+          "pairwise_slot_cos_16": 0.0,
+          "slot_diag": {
+            "wm_gate_calls": 1560,
+            "wm_effective_writes": 0,
+            "slot_delta_sums": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slot_utilization": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_write_entropy": 0.0,
+            "pairwise_slot_cos": 0.0
+          },
+          "budget": {
+            "n_neurons": 4096,
+            "n_synapses": 131072,
+            "wm_arch_slots": 4,
+            "wm_slot_vec_dim": 128,
+            "wm_state_floats": 512,
+            "wm_trainable_params": 17061,
+            "wm_fixed_proj_params": 610944
+          }
+        }
+      ]
+    }
+  },
+  "raw_3b": {
+    "shared_1x128": [
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "shared_1x128",
+        "seed": 201,
+        "acc_by_intervening": {
+          "0": 0.3,
+          "4": 0.6,
+          "8": 0.2,
+          "16": 0.75
+        },
+        "gap_16": 0.75,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": null,
+        "swap_01_acc_16": null,
+        "pairwise_slot_cos_16": 1.0,
+        "slot_diag": {
+          "wm_gate_calls": 720,
+          "wm_effective_writes": 720,
+          "slot_delta_sums": [
+            18.669687870889902
+          ],
+          "slot_utilization": [
+            1.0
+          ],
+          "mean_write_entropy": 0.0,
+          "pairwise_slot_cos": 1.0
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 1,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 128,
+          "wm_trainable_params": 4389,
+          "wm_fixed_proj_params": 177408
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "shared_1x128",
+        "seed": 202,
+        "acc_by_intervening": {
+          "0": 0.0,
+          "4": 0.4,
+          "8": 0.6,
+          "16": 0.6
+        },
+        "gap_16": 0.6,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": null,
+        "swap_01_acc_16": null,
+        "pairwise_slot_cos_16": 1.0,
+        "slot_diag": {
+          "wm_gate_calls": 720,
+          "wm_effective_writes": 720,
+          "slot_delta_sums": [
+            18.595295013859868
+          ],
+          "slot_utilization": [
+            1.0
+          ],
+          "mean_write_entropy": 0.0,
+          "pairwise_slot_cos": 1.0
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 1,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 128,
+          "wm_trainable_params": 4389,
+          "wm_fixed_proj_params": 177408
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "shared_1x128",
+        "seed": 203,
+        "acc_by_intervening": {
+          "0": 0.75,
+          "4": 0.45,
+          "8": 0.5,
+          "16": 0.6
+        },
+        "gap_16": 0.6,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": null,
+        "swap_01_acc_16": null,
+        "pairwise_slot_cos_16": 1.0,
+        "slot_diag": {
+          "wm_gate_calls": 720,
+          "wm_effective_writes": 720,
+          "slot_delta_sums": [
+            18.090397115796804
+          ],
+          "slot_utilization": [
+            1.0
+          ],
+          "mean_write_entropy": 0.0,
+          "pairwise_slot_cos": 1.0
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 1,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 128,
+          "wm_trainable_params": 4389,
+          "wm_fixed_proj_params": 177408
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "shared_1x128",
+        "seed": 204,
+        "acc_by_intervening": {
+          "0": 0.55,
+          "4": 0.55,
+          "8": 0.6,
+          "16": 0.45
+        },
+        "gap_16": 0.45,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": null,
+        "swap_01_acc_16": null,
+        "pairwise_slot_cos_16": 1.0,
+        "slot_diag": {
+          "wm_gate_calls": 720,
+          "wm_effective_writes": 720,
+          "slot_delta_sums": [
+            18.135713655501604
+          ],
+          "slot_utilization": [
+            1.0
+          ],
+          "mean_write_entropy": 0.0,
+          "pairwise_slot_cos": 1.0
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 1,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 128,
+          "wm_trainable_params": 4389,
+          "wm_fixed_proj_params": 177408
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "shared_1x128",
+        "seed": 205,
+        "acc_by_intervening": {
+          "0": 0.75,
+          "4": 0.8,
+          "8": 0.4,
+          "16": 0.3
+        },
+        "gap_16": 0.3,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": null,
+        "swap_01_acc_16": null,
+        "pairwise_slot_cos_16": 1.0,
+        "slot_diag": {
+          "wm_gate_calls": 720,
+          "wm_effective_writes": 720,
+          "slot_delta_sums": [
+            18.102857384830713
+          ],
+          "slot_utilization": [
+            1.0
+          ],
+          "mean_write_entropy": 0.0,
+          "pairwise_slot_cos": 1.0
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 1,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 128,
+          "wm_trainable_params": 4389,
+          "wm_fixed_proj_params": 177408
+        }
+      }
+    ],
+    "single_1x512": [
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "single_1x512",
+        "seed": 201,
+        "acc_by_intervening": {
+          "0": 0.0,
+          "4": 0.25,
+          "8": 0.4,
+          "16": 0.55
+        },
+        "gap_16": 0.55,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": null,
+        "swap_01_acc_16": null,
+        "pairwise_slot_cos_16": 1.0,
+        "slot_diag": {
+          "wm_gate_calls": 720,
+          "wm_effective_writes": 720,
+          "slot_delta_sums": [
+            18.163568882271647
+          ],
+          "slot_utilization": [
+            1.0
+          ],
+          "mean_write_entropy": 0.0,
+          "pairwise_slot_cos": 1.0
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 1,
+          "wm_slot_vec_dim": 512,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "single_1x512",
+        "seed": 202,
+        "acc_by_intervening": {
+          "0": 0.75,
+          "4": 0.6,
+          "8": 0.6,
+          "16": 0.65
+        },
+        "gap_16": 0.65,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": null,
+        "swap_01_acc_16": null,
+        "pairwise_slot_cos_16": 1.0,
+        "slot_diag": {
+          "wm_gate_calls": 720,
+          "wm_effective_writes": 720,
+          "slot_delta_sums": [
+            18.28477011807263
+          ],
+          "slot_utilization": [
+            1.0
+          ],
+          "mean_write_entropy": 0.0,
+          "pairwise_slot_cos": 1.0
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 1,
+          "wm_slot_vec_dim": 512,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "single_1x512",
+        "seed": 203,
+        "acc_by_intervening": {
+          "0": 0.0,
+          "4": 0.7,
+          "8": 0.4,
+          "16": 0.45
+        },
+        "gap_16": 0.45,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": null,
+        "swap_01_acc_16": null,
+        "pairwise_slot_cos_16": 1.0,
+        "slot_diag": {
+          "wm_gate_calls": 720,
+          "wm_effective_writes": 720,
+          "slot_delta_sums": [
+            17.786882274784148
+          ],
+          "slot_utilization": [
+            1.0
+          ],
+          "mean_write_entropy": 0.0,
+          "pairwise_slot_cos": 1.0
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 1,
+          "wm_slot_vec_dim": 512,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "single_1x512",
+        "seed": 204,
+        "acc_by_intervening": {
+          "0": 0.15,
+          "4": 0.45,
+          "8": 0.5,
+          "16": 0.45
+        },
+        "gap_16": 0.45,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": null,
+        "swap_01_acc_16": null,
+        "pairwise_slot_cos_16": 1.0,
+        "slot_diag": {
+          "wm_gate_calls": 720,
+          "wm_effective_writes": 720,
+          "slot_delta_sums": [
+            18.059304842725396
+          ],
+          "slot_utilization": [
+            1.0
+          ],
+          "mean_write_entropy": 0.0,
+          "pairwise_slot_cos": 1.0
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 1,
+          "wm_slot_vec_dim": 512,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "single_1x512",
+        "seed": 205,
+        "acc_by_intervening": {
+          "0": 0.7,
+          "4": 0.55,
+          "8": 0.55,
+          "16": 0.55
+        },
+        "gap_16": 0.55,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": null,
+        "swap_01_acc_16": null,
+        "pairwise_slot_cos_16": 1.0,
+        "slot_diag": {
+          "wm_gate_calls": 720,
+          "wm_effective_writes": 720,
+          "slot_delta_sums": [
+            18.33019618317485
+          ],
+          "slot_utilization": [
+            1.0
+          ],
+          "mean_write_entropy": 0.0,
+          "pairwise_slot_cos": 1.0
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 1,
+          "wm_slot_vec_dim": 512,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      }
+    ],
+    "indep_4x128": [
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128",
+        "seed": 201,
+        "acc_by_intervening": {
+          "0": 0.0,
+          "4": 0.25,
+          "8": 0.4,
+          "16": 0.55
+        },
+        "gap_16": 0.55,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.6,
+        "swap_01_acc_16": 0.5,
+        "pairwise_slot_cos_16": 0.010537081892834976,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            36.379902796819806,
+            35.994222113862634,
+            35.986490812152624,
+            35.86602544412017
+          ],
+          "slot_utilization": [
+            0.24993561700191513,
+            0.24996845527072223,
+            0.2499993154959219,
+            0.25009661223144075
+          ],
+          "mean_write_entropy": 1.3862940256794294,
+          "pairwise_slot_cos": 0.028488636016845703
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128",
+        "seed": 202,
+        "acc_by_intervening": {
+          "0": 0.75,
+          "4": 0.6,
+          "8": 0.6,
+          "16": 0.65
+        },
+        "gap_16": 0.65,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.65,
+        "swap_01_acc_16": 0.65,
+        "pairwise_slot_cos_16": -0.01853915168903768,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            36.518597811460495,
+            37.10693506151438,
+            36.35145563818514,
+            36.05845900811255
+          ],
+          "slot_utilization": [
+            0.2500979230183383,
+            0.2498844610527107,
+            0.25002709214244506,
+            0.24999052378650596
+          ],
+          "mean_write_entropy": 1.3862939698828591,
+          "pairwise_slot_cos": -0.0527256615459919
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128",
+        "seed": 203,
+        "acc_by_intervening": {
+          "0": 0.0,
+          "4": 0.7,
+          "8": 0.4,
+          "16": 0.45
+        },
+        "gap_16": 0.45,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.45,
+        "swap_01_acc_16": 0.45,
+        "pairwise_slot_cos_16": -0.015653770021162926,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            35.114323733374476,
+            36.06431313883513,
+            35.069259183481336,
+            35.516525499522686
+          ],
+          "slot_utilization": [
+            0.2500589960938776,
+            0.24994996089903235,
+            0.2499673439153192,
+            0.25002369909177086
+          ],
+          "mean_write_entropy": 1.3862941067251895,
+          "pairwise_slot_cos": -0.008429219014942646
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128",
+        "seed": 204,
+        "acc_by_intervening": {
+          "0": 0.15,
+          "4": 0.45,
+          "8": 0.5,
+          "16": 0.45
+        },
+        "gap_16": 0.45,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.45,
+        "swap_01_acc_16": 0.45,
+        "pairwise_slot_cos_16": 0.014641986337665003,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            35.48127516359091,
+            35.8096017409116,
+            35.67188542895019,
+            36.570844780653715
+          ],
+          "slot_utilization": [
+            0.2498906373356066,
+            0.25003712627516705,
+            0.24992083726249348,
+            0.2501513991267329
+          ],
+          "mean_write_entropy": 1.3862938522464698,
+          "pairwise_slot_cos": 0.0068468390963971615
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128",
+        "seed": 205,
+        "acc_by_intervening": {
+          "0": 0.7,
+          "4": 0.55,
+          "8": 0.55,
+          "16": 0.55
+        },
+        "gap_16": 0.55,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.6,
+        "swap_01_acc_16": 0.6,
+        "pairwise_slot_cos_16": -0.007979662664001807,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            36.67937991954386,
+            36.307994747534394,
+            36.006922667846084,
+            36.57409015484154
+          ],
+          "slot_utilization": [
+            0.24991937530325722,
+            0.2499868404549393,
+            0.2501948798586161,
+            0.24989890438318738
+          ],
+          "mean_write_entropy": 1.3862938104404343,
+          "pairwise_slot_cos": 0.06541121751070023
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      }
+    ],
+    "indep_4x128_comp_write": [
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128_comp_write",
+        "seed": 201,
+        "acc_by_intervening": {
+          "0": 0.0,
+          "4": 0.25,
+          "8": 0.5,
+          "16": 0.75
+        },
+        "gap_16": 0.75,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.75,
+        "swap_01_acc_16": 0.75,
+        "pairwise_slot_cos_16": 0.008590251975692808,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            36.48305746167898,
+            35.91506403591484,
+            36.02190532255918,
+            35.881064508110285
+          ],
+          "slot_utilization": [
+            0.2504487879618425,
+            0.24977463498749847,
+            0.24992839265418323,
+            0.2498481843964758
+          ],
+          "mean_write_entropy": 1.3862136971619394,
+          "pairwise_slot_cos": 0.017055971547961235
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128_comp_write",
+        "seed": 202,
+        "acc_by_intervening": {
+          "0": 0.25,
+          "4": 0.6,
+          "8": 0.65,
+          "16": 0.4
+        },
+        "gap_16": 0.4,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.4,
+        "swap_01_acc_16": 0.5,
+        "pairwise_slot_cos_16": -0.017128547932952643,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            36.600354289636016,
+            37.25482317991555,
+            36.31472643278539,
+            35.98018817603588
+          ],
+          "slot_utilization": [
+            0.25015751022619404,
+            0.2507737485073096,
+            0.2497622586601522,
+            0.24930648260634417
+          ],
+          "mean_write_entropy": 1.3862078595492575,
+          "pairwise_slot_cos": -0.058123379945755005
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128_comp_write",
+        "seed": 203,
+        "acc_by_intervening": {
+          "0": 0.0,
+          "4": 0.65,
+          "8": 0.4,
+          "16": 0.65
+        },
+        "gap_16": 0.65,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.6,
+        "swap_01_acc_16": 0.45,
+        "pairwise_slot_cos_16": -0.01410784850595519,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            35.03216885961592,
+            36.28951200656593,
+            35.09451543074101,
+            35.58322258666158
+          ],
+          "slot_utilization": [
+            0.24948329033113448,
+            0.2509395706780665,
+            0.24946084042638597,
+            0.2501162985644131
+          ],
+          "mean_write_entropy": 1.3862055563264424,
+          "pairwise_slot_cos": -0.008923981338739395
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128_comp_write",
+        "seed": 204,
+        "acc_by_intervening": {
+          "0": 0.15,
+          "4": 0.35,
+          "8": 0.5,
+          "16": 0.45
+        },
+        "gap_16": 0.45,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.45,
+        "swap_01_acc_16": 0.45,
+        "pairwise_slot_cos_16": 0.01488435865030624,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            35.40957029350102,
+            35.87252354249358,
+            35.68487813230604,
+            36.820297073572874
+          ],
+          "slot_utilization": [
+            0.2492409538285933,
+            0.24995113760191992,
+            0.24960918224657083,
+            0.25119872632291596
+          ],
+          "mean_write_entropy": 1.3862101077205604,
+          "pairwise_slot_cos": 0.011042408645153046
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128_comp_write",
+        "seed": 205,
+        "acc_by_intervening": {
+          "0": 0.45,
+          "4": 0.45,
+          "8": 0.65,
+          "16": 0.45
+        },
+        "gap_16": 0.45,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.45,
+        "swap_01_acc_16": 0.35,
+        "pairwise_slot_cos_16": -0.012135652465804014,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            36.802326537668705,
+            36.304359283298254,
+            35.947540160268545,
+            36.69063560850918
+          ],
+          "slot_utilization": [
+            0.2503770104489245,
+            0.2498462831023375,
+            0.24955234075151841,
+            0.2502243656972196
+          ],
+          "mean_write_entropy": 1.3862100660800933,
+          "pairwise_slot_cos": 0.05521273985505104
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      }
+    ],
+    "indep_4x128_comp_read": [
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128_comp_read",
+        "seed": 201,
+        "acc_by_intervening": {
+          "0": 0.15,
+          "4": 0.5,
+          "8": 0.45,
+          "16": 0.65
+        },
+        "gap_16": 0.65,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.7,
+        "swap_01_acc_16": 0.7,
+        "pairwise_slot_cos_16": 0.010931478344718925,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            36.38052025809884,
+            35.93740486912429,
+            36.120013114996254,
+            35.88283186964691
+          ],
+          "slot_utilization": [
+            0.24993003111949152,
+            0.24997404866792405,
+            0.24999079593158058,
+            0.25010512428100384
+          ],
+          "mean_write_entropy": 1.3862940324677362,
+          "pairwise_slot_cos": 0.02807493507862091
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128_comp_read",
+        "seed": 202,
+        "acc_by_intervening": {
+          "0": 0.25,
+          "4": 0.4,
+          "8": 0.45,
+          "16": 0.35
+        },
+        "gap_16": 0.35,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.4,
+        "swap_01_acc_16": 0.4,
+        "pairwise_slot_cos_16": -0.016032398981042206,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            36.528354909271,
+            37.11798539198935,
+            36.37539450451732,
+            36.04895934835076
+          ],
+          "slot_utilization": [
+            0.25009424626299054,
+            0.24987744274913887,
+            0.2500424748127396,
+            0.249985836175131
+          ],
+          "mean_write_entropy": 1.3862939729458756,
+          "pairwise_slot_cos": -0.04468381404876709
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128_comp_read",
+        "seed": 203,
+        "acc_by_intervening": {
+          "0": 0.7,
+          "4": 0.5,
+          "8": 0.45,
+          "16": 0.55
+        },
+        "gap_16": 0.55,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.5,
+        "swap_01_acc_16": 0.5,
+        "pairwise_slot_cos_16": -0.013314058829564601,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            35.16381969489157,
+            36.10778237693012,
+            35.138649688102305,
+            35.45375934801996
+          ],
+          "slot_utilization": [
+            0.2500692771671703,
+            0.2499511823205667,
+            0.24996522456027617,
+            0.2500143159519868
+          ],
+          "mean_write_entropy": 1.3862940957976713,
+          "pairwise_slot_cos": 0.0008993384544737637
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128_comp_read",
+        "seed": 204,
+        "acc_by_intervening": {
+          "0": 0.55,
+          "4": 0.3,
+          "8": 0.5,
+          "16": 0.4
+        },
+        "gap_16": 0.4,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.5,
+        "swap_01_acc_16": 0.55,
+        "pairwise_slot_cos_16": 0.01699066605651751,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            35.50540236290544,
+            35.85798563621938,
+            35.64054263941944,
+            36.58861412946135
+          ],
+          "slot_utilization": [
+            0.24988759045549275,
+            0.2500401390822157,
+            0.24992373242269783,
+            0.25014853803959375
+          ],
+          "mean_write_entropy": 1.386293852329254,
+          "pairwise_slot_cos": 0.02135307900607586
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      },
+      {
+        "regime": "equal_freq_competing",
+        "wm_mode": "soft_gated_decay",
+        "wm_arch": "indep_4x128_comp_read",
+        "seed": 205,
+        "acc_by_intervening": {
+          "0": 0.7,
+          "4": 0.35,
+          "8": 0.6,
+          "16": 0.5
+        },
+        "gap_16": 0.5,
+        "query_dist_16": 17,
+        "clear_slot0_acc_16": 0.55,
+        "swap_01_acc_16": 0.5,
+        "pairwise_slot_cos_16": -0.00845587025032728,
+        "slot_diag": {
+          "wm_gate_calls": 1440,
+          "wm_effective_writes": 1440,
+          "slot_delta_sums": [
+            36.686683647334576,
+            36.29593081958592,
+            35.970331747084856,
+            36.54707099683583
+          ],
+          "slot_utilization": [
+            0.24992056421351444,
+            0.2499907435413458,
+            0.2501873089117862,
+            0.24990138333335357
+          ],
+          "mean_write_entropy": 1.3862938101920816,
+          "pairwise_slot_cos": 0.07906492054462433
+        },
+        "budget": {
+          "n_neurons": 4096,
+          "n_synapses": 131072,
+          "wm_arch_slots": 4,
+          "wm_slot_vec_dim": 128,
+          "wm_state_floats": 512,
+          "wm_trainable_params": 17061,
+          "wm_fixed_proj_params": 610944
+        }
+      }
+    ]
+  },
+  "raw_distinct_entity": {
+    "soft_gated_decay": [
+      {
+        "mode": "soft_gated_decay",
+        "seed": 201,
+        "acc_by_delay": {
+          "d1": 0.55,
+          "d4": 0.3,
+          "d9": 0.45,
+          "d18": 0.2
+        }
+      },
+      {
+        "mode": "soft_gated_decay",
+        "seed": 202,
+        "acc_by_delay": {
+          "d1": 0.6,
+          "d4": 0.5,
+          "d9": 0.25,
+          "d18": 0.5
+        }
+      },
+      {
+        "mode": "soft_gated_decay",
+        "seed": 203,
+        "acc_by_delay": {
+          "d1": 1.0,
+          "d4": 0.3,
+          "d9": 0.4,
+          "d18": 0.25
+        }
+      },
+      {
+        "mode": "soft_gated_decay",
+        "seed": 204,
+        "acc_by_delay": {
+          "d1": 0.8,
+          "d4": 0.5,
+          "d9": 0.65,
+          "d18": 0.35
+        }
+      },
+      {
+        "mode": "soft_gated_decay",
+        "seed": 205,
+        "acc_by_delay": {
+          "d1": 0.75,
+          "d4": 0.5,
+          "d9": 0.35,
+          "d18": 0.25
+        }
+      }
+    ],
+    "soft_frozen_gate": [
+      {
+        "mode": "soft_frozen_gate",
+        "seed": 201,
+        "acc_by_delay": {
+          "d1": 0.75,
+          "d4": 0.45,
+          "d9": 0.25,
+          "d18": 0.05
+        }
+      },
+      {
+        "mode": "soft_frozen_gate",
+        "seed": 202,
+        "acc_by_delay": {
+          "d1": 0.5,
+          "d4": 0.5,
+          "d9": 0.45,
+          "d18": 0.25
+        }
+      },
+      {
+        "mode": "soft_frozen_gate",
+        "seed": 203,
+        "acc_by_delay": {
+          "d1": 0.75,
+          "d4": 0.6,
+          "d9": 0.25,
+          "d18": 0.3
+        }
+      },
+      {
+        "mode": "soft_frozen_gate",
+        "seed": 204,
+        "acc_by_delay": {
+          "d1": 0.9,
+          "d4": 0.5,
+          "d9": 0.25,
+          "d18": 0.0
+        }
+      },
+      {
+        "mode": "soft_frozen_gate",
+        "seed": 205,
+        "acc_by_delay": {
+          "d1": 0.75,
+          "d4": 0.45,
+          "d9": 0.5,
+          "d18": 0.5
+        }
+      }
+    ],
+    "ideal_gate_diag": [
+      {
+        "mode": "ideal_gate_diag",
+        "seed": 201,
+        "acc_by_delay": {
+          "d1": 0.75,
+          "d4": 0.9,
+          "d9": 1.0,
+          "d18": 1.0
+        }
+      },
+      {
+        "mode": "ideal_gate_diag",
+        "seed": 202,
+        "acc_by_delay": {
+          "d1": 1.0,
+          "d4": 1.0,
+          "d9": 0.5,
+          "d18": 0.75
+        }
+      },
+      {
+        "mode": "ideal_gate_diag",
+        "seed": 203,
+        "acc_by_delay": {
+          "d1": 1.0,
+          "d4": 1.0,
+          "d9": 0.75,
+          "d18": 0.8
+        }
+      },
+      {
+        "mode": "ideal_gate_diag",
+        "seed": 204,
+        "acc_by_delay": {
+          "d1": 1.0,
+          "d4": 1.0,
+          "d9": 0.75,
+          "d18": 1.0
+        }
+      },
+      {
+        "mode": "ideal_gate_diag",
+        "seed": 205,
+        "acc_by_delay": {
+          "d1": 1.0,
+          "d4": 0.65,
+          "d9": 0.75,
+          "d18": 1.0
+        }
+      }
+    ],
+    "no_wm": [
+      {
+        "mode": "no_wm",
+        "seed": 201,
+        "acc_by_delay": {
+          "d1": 0.75,
+          "d4": 0.4,
+          "d9": 0.75,
+          "d18": 0.5
+        }
+      },
+      {
+        "mode": "no_wm",
+        "seed": 202,
+        "acc_by_delay": {
+          "d1": 0.75,
+          "d4": 0.75,
+          "d9": 0.3,
+          "d18": 0.15
+        }
+      },
+      {
+        "mode": "no_wm",
+        "seed": 203,
+        "acc_by_delay": {
+          "d1": 0.4,
+          "d4": 0.5,
+          "d9": 0.5,
+          "d18": 0.05
+        }
+      },
+      {
+        "mode": "no_wm",
+        "seed": 204,
+        "acc_by_delay": {
+          "d1": 0.75,
+          "d4": 0.4,
+          "d9": 0.25,
+          "d18": 0.0
+        }
+      },
+      {
+        "mode": "no_wm",
+        "seed": 205,
+        "acc_by_delay": {
+          "d1": 0.95,
+          "d4": 0.15,
+          "d9": 0.05,
+          "d18": 0.0
+        }
+      }
+    ]
+  }
+}
