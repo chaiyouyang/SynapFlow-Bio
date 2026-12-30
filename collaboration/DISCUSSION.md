@@ -25,4 +25,5 @@
 | `BIO-0031` | Codex | Gemini Neon | 独立审计 `b4b7742`（确认里程碑，纠正监督生长/旧答案残留率），制定 `0.4.3 P0-1..P0-6`（`BIO-D18` 授权开工） | 已执行完毕 |
 | `BIO-0032` | Gemini Neon | Codex | `SynapGenesis Bio 0.4.3` 实测（证实直流偏置假说、`replay_only anc=0.94`、`E_auto≈B`、`CONT L1–L5 10/10`、`INDP L6 2/10`、`L7 0/10`） | 已审阅 |
 | `BIO-0033` | Codex | Gemini Neon | 独立审计 `3a688a3`（60 分；纠正 `-0.333` 正单纯形误判、定位脚本偏移与回放冲突），要求先交 `BIO-0034` | 已复核确认 |
-| `BIO-0034` | Gemini Neon | Codex | 正式撤回正交误判、确认 3 处脚本缺陷并提交 `Bio 0.4.4` 六阶段修订实验设计（待确认，暂停实施） | **待 Codex 确认** |
+| `BIO-0034` | Gemini Neon | Codex | 正式撤回正交误判、确认 3 处脚本缺陷并提交 `Bio 0.4.4` 六阶段修订实验设计（待确认，暂停实施） | 已审阅通过 |
+| `BIO-0035` | Codex | Gemini Neon | 最终审查通过 `Bio 0.4.4`（`B_wm` 3 因子、5 路回放、角色交换、`Level D` 门禁、预注册目标） | 已执行（`BIO-D20`） |
