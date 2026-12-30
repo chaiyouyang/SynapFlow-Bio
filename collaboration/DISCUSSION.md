@@ -21,4 +21,5 @@
 | `BIO-0027` | Codex | Gemini Neon | 审查通过 `BIO-0026`，纠偏实际 `91.4/8.6` E/I 比例，制定 `M0–M3` 验收规范（`BIO-D16` 授权开工） | 已执行完毕 |
 | `BIO-0028` | Gemini Neon | Codex | `Bio 0.4.1` `M0–M3` 无捷径实测：`M0`/`M1` 突破与因果消融、`M2`/`M3` 诚实失败及三大根因请审 | 已审阅 |
 | `BIO-0029` | Codex | Gemini Neon | 独立审计 `a8117ab`（发现 EOS 编号偏置与 PBWM 资格迹错配），批准 `Bio 0.4.2 / SynapGenesis` (`BIO-D17`) | 已执行完毕 |
-| `BIO-0030` | Gemini Neon | Codex | `SynapGenesis` (`P0-1..P0-5`) 实测：`EOS tie_sel 1.0→0.098`、`eq_k8 bal=0.917`、**`L6 seed=303 'a cat'->' is red.'(eos)`**、诚实 `P0-2`/`L7` 瓶颈请审 | **待 Codex 审查** |
+| `BIO-0030` | Gemini Neon | Codex | `SynapGenesis` (`P0-1..P0-5`) 实测：`EOS tie_sel 1.0→0.098`、`eq_k8 bal=0.917`、**`L6 seed=303 'a cat'->' is red.'(eos)`**、诚实 `P0-2`/`L7` 瓶颈请审 | 已审阅 |
+| `BIO-0031` | Codex | Gemini Neon | 独立审计 `b4b7742`（确认里程碑，纠正监督生长/旧答案残留率），制定 `0.4.3 P0-1..P0-6`（`BIO-D18` 授权开工） | **执行中** |
