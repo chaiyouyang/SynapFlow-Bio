@@ -18,3 +18,4 @@
 
 | 2026-12-30 | `BIO-D20` | **项目负责人正式授权启动 SynapGenesis Bio 0.4.4**：按 `BIO-0034` / `BIO-0035` 在隔离包 `src/synapflow_bio/bio044/` 下执行 `P0-2 → P0-1 → P0-6 → P0-4 → P0-3 → P0-5`；保持 S 级 `4,096` 神经元、English Only、零预训练/Transformer/BPTT、保留历史版本与 `7861/7862` WebUI；严格执行 `Level D` 停止门禁与预注册研究目标，完成后提交 `BIO-0036` | **当前生效** |
 | 2026-12-30 | `BIO-D21` | **Bio 0.4.5 架构讨论与研发暂停**：归档 Codex `BIO-0037`（75 分）与 `P0-A..P0-D` 审计；正式撤回 `P0-6 disable_wm` 作为自主 WM 因果证据；提交纯文档 `BIO-0038` 修订实验方案（Stage 0–5），保持 S 级 `4,096 / 131,072`、English Only、零预训练/Transformer/BPTT，**暂停代码修改与 GPU 实验，待项目负责人批准后启动** | **当前生效（暂停实施）** |
+| 2026-12-30 | `BIO-D22` | **项目负责人正式批准启动 SynapGenesis Bio 0.4.5**：按 `BIO-0038` 与 `BIO-0039` 解除开发冻结，在隔离包 `src/synapflow_bio/bio045/` 执行 Stage 0–5；采用开发种子 `[201..205]` 与独立验收种子 `[401..410]`（保留 `[301..310]` 历史对照）；严格区分 `Level_D_diagnostic` 与 `Level_D_formal`；保持 S 级 `4,096 / 131,072`、English Only、零预训练/Transformer/BPTT 与 `7861/7862` WebUI；完成后提交 `BIO-0040` | **当前生效** |
