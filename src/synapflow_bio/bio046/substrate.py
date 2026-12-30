@@ -169,6 +169,8 @@ class SynapGenesis046Substrate:
         self.m_fb_norm_last = 0.0
         self.i_wm_rms_last = 0.0
         self.psi_wm_nonzero_frac_last = 0.0
+        self._last_i_wm_tensor: torch.Tensor | None = None
+        self._last_psi_wm_tensor: torch.Tensor | None = None
         self.wm_alpha_history: list[float] = []
 
         gd = int(self.cfg.gate_lowdim)
@@ -623,19 +625,17 @@ class SynapGenesis046Substrate:
             i_ext = i_ext + ext_current * self.cfg.ext_gain
 
         d_wm = self._compute_wm_drive_vec()
-        eff_alpha = self._effective_wm_alpha()
-        if self.wm_rec_enabled and eff_alpha > 0.0:
-            i_wm = d_wm * eff_alpha
+        if self.wm_rec_enabled and self.cfg.wm_gain_mode != "zero_evolving":
+            i_wm = d_wm * self.wm_alpha
             i_ext[self.sl_wm] = i_ext[self.sl_wm] + i_wm
-            self.i_wm_rms_last = float(torch.sqrt((i_wm * i_wm).mean()).item())
+            self._last_i_wm_tensor = i_wm
         else:
-            self.i_wm_rms_last = 0.0
+            self._last_i_wm_tensor = None
 
-        # Apply region-specific background current b_R (BIO-0043 §1.2)
-        for idx, sl in enumerate(self.region_slices):
-            bv = self.region_b[idx]
-            if float(bv.item()) != 0.0:
-                i_ext[sl] = i_ext[sl] + bv
+        # Apply region-specific background current b_R without CPU-GPU sync stalls (BIO-0043 §1.2)
+        if self.cfg.region_bg_mode != "global_zero":
+            for idx, sl in enumerate(self.region_slices):
+                i_ext[sl] = i_ext[sl] + self.region_b[idx]
         if self.cfg.ep_extra_bg != 0.0:
             i_ext[self.sl_ep] = i_ext[self.sl_ep] + float(self.cfg.ep_extra_bg)
 
@@ -658,14 +658,13 @@ class SynapGenesis046Substrate:
         # Local forward sensitivity trace for residual WM gain alpha_wm (BIO-0043 §1.1)
         # Zeroed during refractory period & reset to 0 on post-spike reset.
         psi_wm = psi[self.sl_wm]
-        self.psi_wm_nonzero_frac_last = float((psi_wm > 0.0).float().mean().item())
+        self._last_psi_wm_tensor = psi_wm
         wm_in_ref = in_ref[self.sl_wm]
         wm_spiked = new_spikes[self.sl_wm] > 0.5
         z_next = self.beta[self.sl_wm] * self.z_alpha + d_wm
         z_next = torch.where(wm_in_ref, torch.zeros_like(z_next), z_next)
         self.e_alpha = self.cfg.rho_elig * self.e_alpha + z_next * psi_wm
         self.z_alpha = torch.where(wm_spiked, torch.zeros_like(z_next), z_next)
-        self.e_alpha_norm_last = float(torch.linalg.vector_norm(self.e_alpha).item())
 
         t_val = float(tick_in_frame)
         self.frame_first_tick = torch.where(
@@ -835,6 +834,15 @@ class SynapGenesis046Substrate:
             base_t = (sf + 1) * tf
             for t_i in range(tf):
                 self.step_one_tick(ext_current=None, add_noise=add_noise, tick_in_frame=base_t + t_i, noise_std_override=noise_std_override)
+
+        # Sync telemetry once per frame instead of every tick (exact same values)
+        if self._last_i_wm_tensor is not None:
+            self.i_wm_rms_last = float(torch.sqrt((self._last_i_wm_tensor * self._last_i_wm_tensor).mean()).item())
+        else:
+            self.i_wm_rms_last = 0.0
+        if self._last_psi_wm_tensor is not None:
+            self.psi_wm_nonzero_frac_last = float((self._last_psi_wm_tensor > 0.0).float().mean().item())
+        self.e_alpha_norm_last = float(torch.linalg.vector_norm(self.e_alpha).item())
 
         total_ticks = tf * (1 + n_settle)
         out_counts = self.frame_act_accum[self.sl_char_out].clone()

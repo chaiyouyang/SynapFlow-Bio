@@ -124,6 +124,9 @@ def summarize_rows(rows: list[dict[str, object]]) -> dict[str, object]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--device", default="cuda:0")
+    parser.add_argument("--phase", choices=["all", "dev", "hist"], default="all")
+    parser.add_argument("--arm", default="")
+    parser.add_argument("--seeds", default="")
     parser.add_argument("--out", default=str(OUT_DIR / "s1_baseline_results.json"))
     args = parser.parse_args()
 
@@ -132,71 +135,73 @@ def main() -> None:
         torch.cuda.set_device(int(dev.split(":")[1]))
     t0 = time.perf_counter()
 
-    # Arms: strict 2x2 {pre_centered ∈ {False, True}} x {train_wm ∈ {no_wm, soft_gated_decay}}
-    dev_seeds = [201, 202, 203, 204, 205]
-    hist_20_seeds = list(range(401, 411)) + list(range(301, 311))
+    dev_seeds = [int(s) for s in args.seeds.split(",") if s.strip()] if (args.seeds and args.phase == "dev") else [201, 202, 203, 204, 205]
+    hist_20_seeds = [int(s) for s in args.seeds.split(",") if s.strip()] if (args.seeds and args.phase == "hist") else (list(range(401, 411)) + list(range(301, 311)))
     arms = [
         ("preF_no_wm", False, "no_wm"),
         ("preT_no_wm", True, "no_wm"),
         ("preF_soft_wm", False, "soft_gated_decay"),
         ("preT_soft_wm", True, "soft_gated_decay"),
     ]
-    epochs_map = {"Level_A": 120, "Level_B": 150, "Level_C": 160, "Level_D_diagnostic": 180}
-
-    dev_results: dict[str, dict[str, object]] = {}
-    dev_raw: dict[str, dict[str, list[dict[str, object]]]] = {}
-    print("=== Stage 1A: Dev 2x2 Screening [201..205] ===")
-    for arm_name, use_pre, wm_pol in arms:
-        dev_results[arm_name] = {}
-        dev_raw[arm_name] = {}
-        for lvl, items in LEVELS.items():
-            rows = []
-            for s in dev_seeds:
-                cfg = SynapGenesis046Config(
-                    seed=s, device=dev, t_frame=12, bg_drive=0.0,
-                    region_bg_mode="global_zero", use_pre_centered_elig=use_pre,
-                    wm_policy_mode=wm_pol, wm_gain_mode="fixed", wm_alpha_init=1.50,
-                )
-                net = SynapGenesis046Substrate(cfg)
-                train_items(net, items, epochs_map[lvl], s, wm_pol)
-                ev = eval_items(net, items, wm_pol)
-                ev["seed"] = s
-                rows.append(ev)
-            sm = summarize_rows(rows)
-            dev_results[arm_name][lvl] = sm
-            dev_raw[arm_name][lvl] = rows
-            print(f"  [{arm_name:12s}] {lvl:18s} | ex={sm['exact_mean']:.3f} all={sm['all_exact_count']}/5 tf={sm['tf_mean']:.3f} dwm={sm['disable_wm_mean']:.3f}")
-
-    # Full 20-seed paired validation on historical cohorts [401..410] + [301..310]
-    # (Leaves [501..510] strictly untouched for Stage 5 final verification!)
     hist_arms = [
         ("preF_no_wm", False, "no_wm"),
         ("preT_no_wm", True, "no_wm"),
         ("preT_soft_wm", True, "soft_gated_decay"),
     ]
+    if args.arm:
+        arms = [a for a in arms if a[0] == args.arm]
+        hist_arms = [a for a in hist_arms if a[0] == args.arm]
+    epochs_map = {"Level_A": 120, "Level_B": 150, "Level_C": 160, "Level_D_diagnostic": 180}
+
+    dev_results: dict[str, dict[str, object]] = {}
+    dev_raw: dict[str, dict[str, list[dict[str, object]]]] = {}
+    if args.phase in ("all", "dev"):
+        print(f"=== Stage 1A: Dev Screening {dev_seeds} ({dev}) ===")
+        for arm_name, use_pre, wm_pol in arms:
+            dev_results[arm_name] = {}
+            dev_raw[arm_name] = {}
+            for lvl, items in LEVELS.items():
+                rows = []
+                for s in dev_seeds:
+                    cfg = SynapGenesis046Config(
+                        seed=s, device=dev, t_frame=12, bg_drive=0.0,
+                        region_bg_mode="global_zero", use_pre_centered_elig=use_pre,
+                        wm_policy_mode=wm_pol, wm_gain_mode="fixed", wm_alpha_init=1.50,
+                    )
+                    net = SynapGenesis046Substrate(cfg)
+                    train_items(net, items, epochs_map[lvl], s, wm_pol)
+                    ev = eval_items(net, items, wm_pol)
+                    ev["seed"] = s
+                    rows.append(ev)
+                sm = summarize_rows(rows)
+                dev_results[arm_name][lvl] = sm
+                dev_raw[arm_name][lvl] = rows
+                print(f"  [{arm_name:12s}] {lvl:18s} | ex={sm['exact_mean']:.3f} all={sm['all_exact_count']}/{len(rows)} tf={sm['tf_mean']:.3f} dwm={sm['disable_wm_mean']:.3f}")
+
     hist_results: dict[str, dict[str, object]] = {}
     hist_raw: dict[str, dict[str, list[dict[str, object]]]] = {}
-    print("\n=== Stage 1B: 20-Seed Paired Validation ([401..410] + [301..310]) ===")
-    for arm_name, use_pre, wm_pol in hist_arms:
-        hist_results[arm_name] = {}
-        hist_raw[arm_name] = {}
-        for lvl, items in LEVELS.items():
-            rows = []
-            for s in hist_20_seeds:
-                cfg = SynapGenesis046Config(
-                    seed=s, device=dev, t_frame=12, bg_drive=0.0,
-                    region_bg_mode="global_zero", use_pre_centered_elig=use_pre,
-                    wm_policy_mode=wm_pol, wm_gain_mode="fixed", wm_alpha_init=1.50,
-                )
-                net = SynapGenesis046Substrate(cfg)
-                train_items(net, items, epochs_map[lvl], s, wm_pol)
-                ev = eval_items(net, items, wm_pol)
-                ev["seed"] = s
-                rows.append(ev)
-            sm = summarize_rows(rows)
-            hist_results[arm_name][lvl] = sm
-            hist_raw[arm_name][lvl] = rows
-            print(f"  [{arm_name:12s}] {lvl:18s} | ex={sm['exact_mean']:.3f} all={sm['all_exact_count']}/20 tf={sm['tf_mean']:.3f} dwm={sm['disable_wm_mean']:.3f} ci={sm['wilson_ci95']}")
+    if args.phase in ("all", "hist"):
+        print(f"\n=== Stage 1B: Hist Paired Validation {hist_20_seeds} ({dev}) ===")
+        for arm_name, use_pre, wm_pol in hist_arms:
+            hist_results[arm_name] = {}
+            hist_raw[arm_name] = {}
+            for lvl, items in LEVELS.items():
+                rows = []
+                for s in hist_20_seeds:
+                    cfg = SynapGenesis046Config(
+                        seed=s, device=dev, t_frame=12, bg_drive=0.0,
+                        region_bg_mode="global_zero", use_pre_centered_elig=use_pre,
+                        wm_policy_mode=wm_pol, wm_gain_mode="fixed", wm_alpha_init=1.50,
+                    )
+                    net = SynapGenesis046Substrate(cfg)
+                    train_items(net, items, epochs_map[lvl], s, wm_pol)
+                    ev = eval_items(net, items, wm_pol)
+                    ev["seed"] = s
+                    rows.append(ev)
+                sm = summarize_rows(rows)
+                hist_results[arm_name][lvl] = sm
+                hist_raw[arm_name][lvl] = rows
+                print(f"  [{arm_name:12s}] {lvl:18s} | ex={sm['exact_mean']:.3f} all={sm['all_exact_count']}/{len(rows)} tf={sm['tf_mean']:.3f} dwm={sm['disable_wm_mean']:.3f} ci={sm['wilson_ci95']}")
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
