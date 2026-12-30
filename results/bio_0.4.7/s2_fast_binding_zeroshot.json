@@ -1,0 +1,3077 @@
+{
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "n_scenarios": 200,
+  "hyperparams": {
+    "eta_h": 0.45,
+    "lam_z_fast": 0.88,
+    "rho_h": 0.96,
+    "curriculum_episodes": 240
+  },
+  "elapsed_sec": 3452.906281709671,
+  "regimes": {
+    "zero_shot": {
+      "summary": {
+        "no_fast_memory": {
+          "n_seeds": 5,
+          "strict_2afc_soft_mean": 0.5,
+          "strict_2afc_soft_ci95": [
+            0.5,
+            0.5
+          ],
+          "full_vocab_exact_fc_mean": 0.0,
+          "counterfactual_flip_mean": 0.0,
+          "full_attr_gen_exact_mean": 0.0,
+          "by_recency_recent": 0.5,
+          "by_recency_earlier": 0.5,
+          "by_dist_0": 0.5,
+          "by_dist_4": 0.5,
+          "by_dist_8": 0.5,
+          "by_dist_16": 0.5,
+          "by_kind_correction": 0.5,
+          "by_kind_unrelated_ret": 0.5,
+          "n_fast_synapses": 24240,
+          "extra_vram_bytes": 711488,
+          "mean_h_rms": 0.0,
+          "mean_elapsed_sec": 68.05417585372925,
+          "max_peak_vram_bytes": 33417728
+        },
+        "synchronous_c2o": {
+          "n_seeds": 5,
+          "strict_2afc_soft_mean": 0.4995,
+          "strict_2afc_soft_ci95": [
+            0.49850000000000005,
+            0.5
+          ],
+          "full_vocab_exact_fc_mean": 0.0,
+          "counterfactual_flip_mean": 0.0,
+          "full_attr_gen_exact_mean": 0.0,
+          "by_recency_recent": 0.499,
+          "by_recency_earlier": 0.5,
+          "by_dist_0": 0.5,
+          "by_dist_4": 0.49800000000000005,
+          "by_dist_8": 0.5,
+          "by_dist_16": 0.5,
+          "by_kind_correction": 0.5,
+          "by_kind_unrelated_ret": 0.5,
+          "n_fast_synapses": 24240,
+          "extra_vram_bytes": 711488,
+          "mean_h_rms": 0.02913580344058573,
+          "mean_elapsed_sec": 68.14749426841736,
+          "max_peak_vram_bytes": 33942016
+        },
+        "delayed_c2o": {
+          "n_seeds": 5,
+          "strict_2afc_soft_mean": 0.4955,
+          "strict_2afc_soft_ci95": [
+            0.47700000000000004,
+            0.5155249999999999
+          ],
+          "full_vocab_exact_fc_mean": 0.008,
+          "counterfactual_flip_mean": 0.015,
+          "full_attr_gen_exact_mean": 0.0,
+          "by_recency_recent": 0.501,
+          "by_recency_earlier": 0.49000000000000005,
+          "by_dist_0": 0.48599999999999993,
+          "by_dist_4": 0.508,
+          "by_dist_8": 0.502,
+          "by_dist_16": 0.48600000000000004,
+          "by_kind_correction": 0.5,
+          "by_kind_unrelated_ret": 0.505,
+          "n_fast_synapses": 24240,
+          "extra_vram_bytes": 711488,
+          "mean_h_rms": 0.20269825065135957,
+          "mean_elapsed_sec": 81.33419275283813,
+          "max_peak_vram_bytes": 33942016
+        },
+        "delayed_rec_c2o": {
+          "n_seeds": 5,
+          "strict_2afc_soft_mean": 0.511,
+          "strict_2afc_soft_ci95": [
+            0.4965,
+            0.5275
+          ],
+          "full_vocab_exact_fc_mean": 0.007999999999999998,
+          "counterfactual_flip_mean": 0.0925,
+          "full_attr_gen_exact_mean": 0.0,
+          "by_recency_recent": 0.506,
+          "by_recency_earlier": 0.516,
+          "by_dist_0": 0.4920000000000001,
+          "by_dist_4": 0.508,
+          "by_dist_8": 0.524,
+          "by_dist_16": 0.5200000000000001,
+          "by_kind_correction": 0.525,
+          "by_kind_unrelated_ret": 0.5,
+          "n_fast_synapses": 42472,
+          "extra_vram_bytes": 1221984,
+          "mean_h_rms": 0.15950309959053993,
+          "mean_elapsed_sec": 81.54879007339477,
+          "max_peak_vram_bytes": 34728960
+        },
+        "shuffled_pretrace": {
+          "n_seeds": 5,
+          "strict_2afc_soft_mean": 0.502,
+          "strict_2afc_soft_ci95": [
+            0.476,
+            0.5245
+          ],
+          "full_vocab_exact_fc_mean": 0.019999999999999997,
+          "counterfactual_flip_mean": 0.0875,
+          "full_attr_gen_exact_mean": 0.0,
+          "by_recency_recent": 0.492,
+          "by_recency_earlier": 0.512,
+          "by_dist_0": 0.506,
+          "by_dist_4": 0.47000000000000003,
+          "by_dist_8": 0.526,
+          "by_dist_16": 0.506,
+          "by_kind_correction": 0.48,
+          "by_kind_unrelated_ret": 0.505,
+          "n_fast_synapses": 42472,
+          "extra_vram_bytes": 1221984,
+          "mean_h_rms": 0.14967061746120452,
+          "mean_elapsed_sec": 81.39106798171997,
+          "max_peak_vram_bytes": 34728960
+        },
+        "reset_before_query": {
+          "n_seeds": 5,
+          "strict_2afc_soft_mean": 0.5,
+          "strict_2afc_soft_ci95": [
+            0.5,
+            0.5
+          ],
+          "full_vocab_exact_fc_mean": 0.0,
+          "counterfactual_flip_mean": 0.0,
+          "full_attr_gen_exact_mean": 0.0,
+          "by_recency_recent": 0.5,
+          "by_recency_earlier": 0.5,
+          "by_dist_0": 0.5,
+          "by_dist_4": 0.5,
+          "by_dist_8": 0.5,
+          "by_dist_16": 0.5,
+          "by_kind_correction": 0.5,
+          "by_kind_unrelated_ret": 0.5,
+          "n_fast_synapses": 42472,
+          "extra_vram_bytes": 1221984,
+          "mean_h_rms": 0.0,
+          "mean_elapsed_sec": 68.0759630203247,
+          "max_peak_vram_bytes": 34728960,
+          "reset_degradation_2afc": 0.01100000000000001
+        },
+        "frozen_random_fast": {
+          "n_seeds": 5,
+          "strict_2afc_soft_mean": 0.501,
+          "strict_2afc_soft_ci95": [
+            0.499,
+            0.5025
+          ],
+          "full_vocab_exact_fc_mean": 0.005,
+          "counterfactual_flip_mean": 0.0025,
+          "full_attr_gen_exact_mean": 0.0,
+          "by_recency_recent": 0.496,
+          "by_recency_earlier": 0.506,
+          "by_dist_0": 0.496,
+          "by_dist_4": 0.506,
+          "by_dist_8": 0.5039999999999999,
+          "by_dist_16": 0.49800000000000005,
+          "by_kind_correction": 0.48,
+          "by_kind_unrelated_ret": 0.52,
+          "n_fast_synapses": 42472,
+          "extra_vram_bytes": 1221984,
+          "mean_h_rms": 0.1500000089406967,
+          "mean_elapsed_sec": 81.04045376777648,
+          "max_peak_vram_bytes": 34728960
+        },
+        "delayed_rec_c2o_igen": {
+          "n_seeds": 5,
+          "strict_2afc_soft_mean": 0.511,
+          "strict_2afc_soft_ci95": [
+            0.4965,
+            0.5275
+          ],
+          "full_vocab_exact_fc_mean": 0.007999999999999998,
+          "counterfactual_flip_mean": 0.0925,
+          "full_attr_gen_exact_mean": 0.0,
+          "by_recency_recent": 0.506,
+          "by_recency_earlier": 0.516,
+          "by_dist_0": 0.4920000000000001,
+          "by_dist_4": 0.508,
+          "by_dist_8": 0.524,
+          "by_dist_16": 0.5200000000000001,
+          "by_kind_correction": 0.525,
+          "by_kind_unrelated_ret": 0.5,
+          "n_fast_synapses": 42472,
+          "extra_vram_bytes": 1221984,
+          "mean_h_rms": 0.15950309959053993,
+          "mean_elapsed_sec": 80.51333427429199,
+          "max_peak_vram_bytes": 34728960
+        },
+        "delayed_rec_c2o_fgen": {
+          "n_seeds": 5,
+          "strict_2afc_soft_mean": 0.511,
+          "strict_2afc_soft_ci95": [
+            0.4965,
+            0.5275
+          ],
+          "full_vocab_exact_fc_mean": 0.007999999999999998,
+          "counterfactual_flip_mean": 0.0925,
+          "full_attr_gen_exact_mean": 0.0,
+          "by_recency_recent": 0.506,
+          "by_recency_earlier": 0.516,
+          "by_dist_0": 0.4920000000000001,
+          "by_dist_4": 0.508,
+          "by_dist_8": 0.524,
+          "by_dist_16": 0.5200000000000001,
+          "by_kind_correction": 0.525,
+          "by_kind_unrelated_ret": 0.5,
+          "n_fast_synapses": 42472,
+          "extra_vram_bytes": 1221984,
+          "mean_h_rms": 0.15950309959053993,
+          "mean_elapsed_sec": 80.41411323547364,
+          "max_peak_vram_bytes": 34728960
+        }
+      },
+      "rows": [
+        {
+          "arm": "no_fast_memory",
+          "mode": "off",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.455,
+          "strict_2afc_ci95": [
+            0.387482193098835,
+            0.524213886275119
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.0,
+          "mean_h_max_abs": 0.0,
+          "budget": {
+            "fast_hebbian_mode": "off",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.0,
+            "h_max_abs": 0.0,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 71.62840127944946,
+          "peak_vram_bytes": 33417728,
+          "regime": "zero_shot",
+          "seed": 201
+        },
+        {
+          "arm": "synchronous_c2o",
+          "mode": "synchronous",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.455,
+          "strict_2afc_ci95": [
+            0.387482193098835,
+            0.524213886275119
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.029246835578233002,
+          "mean_h_max_abs": 0.03322449062019586,
+          "budget": {
+            "fast_hebbian_mode": "synchronous",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.03366876021027565,
+            "h_max_abs": 0.03826785087585449,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 68.56961464881897,
+          "peak_vram_bytes": 33942016,
+          "regime": "zero_shot",
+          "seed": 201
+        },
+        {
+          "arm": "delayed_c2o",
+          "mode": "delayed",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.005,
+          "full_vocab_exact_ci95": [
+            0.0008831687156009814,
+            0.02777370439789293
+          ],
+          "strict_2afc_soft": 0.5325,
+          "strict_2afc_bin": 0.5,
+          "strict_2afc_ci95": [
+            0.43136085960389187,
+            0.5686391403961082
+          ],
+          "strict_2afc_margin_mean": 0.07,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0375,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.48125,
+            "swapped": 0.58125,
+            "correction": 0.525,
+            "unrelated_ret": 0.55
+          },
+          "by_recency_2afc": {
+            "recent": 0.57,
+            "earlier": 0.495
+          },
+          "by_distractor_2afc": {
+            "0": 0.47,
+            "4": 0.56,
+            "8": 0.51,
+            "16": 0.59
+          },
+          "mean_h_rms": 0.20363556437194347,
+          "mean_h_max_abs": 0.24767779991030692,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.24152740836143494,
+            "h_max_abs": 0.3096180260181427,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.4480345249176,
+          "peak_vram_bytes": 33942016,
+          "regime": "zero_shot",
+          "seed": 201
+        },
+        {
+          "arm": "delayed_rec_c2o",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.01,
+          "full_vocab_exact_ci95": [
+            0.0027466581335444384,
+            0.0357217617161768
+          ],
+          "strict_2afc_soft": 0.52,
+          "strict_2afc_bin": 0.525,
+          "strict_2afc_ci95": [
+            0.4559739601468475,
+            0.5930837735342891
+          ],
+          "strict_2afc_margin_mean": 0.055,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.125,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.475,
+            "swapped": 0.5125,
+            "correction": 0.675,
+            "unrelated_ret": 0.575
+          },
+          "by_recency_2afc": {
+            "recent": 0.465,
+            "earlier": 0.575
+          },
+          "by_distractor_2afc": {
+            "0": 0.56,
+            "4": 0.41,
+            "8": 0.62,
+            "16": 0.49
+          },
+          "mean_h_rms": 0.1595907862484455,
+          "mean_h_max_abs": 0.24767779991030692,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.17213687300682068,
+            "h_max_abs": 0.3096180260181427,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.03305697441101,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 201
+        },
+        {
+          "arm": "shuffled_pretrace",
+          "mode": "shuffled_pretrace",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.025,
+          "full_vocab_exact_ci95": [
+            0.01072471965176126,
+            0.05717834040664198
+          ],
+          "strict_2afc_soft": 0.4825,
+          "strict_2afc_bin": 0.455,
+          "strict_2afc_ci95": [
+            0.387482193098835,
+            0.524213886275119
+          ],
+          "strict_2afc_margin_mean": -0.03,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0625,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.46875,
+            "swapped": 0.48125,
+            "correction": 0.6,
+            "unrelated_ret": 0.425
+          },
+          "by_recency_2afc": {
+            "recent": 0.485,
+            "earlier": 0.48
+          },
+          "by_distractor_2afc": {
+            "0": 0.54,
+            "4": 0.4,
+            "8": 0.51,
+            "16": 0.48
+          },
+          "mean_h_rms": 0.15036807864904403,
+          "mean_h_max_abs": 0.21852763563394548,
+          "budget": {
+            "fast_hebbian_mode": "shuffled_pretrace",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.15735386312007904,
+            "h_max_abs": 0.2603163719177246,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.34896206855774,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 201
+        },
+        {
+          "arm": "reset_before_query",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": true,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.455,
+          "strict_2afc_ci95": [
+            0.387482193098835,
+            0.524213886275119
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.0,
+          "mean_h_max_abs": 0.0,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.0,
+            "h_max_abs": 0.0,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 67.61246609687805,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 201
+        },
+        {
+          "arm": "frozen_random_fast",
+          "mode": "frozen_random",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.005,
+          "full_vocab_exact_ci95": [
+            0.0008831687156009814,
+            0.02777370439789293
+          ],
+          "strict_2afc_soft": 0.5025,
+          "strict_2afc_bin": 0.47,
+          "strict_2afc_ci95": [
+            0.40204754873265425,
+            0.5390831708499817
+          ],
+          "strict_2afc_margin_mean": 0.005,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.475,
+            "swapped": 0.525,
+            "correction": 0.5,
+            "unrelated_ret": 0.525
+          },
+          "by_recency_2afc": {
+            "recent": 0.51,
+            "earlier": 0.495
+          },
+          "by_distractor_2afc": {
+            "0": 0.49,
+            "4": 0.52,
+            "8": 0.48,
+            "16": 0.52
+          },
+          "mean_h_rms": 0.15000000596046448,
+          "mean_h_max_abs": 0.6712020635604858,
+          "budget": {
+            "fast_hebbian_mode": "frozen_random",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.15000000596046448,
+            "h_max_abs": 0.6712020635604858,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 79.73253297805786,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 201
+        },
+        {
+          "arm": "delayed_rec_c2o_igen",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_and_gen",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.01,
+          "full_vocab_exact_ci95": [
+            0.0027466581335444384,
+            0.0357217617161768
+          ],
+          "strict_2afc_soft": 0.52,
+          "strict_2afc_bin": 0.525,
+          "strict_2afc_ci95": [
+            0.4559739601468475,
+            0.5930837735342891
+          ],
+          "strict_2afc_margin_mean": 0.055,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.125,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.475,
+            "swapped": 0.5125,
+            "correction": 0.675,
+            "unrelated_ret": 0.575
+          },
+          "by_recency_2afc": {
+            "recent": 0.465,
+            "earlier": 0.575
+          },
+          "by_distractor_2afc": {
+            "0": 0.56,
+            "4": 0.41,
+            "8": 0.62,
+            "16": 0.49
+          },
+          "mean_h_rms": 0.1595907862484455,
+          "mean_h_max_abs": 0.24767779991030692,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_and_gen",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.17213687300682068,
+            "h_max_abs": 0.3096180260181427,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.52559733390808,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 201
+        },
+        {
+          "arm": "delayed_rec_c2o_fgen",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "frozen_gen",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.01,
+          "full_vocab_exact_ci95": [
+            0.0027466581335444384,
+            0.0357217617161768
+          ],
+          "strict_2afc_soft": 0.52,
+          "strict_2afc_bin": 0.525,
+          "strict_2afc_ci95": [
+            0.4559739601468475,
+            0.5930837735342891
+          ],
+          "strict_2afc_margin_mean": 0.055,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.125,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.475,
+            "swapped": 0.5125,
+            "correction": 0.675,
+            "unrelated_ret": 0.575
+          },
+          "by_recency_2afc": {
+            "recent": 0.465,
+            "earlier": 0.575
+          },
+          "by_distractor_2afc": {
+            "0": 0.56,
+            "4": 0.41,
+            "8": 0.62,
+            "16": 0.49
+          },
+          "mean_h_rms": 0.1595907862484455,
+          "mean_h_max_abs": 0.24767779991030692,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "frozen_gen",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.17213687300682068,
+            "h_max_abs": 0.3096180260181427,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 79.98121404647827,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 201
+        },
+        {
+          "arm": "no_fast_memory",
+          "mode": "off",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.52,
+          "strict_2afc_ci95": [
+            0.4510378507281424,
+            0.588208336216767
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.0,
+          "mean_h_max_abs": 0.0,
+          "budget": {
+            "fast_hebbian_mode": "off",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.0,
+            "h_max_abs": 0.0,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 67.11122274398804,
+          "peak_vram_bytes": 33417728,
+          "regime": "zero_shot",
+          "seed": 202
+        },
+        {
+          "arm": "synchronous_c2o",
+          "mode": "synchronous",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.52,
+          "strict_2afc_ci95": [
+            0.4510378507281424,
+            0.588208336216767
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.029001791439950467,
+          "mean_h_max_abs": 0.03323098571971059,
+          "budget": {
+            "fast_hebbian_mode": "synchronous",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.033398181200027466,
+            "h_max_abs": 0.03835713490843773,
+            "fast_write_count": 72
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 69.34823822975159,
+          "peak_vram_bytes": 33942016,
+          "regime": "zero_shot",
+          "seed": 202
+        },
+        {
+          "arm": "delayed_c2o",
+          "mode": "delayed",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.015,
+          "full_vocab_exact_ci95": [
+            0.00511423779325831,
+            0.04316572879269026
+          ],
+          "strict_2afc_soft": 0.485,
+          "strict_2afc_bin": 0.49,
+          "strict_2afc_ci95": [
+            0.42156278331213176,
+            0.5588141232154136
+          ],
+          "strict_2afc_margin_mean": 0.01,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0125,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.40625,
+            "swapped": 0.53125,
+            "correction": 0.45,
+            "unrelated_ret": 0.65
+          },
+          "by_recency_2afc": {
+            "recent": 0.475,
+            "earlier": 0.495
+          },
+          "by_distractor_2afc": {
+            "0": 0.47,
+            "4": 0.52,
+            "8": 0.51,
+            "16": 0.44
+          },
+          "mean_h_rms": 0.20146237544715404,
+          "mean_h_max_abs": 0.2477445563673973,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.23889684677124023,
+            "h_max_abs": 0.3107317388057709,
+            "fast_write_count": 72
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 84.90573215484619,
+          "peak_vram_bytes": 33942016,
+          "regime": "zero_shot",
+          "seed": 202
+        },
+        {
+          "arm": "delayed_rec_c2o",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.02,
+          "full_vocab_exact_ci95": [
+            0.0078044264163494685,
+            0.050287086905826436
+          ],
+          "strict_2afc_soft": 0.49,
+          "strict_2afc_bin": 0.485,
+          "strict_2afc_ci95": [
+            0.4166738517187752,
+            0.5538915080725428
+          ],
+          "strict_2afc_margin_mean": -0.03,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0625,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.4875,
+            "swapped": 0.5125,
+            "correction": 0.4,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.48,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.55,
+            "8": 0.42,
+            "16": 0.49
+          },
+          "mean_h_rms": 0.15906655929982663,
+          "mean_h_max_abs": 0.2477445563673973,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.17124812304973602,
+            "h_max_abs": 0.3107317388057709,
+            "fast_write_count": 72
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.30386900901794,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 202
+        },
+        {
+          "arm": "shuffled_pretrace",
+          "mode": "shuffled_pretrace",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.02,
+          "full_vocab_exact_ci95": [
+            0.0078044264163494685,
+            0.050287086905826436
+          ],
+          "strict_2afc_soft": 0.46,
+          "strict_2afc_bin": 0.465,
+          "strict_2afc_ci95": [
+            0.3971856415700402,
+            0.5341335312763685
+          ],
+          "strict_2afc_margin_mean": -0.12,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.075,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.43125,
+            "swapped": 0.50625,
+            "correction": 0.375,
+            "unrelated_ret": 0.475
+          },
+          "by_recency_2afc": {
+            "recent": 0.435,
+            "earlier": 0.485
+          },
+          "by_distractor_2afc": {
+            "0": 0.37,
+            "4": 0.45,
+            "8": 0.55,
+            "16": 0.47
+          },
+          "mean_h_rms": 0.14916893050074578,
+          "mean_h_max_abs": 0.21710136771202088,
+          "budget": {
+            "fast_hebbian_mode": "shuffled_pretrace",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.15449891984462738,
+            "h_max_abs": 0.24907030165195465,
+            "fast_write_count": 72
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.70034885406494,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 202
+        },
+        {
+          "arm": "reset_before_query",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": true,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.52,
+          "strict_2afc_ci95": [
+            0.4510378507281424,
+            0.588208336216767
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.0,
+          "mean_h_max_abs": 0.0,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.0,
+            "h_max_abs": 0.0,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 67.63496255874634,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 202
+        },
+        {
+          "arm": "frozen_random_fast",
+          "mode": "frozen_random",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.505,
+          "strict_2afc_ci95": [
+            0.43627000033527485,
+            0.5735415464009526
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.48125,
+            "swapped": 0.49375,
+            "correction": 0.475,
+            "unrelated_ret": 0.625
+          },
+          "by_recency_2afc": {
+            "recent": 0.475,
+            "earlier": 0.525
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.48,
+            "8": 0.52,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.15000000596046448,
+          "mean_h_max_abs": 0.6349843740463257,
+          "budget": {
+            "fast_hebbian_mode": "frozen_random",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.15000000596046448,
+            "h_max_abs": 0.6349843740463257,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.84668779373169,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 202
+        },
+        {
+          "arm": "delayed_rec_c2o_igen",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_and_gen",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.02,
+          "full_vocab_exact_ci95": [
+            0.0078044264163494685,
+            0.050287086905826436
+          ],
+          "strict_2afc_soft": 0.49,
+          "strict_2afc_bin": 0.485,
+          "strict_2afc_ci95": [
+            0.4166738517187752,
+            0.5538915080725428
+          ],
+          "strict_2afc_margin_mean": -0.03,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0625,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.4875,
+            "swapped": 0.5125,
+            "correction": 0.4,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.48,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.55,
+            "8": 0.42,
+            "16": 0.49
+          },
+          "mean_h_rms": 0.15906655929982663,
+          "mean_h_max_abs": 0.2477445563673973,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_and_gen",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.17124812304973602,
+            "h_max_abs": 0.3107317388057709,
+            "fast_write_count": 72
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.87284469604492,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 202
+        },
+        {
+          "arm": "delayed_rec_c2o_fgen",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "frozen_gen",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.02,
+          "full_vocab_exact_ci95": [
+            0.0078044264163494685,
+            0.050287086905826436
+          ],
+          "strict_2afc_soft": 0.49,
+          "strict_2afc_bin": 0.485,
+          "strict_2afc_ci95": [
+            0.4166738517187752,
+            0.5538915080725428
+          ],
+          "strict_2afc_margin_mean": -0.03,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0625,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.4875,
+            "swapped": 0.5125,
+            "correction": 0.4,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.48,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.55,
+            "8": 0.42,
+            "16": 0.49
+          },
+          "mean_h_rms": 0.15906655929982663,
+          "mean_h_max_abs": 0.2477445563673973,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "frozen_gen",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.17124812304973602,
+            "h_max_abs": 0.3107317388057709,
+            "fast_write_count": 72
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.38311219215393,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 202
+        },
+        {
+          "arm": "no_fast_memory",
+          "mode": "off",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.51,
+          "strict_2afc_ci95": [
+            0.44118587678458643,
+            0.5784372166878682
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.0,
+          "mean_h_max_abs": 0.0,
+          "budget": {
+            "fast_hebbian_mode": "off",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.0,
+            "h_max_abs": 0.0,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 66.9048981666565,
+          "peak_vram_bytes": 33417728,
+          "regime": "zero_shot",
+          "seed": 203
+        },
+        {
+          "arm": "synchronous_c2o",
+          "mode": "synchronous",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.4975,
+          "strict_2afc_bin": 0.505,
+          "strict_2afc_ci95": [
+            0.43627000033527485,
+            0.5735415464009526
+          ],
+          "strict_2afc_margin_mean": -0.005,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.49375,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.495,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.49,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.02902537356130779,
+          "mean_h_max_abs": 0.033234344143420455,
+          "budget": {
+            "fast_hebbian_mode": "synchronous",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.033377740532159805,
+            "h_max_abs": 0.03826785087585449,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 67.63901233673096,
+          "peak_vram_bytes": 33942016,
+          "regime": "zero_shot",
+          "seed": 203
+        },
+        {
+          "arm": "delayed_c2o",
+          "mode": "delayed",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.005,
+          "full_vocab_exact_ci95": [
+            0.0008831687156009814,
+            0.02777370439789293
+          ],
+          "strict_2afc_soft": 0.495,
+          "strict_2afc_bin": 0.5,
+          "strict_2afc_ci95": [
+            0.43136085960389187,
+            0.5686391403961082
+          ],
+          "strict_2afc_margin_mean": -0.05,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0125,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.51875,
+            "swapped": 0.4625,
+            "correction": 0.6,
+            "unrelated_ret": 0.425
+          },
+          "by_recency_2afc": {
+            "recent": 0.54,
+            "earlier": 0.45
+          },
+          "by_distractor_2afc": {
+            "0": 0.48,
+            "4": 0.52,
+            "8": 0.44,
+            "16": 0.54
+          },
+          "mean_h_rms": 0.20096430458128453,
+          "mean_h_max_abs": 0.2477892082929611,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.23797225952148438,
+            "h_max_abs": 0.3096180260181427,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.73059582710266,
+          "peak_vram_bytes": 33942016,
+          "regime": "zero_shot",
+          "seed": 203
+        },
+        {
+          "arm": "delayed_rec_c2o",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.005,
+          "full_vocab_exact_ci95": [
+            0.0008831687156009814,
+            0.02777370439789293
+          ],
+          "strict_2afc_soft": 0.5425,
+          "strict_2afc_bin": 0.55,
+          "strict_2afc_ci95": [
+            0.48075615138475697,
+            0.6173593159775166
+          ],
+          "strict_2afc_margin_mean": 0.115,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0875,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5125,
+            "swapped": 0.54375,
+            "correction": 0.625,
+            "unrelated_ret": 0.575
+          },
+          "by_recency_2afc": {
+            "recent": 0.535,
+            "earlier": 0.55
+          },
+          "by_distractor_2afc": {
+            "0": 0.53,
+            "4": 0.51,
+            "8": 0.55,
+            "16": 0.58
+          },
+          "mean_h_rms": 0.15697206422686577,
+          "mean_h_max_abs": 0.2477892082929611,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.1692262440919876,
+            "h_max_abs": 0.3096180260181427,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 86.70017051696777,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 203
+        },
+        {
+          "arm": "shuffled_pretrace",
+          "mode": "shuffled_pretrace",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.04,
+          "full_vocab_exact_ci95": [
+            0.020405632066152302,
+            0.07693206820093294
+          ],
+          "strict_2afc_soft": 0.5375,
+          "strict_2afc_bin": 0.555,
+          "strict_2afc_ci95": [
+            0.4857330241280342,
+            0.6221939899704665
+          ],
+          "strict_2afc_margin_mean": 0.095,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.125,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.575,
+            "swapped": 0.54375,
+            "correction": 0.4,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.53,
+            "earlier": 0.545
+          },
+          "by_distractor_2afc": {
+            "0": 0.57,
+            "4": 0.49,
+            "8": 0.47,
+            "16": 0.62
+          },
+          "mean_h_rms": 0.14748600117862223,
+          "mean_h_max_abs": 0.21688927263021468,
+          "budget": {
+            "fast_hebbian_mode": "shuffled_pretrace",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.15328727662563324,
+            "h_max_abs": 0.2503649592399597,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.47183918952942,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 203
+        },
+        {
+          "arm": "reset_before_query",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": true,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.51,
+          "strict_2afc_ci95": [
+            0.44118587678458643,
+            0.5784372166878682
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.0,
+          "mean_h_max_abs": 0.0,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.0,
+            "h_max_abs": 0.0,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 67.52665638923645,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 203
+        },
+        {
+          "arm": "frozen_random_fast",
+          "mode": "frozen_random",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.01,
+          "full_vocab_exact_ci95": [
+            0.0027466581335444384,
+            0.0357217617161768
+          ],
+          "strict_2afc_soft": 0.4975,
+          "strict_2afc_bin": 0.515,
+          "strict_2afc_ci95": [
+            0.4461084919274572,
+            0.5833261482812249
+          ],
+          "strict_2afc_margin_mean": -0.01,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.475,
+            "swapped": 0.5375,
+            "correction": 0.45,
+            "unrelated_ret": 0.475
+          },
+          "by_recency_2afc": {
+            "recent": 0.495,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.47,
+            "4": 0.5,
+            "8": 0.52,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.15000000596046448,
+          "mean_h_max_abs": 0.6369485855102539,
+          "budget": {
+            "fast_hebbian_mode": "frozen_random",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.15000000596046448,
+            "h_max_abs": 0.6369485855102539,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.09947395324707,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 203
+        },
+        {
+          "arm": "delayed_rec_c2o_igen",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_and_gen",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.005,
+          "full_vocab_exact_ci95": [
+            0.0008831687156009814,
+            0.02777370439789293
+          ],
+          "strict_2afc_soft": 0.5425,
+          "strict_2afc_bin": 0.55,
+          "strict_2afc_ci95": [
+            0.48075615138475697,
+            0.6173593159775166
+          ],
+          "strict_2afc_margin_mean": 0.115,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0875,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5125,
+            "swapped": 0.54375,
+            "correction": 0.625,
+            "unrelated_ret": 0.575
+          },
+          "by_recency_2afc": {
+            "recent": 0.535,
+            "earlier": 0.55
+          },
+          "by_distractor_2afc": {
+            "0": 0.53,
+            "4": 0.51,
+            "8": 0.55,
+            "16": 0.58
+          },
+          "mean_h_rms": 0.15697206422686577,
+          "mean_h_max_abs": 0.2477892082929611,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_and_gen",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.1692262440919876,
+            "h_max_abs": 0.3096180260181427,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.74929594993591,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 203
+        },
+        {
+          "arm": "delayed_rec_c2o_fgen",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "frozen_gen",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.005,
+          "full_vocab_exact_ci95": [
+            0.0008831687156009814,
+            0.02777370439789293
+          ],
+          "strict_2afc_soft": 0.5425,
+          "strict_2afc_bin": 0.55,
+          "strict_2afc_ci95": [
+            0.48075615138475697,
+            0.6173593159775166
+          ],
+          "strict_2afc_margin_mean": 0.115,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0875,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5125,
+            "swapped": 0.54375,
+            "correction": 0.625,
+            "unrelated_ret": 0.575
+          },
+          "by_recency_2afc": {
+            "recent": 0.535,
+            "earlier": 0.55
+          },
+          "by_distractor_2afc": {
+            "0": 0.53,
+            "4": 0.51,
+            "8": 0.55,
+            "16": 0.58
+          },
+          "mean_h_rms": 0.15697206422686577,
+          "mean_h_max_abs": 0.2477892082929611,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "frozen_gen",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.1692262440919876,
+            "h_max_abs": 0.3096180260181427,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.90481901168823,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 203
+        },
+        {
+          "arm": "no_fast_memory",
+          "mode": "off",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.585,
+          "strict_2afc_ci95": [
+            0.5157391490134403,
+            0.6510571455024242
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.0,
+          "mean_h_max_abs": 0.0,
+          "budget": {
+            "fast_hebbian_mode": "off",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.0,
+            "h_max_abs": 0.0,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 67.35955476760864,
+          "peak_vram_bytes": 33417728,
+          "regime": "zero_shot",
+          "seed": 204
+        },
+        {
+          "arm": "synchronous_c2o",
+          "mode": "synchronous",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.585,
+          "strict_2afc_ci95": [
+            0.5157391490134403,
+            0.6510571455024242
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.02937390080653131,
+          "mean_h_max_abs": 0.033268923703581095,
+          "budget": {
+            "fast_hebbian_mode": "synchronous",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.03389453887939453,
+            "h_max_abs": 0.03835713490843773,
+            "fast_write_count": 72
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 67.49614405632019,
+          "peak_vram_bytes": 33942016,
+          "regime": "zero_shot",
+          "seed": 204
+        },
+        {
+          "arm": "delayed_c2o",
+          "mode": "delayed",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.005,
+          "full_vocab_exact_ci95": [
+            0.0008831687156009814,
+            0.02777370439789293
+          ],
+          "strict_2afc_soft": 0.465,
+          "strict_2afc_bin": 0.515,
+          "strict_2afc_ci95": [
+            0.4461084919274572,
+            0.5833261482812249
+          ],
+          "strict_2afc_margin_mean": -0.095,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.50625,
+            "swapped": 0.44375,
+            "correction": 0.375,
+            "unrelated_ret": 0.475
+          },
+          "by_recency_2afc": {
+            "recent": 0.44,
+            "earlier": 0.49
+          },
+          "by_distractor_2afc": {
+            "0": 0.47,
+            "4": 0.46,
+            "8": 0.51,
+            "16": 0.42
+          },
+          "mean_h_rms": 0.20534040078520774,
+          "mean_h_max_abs": 0.24820047095417977,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.24559688568115234,
+            "h_max_abs": 0.3107317388057709,
+            "fast_write_count": 72
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.9110586643219,
+          "peak_vram_bytes": 33942016,
+          "regime": "zero_shot",
+          "seed": 204
+        },
+        {
+          "arm": "delayed_rec_c2o",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.005,
+          "full_vocab_exact_ci95": [
+            0.0008831687156009814,
+            0.02777370439789293
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.52,
+          "strict_2afc_ci95": [
+            0.4510378507281424,
+            0.588208336216767
+          ],
+          "strict_2afc_margin_mean": 0.01,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.1125,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.51875,
+            "swapped": 0.5125,
+            "correction": 0.5,
+            "unrelated_ret": 0.375
+          },
+          "by_recency_2afc": {
+            "recent": 0.535,
+            "earlier": 0.465
+          },
+          "by_distractor_2afc": {
+            "0": 0.42,
+            "4": 0.53,
+            "8": 0.54,
+            "16": 0.51
+          },
+          "mean_h_rms": 0.16275616623461248,
+          "mean_h_max_abs": 0.24820047095417977,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.17668871581554413,
+            "h_max_abs": 0.3107317388057709,
+            "fast_write_count": 72
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 81.15321612358093,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 204
+        },
+        {
+          "arm": "shuffled_pretrace",
+          "mode": "shuffled_pretrace",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.01,
+          "full_vocab_exact_ci95": [
+            0.0027466581335444384,
+            0.0357217617161768
+          ],
+          "strict_2afc_soft": 0.5175,
+          "strict_2afc_bin": 0.545,
+          "strict_2afc_ci95": [
+            0.47578611372488105,
+            0.6125178069011651
+          ],
+          "strict_2afc_margin_mean": 0.11,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.1125,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.525,
+            "swapped": 0.53125,
+            "correction": 0.5,
+            "unrelated_ret": 0.45
+          },
+          "by_recency_2afc": {
+            "recent": 0.51,
+            "earlier": 0.525
+          },
+          "by_distractor_2afc": {
+            "0": 0.52,
+            "4": 0.48,
+            "8": 0.55,
+            "16": 0.52
+          },
+          "mean_h_rms": 0.15213779889047147,
+          "mean_h_max_abs": 0.220446420609951,
+          "budget": {
+            "fast_hebbian_mode": "shuffled_pretrace",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.15840335190296173,
+            "h_max_abs": 0.2591974139213562,
+            "fast_write_count": 72
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 85.81603837013245,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 204
+        },
+        {
+          "arm": "reset_before_query",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": true,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.585,
+          "strict_2afc_ci95": [
+            0.5157391490134403,
+            0.6510571455024242
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.0,
+          "mean_h_max_abs": 0.0,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.0,
+            "h_max_abs": 0.0,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 68.57406783103943,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 204
+        },
+        {
+          "arm": "frozen_random_fast",
+          "mode": "frozen_random",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5025,
+          "strict_2afc_bin": 0.575,
+          "strict_2afc_ci95": [
+            0.5057093264785485,
+            0.6414638745648614
+          ],
+          "strict_2afc_margin_mean": 0.005,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.53125,
+            "swapped": 0.48125,
+            "correction": 0.5,
+            "unrelated_ret": 0.475
+          },
+          "by_recency_2afc": {
+            "recent": 0.505,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.52,
+            "4": 0.5,
+            "8": 0.49,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.15000002086162567,
+          "mean_h_max_abs": 0.611050009727478,
+          "budget": {
+            "fast_hebbian_mode": "frozen_random",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.15000002086162567,
+            "h_max_abs": 0.611050009727478,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.87185573577881,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 204
+        },
+        {
+          "arm": "delayed_rec_c2o_igen",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_and_gen",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.005,
+          "full_vocab_exact_ci95": [
+            0.0008831687156009814,
+            0.02777370439789293
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.52,
+          "strict_2afc_ci95": [
+            0.4510378507281424,
+            0.588208336216767
+          ],
+          "strict_2afc_margin_mean": 0.01,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.1125,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.51875,
+            "swapped": 0.5125,
+            "correction": 0.5,
+            "unrelated_ret": 0.375
+          },
+          "by_recency_2afc": {
+            "recent": 0.535,
+            "earlier": 0.465
+          },
+          "by_distractor_2afc": {
+            "0": 0.42,
+            "4": 0.53,
+            "8": 0.54,
+            "16": 0.51
+          },
+          "mean_h_rms": 0.16275616623461248,
+          "mean_h_max_abs": 0.24820047095417977,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_and_gen",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.17668871581554413,
+            "h_max_abs": 0.3107317388057709,
+            "fast_write_count": 72
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.96428966522217,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 204
+        },
+        {
+          "arm": "delayed_rec_c2o_fgen",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "frozen_gen",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.005,
+          "full_vocab_exact_ci95": [
+            0.0008831687156009814,
+            0.02777370439789293
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.52,
+          "strict_2afc_ci95": [
+            0.4510378507281424,
+            0.588208336216767
+          ],
+          "strict_2afc_margin_mean": 0.01,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.1125,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.51875,
+            "swapped": 0.5125,
+            "correction": 0.5,
+            "unrelated_ret": 0.375
+          },
+          "by_recency_2afc": {
+            "recent": 0.535,
+            "earlier": 0.465
+          },
+          "by_distractor_2afc": {
+            "0": 0.42,
+            "4": 0.53,
+            "8": 0.54,
+            "16": 0.51
+          },
+          "mean_h_rms": 0.16275616623461248,
+          "mean_h_max_abs": 0.24820047095417977,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "frozen_gen",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.17668871581554413,
+            "h_max_abs": 0.3107317388057709,
+            "fast_write_count": 72
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 80.99478030204773,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 204
+        },
+        {
+          "arm": "no_fast_memory",
+          "mode": "off",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.51,
+          "strict_2afc_ci95": [
+            0.44118587678458643,
+            0.5784372166878682
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.0,
+          "mean_h_max_abs": 0.0,
+          "budget": {
+            "fast_hebbian_mode": "off",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.0,
+            "h_max_abs": 0.0,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 67.2668023109436,
+          "peak_vram_bytes": 33417728,
+          "regime": "zero_shot",
+          "seed": 205
+        },
+        {
+          "arm": "synchronous_c2o",
+          "mode": "synchronous",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.51,
+          "strict_2afc_ci95": [
+            0.44118587678458643,
+            0.5784372166878682
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.029031115816906095,
+          "mean_h_max_abs": 0.03324070891365409,
+          "budget": {
+            "fast_hebbian_mode": "synchronous",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.03345012664794922,
+            "h_max_abs": 0.03826785087585449,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 67.68446207046509,
+          "peak_vram_bytes": 33942016,
+          "regime": "zero_shot",
+          "seed": 205
+        },
+        {
+          "arm": "delayed_c2o",
+          "mode": "delayed",
+          "scope": "c2o_only",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.01,
+          "full_vocab_exact_ci95": [
+            0.0027466581335444384,
+            0.0357217617161768
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.515,
+          "strict_2afc_ci95": [
+            0.4461084919274572,
+            0.5833261482812249
+          ],
+          "strict_2afc_margin_mean": 0.01,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0125,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.48125,
+            "swapped": 0.525,
+            "correction": 0.55,
+            "unrelated_ret": 0.425
+          },
+          "by_recency_2afc": {
+            "recent": 0.48,
+            "earlier": 0.52
+          },
+          "by_distractor_2afc": {
+            "0": 0.54,
+            "4": 0.48,
+            "8": 0.54,
+            "16": 0.44
+          },
+          "mean_h_rms": 0.202088608071208,
+          "mean_h_max_abs": 0.2477969405055046,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "c2o_only",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 24240,
+            "fast_h_bytes": 96960,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 581760,
+            "extra_vram_bytes": 711488,
+            "h_rms": 0.24035486578941345,
+            "h_max_abs": 0.3096180260181427,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 79.67554259300232,
+          "peak_vram_bytes": 33942016,
+          "regime": "zero_shot",
+          "seed": 205
+        },
+        {
+          "arm": "delayed_rec_c2o",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5025,
+          "strict_2afc_bin": 0.51,
+          "strict_2afc_ci95": [
+            0.44118587678458643,
+            0.5784372166878682
+          ],
+          "strict_2afc_margin_mean": 0.045,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.075,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.53125,
+            "correction": 0.425,
+            "unrelated_ret": 0.475
+          },
+          "by_recency_2afc": {
+            "recent": 0.515,
+            "earlier": 0.49
+          },
+          "by_distractor_2afc": {
+            "0": 0.45,
+            "4": 0.54,
+            "8": 0.49,
+            "16": 0.53
+          },
+          "mean_h_rms": 0.15912992194294928,
+          "mean_h_max_abs": 0.2477969405055046,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.17233598232269287,
+            "h_max_abs": 0.3096180260181427,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 79.55363774299622,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 205
+        },
+        {
+          "arm": "shuffled_pretrace",
+          "mode": "shuffled_pretrace",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.005,
+          "full_vocab_exact_ci95": [
+            0.0008831687156009814,
+            0.02777370439789293
+          ],
+          "strict_2afc_soft": 0.5125,
+          "strict_2afc_bin": 0.535,
+          "strict_2afc_ci95": [
+            0.4658664687236316,
+            0.6028143584299599
+          ],
+          "strict_2afc_margin_mean": 0.025,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0625,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5125,
+            "swapped": 0.46875,
+            "correction": 0.525,
+            "unrelated_ret": 0.675
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.525
+          },
+          "by_distractor_2afc": {
+            "0": 0.53,
+            "4": 0.53,
+            "8": 0.55,
+            "16": 0.44
+          },
+          "mean_h_rms": 0.14919227808713914,
+          "mean_h_max_abs": 0.2174396213144064,
+          "budget": {
+            "fast_hebbian_mode": "shuffled_pretrace",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.15539643168449402,
+            "h_max_abs": 0.2499338984489441,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 79.61815142631531,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 205
+        },
+        {
+          "arm": "reset_before_query",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": true,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5,
+          "strict_2afc_bin": 0.51,
+          "strict_2afc_ci95": [
+            0.44118587678458643,
+            0.5784372166878682
+          ],
+          "strict_2afc_margin_mean": 0.0,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.5,
+            "correction": 0.5,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.5,
+            "earlier": 0.5
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.5,
+            "8": 0.5,
+            "16": 0.5
+          },
+          "mean_h_rms": 0.0,
+          "mean_h_max_abs": 0.0,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.0,
+            "h_max_abs": 0.0,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 69.03166222572327,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 205
+        },
+        {
+          "arm": "frozen_random_fast",
+          "mode": "frozen_random",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_only",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.01,
+          "full_vocab_exact_ci95": [
+            0.0027466581335444384,
+            0.0357217617161768
+          ],
+          "strict_2afc_soft": 0.5025,
+          "strict_2afc_bin": 0.525,
+          "strict_2afc_ci95": [
+            0.4559739601468475,
+            0.5930837735342891
+          ],
+          "strict_2afc_margin_mean": 0.005,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.0125,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.50625,
+            "swapped": 0.50625,
+            "correction": 0.475,
+            "unrelated_ret": 0.5
+          },
+          "by_recency_2afc": {
+            "recent": 0.495,
+            "earlier": 0.51
+          },
+          "by_distractor_2afc": {
+            "0": 0.5,
+            "4": 0.53,
+            "8": 0.51,
+            "16": 0.47
+          },
+          "mean_h_rms": 0.15000000596046448,
+          "mean_h_max_abs": 0.6258663535118103,
+          "budget": {
+            "fast_hebbian_mode": "frozen_random",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_only",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.15000000596046448,
+            "h_max_abs": 0.6258663535118103,
+            "fast_write_count": 0
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 83.65171837806702,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 205
+        },
+        {
+          "arm": "delayed_rec_c2o_igen",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "input_and_gen",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5025,
+          "strict_2afc_bin": 0.51,
+          "strict_2afc_ci95": [
+            0.44118587678458643,
+            0.5784372166878682
+          ],
+          "strict_2afc_margin_mean": 0.045,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.075,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.53125,
+            "correction": 0.425,
+            "unrelated_ret": 0.475
+          },
+          "by_recency_2afc": {
+            "recent": 0.515,
+            "earlier": 0.49
+          },
+          "by_distractor_2afc": {
+            "0": 0.45,
+            "4": 0.54,
+            "8": 0.49,
+            "16": 0.53
+          },
+          "mean_h_rms": 0.15912992194294928,
+          "mean_h_max_abs": 0.2477969405055046,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "input_and_gen",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.17233598232269287,
+            "h_max_abs": 0.3096180260181427,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 79.45464372634888,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 205
+        },
+        {
+          "arm": "delayed_rec_c2o_fgen",
+          "mode": "delayed",
+          "scope": "ctx_rec_plus_c2o",
+          "write_phase": "frozen_gen",
+          "reset_before_query": false,
+          "n_scenarios": 200,
+          "full_vocab_exact_fc": 0.0,
+          "full_vocab_exact_ci95": [
+            1.734723475976807e-18,
+            0.018845326377266575
+          ],
+          "strict_2afc_soft": 0.5025,
+          "strict_2afc_bin": 0.51,
+          "strict_2afc_ci95": [
+            0.44118587678458643,
+            0.5784372166878682
+          ],
+          "strict_2afc_margin_mean": 0.045,
+          "full_attr_gen_exact": 0.0,
+          "counterfactual_flip_rate": 0.075,
+          "cf_pairs_total": 80,
+          "by_kind_2afc": {
+            "standard": 0.5,
+            "swapped": 0.53125,
+            "correction": 0.425,
+            "unrelated_ret": 0.475
+          },
+          "by_recency_2afc": {
+            "recent": 0.515,
+            "earlier": 0.49
+          },
+          "by_distractor_2afc": {
+            "0": 0.45,
+            "4": 0.54,
+            "8": 0.49,
+            "16": 0.53
+          },
+          "mean_h_rms": 0.15912992194294928,
+          "mean_h_max_abs": 0.2477969405055046,
+          "budget": {
+            "fast_hebbian_mode": "delayed",
+            "fast_hebbian_scope": "ctx_rec_plus_c2o",
+            "fast_write_phase": "frozen_gen",
+            "n_base_synapses": 131072,
+            "n_c2o_synapses": 24240,
+            "n_ctx_rec_synapses": 18232,
+            "n_fast_synapses": 42472,
+            "fast_h_bytes": 169888,
+            "z_fast_pre_bytes": 16384,
+            "r_bar_fast_bytes": 16384,
+            "index_bytes": 1019328,
+            "extra_vram_bytes": 1221984,
+            "h_rms": 0.17233598232269287,
+            "h_max_abs": 0.3096180260181427,
+            "fast_write_count": 71
+          },
+          "w_long_drift_l2": 0.0,
+          "elapsed_sec": 79.806640625,
+          "peak_vram_bytes": 34728960,
+          "regime": "zero_shot",
+          "seed": 205
+        }
+      ]
+    }
+  }
+}
