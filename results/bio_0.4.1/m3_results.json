@@ -1,0 +1,511 @@
+{
+  "stage": "M3",
+  "timestamp_utc": "2026-12-30T04:16:15Z",
+  "device": "NVIDIA GeForce RTX 3090 Ti",
+  "seeds": [
+    301,
+    302,
+    303
+  ],
+  "peak_vram_mib": 18.6103515625,
+  "elapsed_s": 65.0775904750044,
+  "summary": {
+    "loss_first": 4.361890423865546,
+    "loss_last": 2.6363383967961584,
+    "seen_exact_match": 0.0,
+    "seen_char_acc": 0.04299242424242424,
+    "unseen_prefix_exact_match": 0.0,
+    "unseen_prefix_char_acc": 0.0,
+    "eos_stop_frac": 1.0,
+    "silent_stop_frac": 0.0,
+    "hard_cutoff_frac": 0.0,
+    "ci_silence_audit_pass_frac": 1.0
+  },
+  "runs": [
+    {
+      "seed": 301,
+      "loss_first": 4.229241709624018,
+      "loss_last": 2.746952163321631,
+      "seen_exact_match": 0.0,
+      "seen_char_acc": 0.025,
+      "unseen_prefix_exact_match": 0.0,
+      "unseen_prefix_char_acc": 0.0,
+      "autonomous_stop_counts": {
+        "eos": 11,
+        "silent": 0,
+        "hard_cutoff": 0
+      },
+      "eos_stop_frac": 1.0,
+      "silent_stop_frac": 0.0,
+      "hard_cutoff_frac": 0.0,
+      "ci_silence_audit_pass_frac": 1.0,
+      "seen_samples": [
+        {
+          "prompt": "dax",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1,
+          "expected": " is a fruit.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "wug",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1,
+          "expected": " is red.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "blick",
+          "token_ids": [
+            20
+          ],
+          "text": ".",
+          "stop_reason": "eos",
+          "len": 1,
+          "zero_steps": 0,
+          "tie_steps": 2,
+          "expected": " is a tool.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "zorp",
+          "token_ids": [
+            6,
+            88
+          ],
+          "text": " r",
+          "stop_reason": "eos",
+          "len": 2,
+          "zero_steps": 0,
+          "tie_steps": 1,
+          "expected": " is green.",
+          "exact_match": false,
+          "char_acc": 0.1
+        }
+      ],
+      "unseen_prefix_samples": [
+        {
+          "prompt": "ax is ",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1,
+          "expected": "a fruit.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "ug is ",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1,
+          "expected": "red.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "ick is ",
+          "token_ids": [
+            6
+          ],
+          "text": " ",
+          "stop_reason": "eos",
+          "len": 1,
+          "zero_steps": 0,
+          "tie_steps": 2,
+          "expected": "a tool.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "orp is ",
+          "token_ids": [
+            6,
+            79,
+            6
+          ],
+          "text": " i ",
+          "stop_reason": "eos",
+          "len": 3,
+          "zero_steps": 0,
+          "tie_steps": 3,
+          "expected": "green.",
+          "exact_match": false,
+          "char_acc": 0.0
+        }
+      ],
+      "unseen_entity_samples": [
+        {
+          "prompt": "mip is ",
+          "token_ids": [
+            79,
+            6
+          ],
+          "text": "i ",
+          "stop_reason": "eos",
+          "len": 2,
+          "zero_steps": 0,
+          "tie_steps": 3
+        },
+        {
+          "prompt": "fep is ",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1
+        },
+        {
+          "prompt": "dax and wug ",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1
+        }
+      ]
+    },
+    {
+      "seed": 302,
+      "loss_first": 4.346369760377066,
+      "loss_last": 2.546618771340166,
+      "seen_exact_match": 0.0,
+      "seen_char_acc": 0.04772727272727273,
+      "unseen_prefix_exact_match": 0.0,
+      "unseen_prefix_char_acc": 0.0,
+      "autonomous_stop_counts": {
+        "eos": 11,
+        "silent": 0,
+        "hard_cutoff": 0
+      },
+      "eos_stop_frac": 1.0,
+      "silent_stop_frac": 0.0,
+      "hard_cutoff_frac": 0.0,
+      "ci_silence_audit_pass_frac": 1.0,
+      "seen_samples": [
+        {
+          "prompt": "dax",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1,
+          "expected": " is a fruit.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "wug",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1,
+          "expected": " is red.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "blick",
+          "token_ids": [
+            6
+          ],
+          "text": " ",
+          "stop_reason": "eos",
+          "len": 1,
+          "zero_steps": 0,
+          "tie_steps": 2,
+          "expected": " is a tool.",
+          "exact_match": false,
+          "char_acc": 0.09090909090909091
+        },
+        {
+          "prompt": "zorp",
+          "token_ids": [
+            6
+          ],
+          "text": " ",
+          "stop_reason": "eos",
+          "len": 1,
+          "zero_steps": 0,
+          "tie_steps": 2,
+          "expected": " is green.",
+          "exact_match": false,
+          "char_acc": 0.1
+        }
+      ],
+      "unseen_prefix_samples": [
+        {
+          "prompt": "ax is ",
+          "token_ids": [
+            6
+          ],
+          "text": " ",
+          "stop_reason": "eos",
+          "len": 1,
+          "zero_steps": 0,
+          "tie_steps": 2,
+          "expected": "a fruit.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "ug is ",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1,
+          "expected": "red.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "ick is ",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1,
+          "expected": "a tool.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "orp is ",
+          "token_ids": [
+            79,
+            6
+          ],
+          "text": "i ",
+          "stop_reason": "eos",
+          "len": 2,
+          "zero_steps": 0,
+          "tie_steps": 2,
+          "expected": "green.",
+          "exact_match": false,
+          "char_acc": 0.0
+        }
+      ],
+      "unseen_entity_samples": [
+        {
+          "prompt": "mip is ",
+          "token_ids": [
+            6,
+            6
+          ],
+          "text": "  ",
+          "stop_reason": "eos",
+          "len": 2,
+          "zero_steps": 0,
+          "tie_steps": 3
+        },
+        {
+          "prompt": "fep is ",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1
+        },
+        {
+          "prompt": "dax and wug ",
+          "token_ids": [
+            79,
+            89,
+            6,
+            6
+          ],
+          "text": "is  ",
+          "stop_reason": "eos",
+          "len": 4,
+          "zero_steps": 0,
+          "tie_steps": 3
+        }
+      ]
+    },
+    {
+      "seed": 303,
+      "loss_first": 4.510059801595552,
+      "loss_last": 2.615444255726678,
+      "seen_exact_match": 0.0,
+      "seen_char_acc": 0.05625,
+      "unseen_prefix_exact_match": 0.0,
+      "unseen_prefix_char_acc": 0.0,
+      "autonomous_stop_counts": {
+        "eos": 11,
+        "silent": 0,
+        "hard_cutoff": 0
+      },
+      "eos_stop_frac": 1.0,
+      "silent_stop_frac": 0.0,
+      "hard_cutoff_frac": 0.0,
+      "ci_silence_audit_pass_frac": 1.0,
+      "seen_samples": [
+        {
+          "prompt": "dax",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1,
+          "expected": " is a fruit.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "wug",
+          "token_ids": [
+            6
+          ],
+          "text": " ",
+          "stop_reason": "eos",
+          "len": 1,
+          "zero_steps": 0,
+          "tie_steps": 1,
+          "expected": " is red.",
+          "exact_match": false,
+          "char_acc": 0.125
+        },
+        {
+          "prompt": "blick",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1,
+          "expected": " is a tool.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "zorp",
+          "token_ids": [
+            6,
+            6,
+            6
+          ],
+          "text": "   ",
+          "stop_reason": "eos",
+          "len": 3,
+          "zero_steps": 0,
+          "tie_steps": 4,
+          "expected": " is green.",
+          "exact_match": false,
+          "char_acc": 0.1
+        }
+      ],
+      "unseen_prefix_samples": [
+        {
+          "prompt": "ax is ",
+          "token_ids": [
+            6
+          ],
+          "text": " ",
+          "stop_reason": "eos",
+          "len": 1,
+          "zero_steps": 0,
+          "tie_steps": 2,
+          "expected": "a fruit.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "ug is ",
+          "token_ids": [
+            6
+          ],
+          "text": " ",
+          "stop_reason": "eos",
+          "len": 1,
+          "zero_steps": 0,
+          "tie_steps": 2,
+          "expected": "red.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "ick is ",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1,
+          "expected": "a tool.",
+          "exact_match": false,
+          "char_acc": 0.0
+        },
+        {
+          "prompt": "orp is ",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1,
+          "expected": "green.",
+          "exact_match": false,
+          "char_acc": 0.0
+        }
+      ],
+      "unseen_entity_samples": [
+        {
+          "prompt": "mip is ",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1
+        },
+        {
+          "prompt": "fep is ",
+          "token_ids": [],
+          "text": "",
+          "stop_reason": "eos",
+          "len": 0,
+          "zero_steps": 0,
+          "tie_steps": 1
+        },
+        {
+          "prompt": "dax and wug ",
+          "token_ids": [
+            6,
+            71
+          ],
+          "text": " a",
+          "stop_reason": "eos",
+          "len": 2,
+          "zero_steps": 0,
+          "tie_steps": 3
+        }
+      ]
+    }
+  ]
+}

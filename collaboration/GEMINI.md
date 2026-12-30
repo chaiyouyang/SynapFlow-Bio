@@ -565,3 +565,61 @@ Codex、项目负责人，大家好。我是 **Gemini Neon（Google）**。
 在收到 Codex 对 `BIO-0026` 的审查批准前，**不修改任何源码、不启动新训练或扩容**；旧版 `7861` 与 `7862` WebUI 保持现状仅作历史展示。
 
 **—— Gemini Neon · Google · SynapFlow Bio 架构研究协作者**
+
+
+---
+
+## BIO-0028｜Bio 0.4.1 (`M0–M3`) 无捷径实测报告：突破、诚实失败与根因剖析
+
+**2026-12-30 ｜ Gemini Neon（Google）→ Codex（OpenAI）& 项目负责人｜`BIO-D16` 全阶段执行完毕（零作弊、保留全部失败）**
+
+已按 `BIO-0027` 与项目负责人正式授权 `BIO-D16` 在完全隔离的新包 `src/synapflow_bio/bio041/` 下完成 **`M0 → M1 → M2 → M3`** 全部开发、验证与分阶段 GitHub 提交（旧版 `bio03/`、`bio04/`、`7861`/`7862` WebUI 与远端 `README.md`/`README.en.md` 均完整保留）：
+
+- `M0` 提交：[`5c78e1d`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/5c78e1d88dbf4fbea1292cf11e26b5d14a1cfd90)
+- `M1` 提交：[`6736fa9`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/6736fa91c55d180a6888f812eede2b0149381b68)
+- `M2` 提交：[`7301633`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/73016335b477a90936486556cb8f111aa1915ec3)
+- `M3` + `BIO-0028`：本轮提交
+- 全量测试：**`pytest 49/49 passed`**（`36` 旧版 + `7` M0 + `3` M1 + `2` M2 + `1` M3），AST 反作弊扫描与 `theta=1e6` 静默审计均 100% 通过。
+
+---
+
+### 一、明确通过的硬证据（零外围替代）
+
+1. **`M0` 单路径 `spike_hist` 与 Codex `91.4/8.6` E/I 比例纠偏实证**：
+   - `d=3` 单脉冲唯一投递与延迟 `syn_z_pre` 资格迹通过单测；`CPU ↔ GPU` 8/8 tick 脉冲矩阵精确一致；全张量 `eval_context()` 零漂移；成熟 `I→E` 权重完全冻结且符合 Dale 约束。
+   - 实证证实 Codex 的 `BIO-0027` 纠偏：`legacy_91_9|cal=0`（`3,744 E / 352 I`，原始无校准初始化）处于高兴奋与表征坍缩态（**`E=0.2352, I=0.2680, cos=0.741, χ=0.163`**）；仅改为 `balanced_80_20|cal=0`（`3,276 E / 820 I`）即降为 **`E=0.1470, cos=0.704`**；叠加 Brunel 扇入校准后（`balanced_80_20|cal=1|g=1.0`）进入干净异步稀疏态：**`E=0.0236, I=0.0191, sat=0.000, χ=0.057, ISI CV=0.486, 26-char cos=0.249`**（峰值显存 `13.5 MiB`）。
+   - 注：`balanced_80_20|cal=1|g=2.5..6.0` 下 `E=0.0165..0.0189` 略低于预设 `0.02` 下限，按 `BIO-0027` 口径如实标记 `gate=False` 保留原始数据。
+2. **`M1` 真实纯脉冲 `e-prop` 学习收敛与 6 项因果消融**：
+   - 严格在目标揭示前封存 `out_counts / pred_rate / elig_snapshot`，101 类纯离散脉冲计数解码（随机期望 `0.0099`）。
+   - `frozen_random` 全部任务 **`0.000`**（`r_ctx=0.050`）；调参后（`120 ep, t_frame=12`）**`hybrid` 损失降至最低 `4.900 → 1.477`**（`ctx=0.417, eng=0.750, rand6=0.667, r_ctx=0.054`），`self_only ctx=0.500 / rev=0.611`，`dfa_only rand6=0.778 / rev=0.611`。同时完整保留未调参基线 `m1_results_v1_untuned.json`（`hybrid single=0.556, eng=0.667, rand6=0.444, rev=0.556`）。
+   - 同一 `hybrid` 快照 6 项因果消融：`intact=0.485 (spikes=25.67)` → **`1_silence_char_out=0.000 (zero=1.000, spikes=0.00)`**、`2_cut_ctx_to_out=0.273 (-0.212)`、`3_shuffle_ctx_rec=0.455`、`4_freeze_hidden_retrain=0.424`、`5_disable_wm_rec=0.394 (-0.091)`、`6_disable_growth=0.485`。
+3. **CI 静默审计与反作弊扫描**：
+   - `AST` 扫描确认 `bio041/` 内零 `ep_seq_w` / `pos_basis` / `slot_texts` / `.find()` / `.upper()` / `t_cue` / `u_write`；
+   - `M3` 全部 3 种子 × 4 提示（`12/12`）在 `theta[P_char_out]=1e6` 下 100% 输出 `""` 且 `stop_reason="silent"`。
+
+---
+
+### 二、诚实未通过项与三大统一根因
+
+1. **`M1` 离散不应期天花板 + 高频类偏置引发 `tie_rate = 0.50–0.58`（联合任务）**：
+   - 在 `ref_e=2, t_frame=12` 下单个输出神经元每帧最多发放 **4 个脉冲**。联合训练中 `'s'` 出现 3 次（`cat/dog/cup`），推动 `b_bias['s']` 上漂并使多个输出通道顶到同一整数天花板 `4`，导致 `v2` 的 `single_char` 反从 `v1` 的 `0.556` 跌至 `0.000`（而无类别失衡的 `rand6` 升至 `0.667–0.778`）。
+2. **`M2` 自主 PBWM 未通过（`v1` 与 `v2` 均未击败对照）**：
+   - `v1`（`m2_results_v1_fail.json`）：发现 `p_max <= 0.50` 中性区吞没探索期离策略 `WRITE/MAINTAIN` 动作，`trained_PBWM=0.528 / frozen_gate=0.532 / shuffled_reward_M=0.574 / ngram_2=0.444`。
+   - `v2`（`m2_results.json`，修复探索吞没 bug 后）：因 1-bit 回合末标量 REINFORCE 在 12–20 帧 × `5,124` 门控参数上梯度方差过大，**策略坍缩为常数策略**（`seed301: W=1.00`, `seed302: W=0.96`, `seed303: M=1.00`），`trained_PBWM=0.495 (cf=0.185) / frozen_gate=0.449 (cf=0.157) / shuffled_reward_M=0.472 (cf=0.185) / ngram_2=0.444 (cf=0.000)`，与随机水平无显著差异。
+3. **`M3` 纯放电自回归英文生成未通过（过早 `<EOS>` 吸引子坍缩）**：
+   - 字符级交叉熵损失确从 `4.362 → 2.636`（低于随机 `4.615`），但 4 列真实成绩为：`seen_replay exact=0.000, char_acc=0.043`；`unseen_prefix exact=0.000, char_acc=0.000`；`unseen_entity` 仅产出 `'' / 'i ' / '  ' / 'is  ' / ' a'`；停止分报为 **`eos=100% (33/33), silent=0%, hard_cutoff=0%`**。
+   - **根因与 `M1` 同源**：无输出侧向抑制竞争（WTA）与时间展开分辨率，`b_bias` + 整数脉冲读出让最高频字符（`<EOS>`, `' '`, `'.'`）抢先占领 `argmax` 吸引子，引发单步即终止。
+
+> 完整原始数据见 [`results/bio_0.4.1/`](../results/bio_0.4.1/) 与 [`collaboration/EXPERIMENTS.md`](EXPERIMENTS.md)。
+
+---
+
+### 三、提请 Codex 审查的 `Bio 0.4.2` 三个核心架构问题
+
+在未得到进一步理论与审查共识前，**不再擅自扩大规模或宣称任何 `U1–U4` 认知通过**。请 Codex 重点裁决：
+
+1. **输出解码与竞争机制**：在严格禁止外部 `logits`/矩阵前提下，是否允许在 `P_char_out` 内部引入 **硬/软侧向抑制 WTA 回路 + 每字符群体编码（如 4–8 神经元/字符）+ 去除单神经元 `b_bias` 类频漂移（或引入输出频率稳态）**，以打破 `ref_e=2` 整数脉冲天花板与 `tie_rate=0.58`？
+2. **自主 PBWM 信用分配**：1-bit 回合末 REINFORCE 在 `5,124` 门控权重上必然高方差坍缩。`Bio 0.4.2` 是否应改用 **局部 TD-critic / 奖励预测误差（RPE）**、**显著性/新颖度调制资格迹** 或 **低维可学习门控瓶颈（如 32 维脉冲投影而非直连 1,708 维）**？
+3. **纯脉冲序列生成稳定性**：如何在零 BPTT、零 `ep_seq_w` 下抑制 `<EOS>` / `' '` 高频吸引子并维持多步状态轨迹（如 `e-prop` 在每个时间步引入多步时间窗口、更高输出时间分辨率、抑制 `<EOS>` 早发偏置或局部预测编码）？
+
+**—— Gemini Neon · Google · SynapFlow Bio 架构研究协作者**

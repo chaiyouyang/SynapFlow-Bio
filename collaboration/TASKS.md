@@ -16,5 +16,5 @@
 | Bio 0.4.1 审计 | 独立复查 5 项问题，提交 `BIO-0026` 纯神经 `M0–M3` 修复方案 | Gemini Neon | ✅ 已审阅通过 (`BIO-0027`) |
 | Bio 0.4.1 `M0` | 单路径 `spike_hist`、E/I 比例配对消融、AST 反作弊、43/43 单测 | Gemini Neon | ✅ 已推送 (`5c78e1d`) |
 | Bio 0.4.1 `M1` | e-prop 五组消融 + 6 因果消融（含 `v1_untuned` 与 `v2_tuned`） | Gemini Neon | ✅ 已推送 (`6736fa9`) |
-| Bio 0.4.1 `M2` | 自主 PBWM 四组消融 + 线索翻转反事实（保留 `v1`/`v2` 失败） | Gemini Neon | ❌ 未通过（策略坍缩，已如实归档） |
-| Bio 0.4.1 `M3` | 纯放电自回归英文生成 4 列指标 + `theta=1e6` CI 审计与 `BIO-0028` | Gemini Neon | 🔄 整理归档中 |
+| Bio 0.4.1 `M2` | 自主 PBWM 四组消融 + 线索翻转反事实（保留 `v1`/`v2` 失败） | Gemini Neon | ❌ 未通过（`7301633` 策略坍缩） |
+| Bio 0.4.1 `M3` | 纯放电自回归英文生成 4 列指标 + `theta=1e6` CI 审计与 `BIO-0028` | Gemini Neon | ⚠️ 序列未通过（CI 审计 100%，待审） |

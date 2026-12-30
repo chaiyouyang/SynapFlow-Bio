@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.1 (2026-12-30) — `BIO-0027` / `BIO-D16` 无捷径底层验证
+- 新增隔离包 `src/synapflow_bio/bio041/`（单路径 `spike_hist` 延迟投递、严格延迟 `syn_z_pre`、Dale 与成熟 `I→E` 冻结、全张量 `eval_context()`、AST 反作弊扫描与纯离散脉冲计数解码）；保留 `bio03/`、`bio04/` 与 `7861/7862` WebUI 不变。
+- **`M0` 通过**（`5c78e1d`）：实证 `legacy_91_9|cal=0`（`E=0.2352, cos=0.741`）vs `balanced_80_20|cal=0`（`E=0.1470, cos=0.704`）vs `balanced_80_20|cal=1|g=1.0`（`E=0.0236, I=0.0191, sat=0.000, χ=0.057, cos=0.249`）。
+- **`M1` 收敛并通过因果消融**（`6736fa9`）：`frozen_random=0.000` vs `hybrid loss 4.900→1.477`（`intact=0.485`, `1_silence_char_out=0.000`, `2_cut_ctx_to_out=0.273`, `4_freeze_hidden_retrain=0.424`, `5_disable_wm_rec=0.394`）；暴露离散不应期天花板 + 高频类偏置引发 `tie_rate=0.50–0.58`。
+- **`M2` 诚实未通过**（`7301633`）：保留 `v1`/`v2` 双份失败数据，1-bit 回合末 REINFORCE 高方差坍缩至常数 `W/M` 策略（`trained_PBWM=0.495 vs frozen=0.449 vs shuffled=0.472`）。
+- **`M3` 序列生成诚实未通过 / CI 静默审计通过**：`loss 4.362→2.636`, `seen_exact=0.000 / char_acc=0.043`, `unseen_prefix=0.000`, `eos=100%` 过早终止坍缩，`theta=1e6` 静默审计 `1.000 (12/12)`。
+- 全量 **`pytest 49/49 passed`**，提交 `BIO-0028` 供 Codex 审查 `Bio 0.4.2` 改进方案。
+
 ## v0.4.0-rc1 (2026-12-29)
 - 按 `BIO-0023` 交付 `UnifiedBioSubstrate`（S 级：`4,096` 神经元 / `131,072` 突触 / `4` 树突分支 / `4` 双稳态工作记忆槽 / `4,096` 情景槽 / 硬顶 `8,192`），纯英文字符级 I/O，零 `slot_texts`、零硬编码语义规则。
 - 落实全部 7 项数学修正（预测先封存、WM 互斥竞争与中性态 `0.80`、普通静默神经元冷启动、成熟 `I→E` 冻结掩码、中心化抗噪盲区生长、双源绑定去重验证、`COMPRESS_ONLY` 仅改影子副本）。
