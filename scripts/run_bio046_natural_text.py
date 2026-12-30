@@ -180,6 +180,8 @@ def main() -> None:
     parser.add_argument("--t-frame", type=int, default=8)
     parser.add_argument("--bg-drive", type=float, default=0.0)
     parser.add_argument("--region-bg-mode", default="global_zero")
+    parser.add_argument("--eta-readout", type=float, default=0.28)
+    parser.add_argument("--eta-hidden", type=float, default=0.055)
     parser.add_argument("--mode", choices=["t0_t2", "t4_t5"], default="t0_t2")
     parser.add_argument("--out", default=str(OUT_DIR / "natural_text_t0_t2.json"))
     args = parser.parse_args()
@@ -202,7 +204,7 @@ def main() -> None:
         "val_eval_chars": len(val_text),
         "heldout_eval_chars": len(held_text),
         "device": torch.cuda.get_device_name(int(dev.split(":")[1])) if dev.startswith("cuda:") and torch.cuda.is_available() else "cpu",
-        "config": {"seed": args.seed, "t_frame": args.t_frame, "bg_drive": args.bg_drive, "region_bg_mode": args.region_bg_mode, "pre_centered_elig": True},
+        "config": {"seed": args.seed, "t_frame": args.t_frame, "bg_drive": args.bg_drive, "region_bg_mode": args.region_bg_mode, "eta_readout": args.eta_readout, "eta_hidden": args.eta_hidden, "pre_centered_elig": True},
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "stages": {},
     }
@@ -221,6 +223,7 @@ def main() -> None:
         net_cont = SynapGenesis046Substrate(SynapGenesis046Config(
             seed=args.seed, device=dev, t_frame=args.t_frame, bg_drive=args.bg_drive,
             region_bg_mode=args.region_bg_mode, use_pre_centered_elig=True, wm_policy_mode="no_wm",
+            eta_readout=args.eta_readout, eta_hidden=args.eta_hidden,
         ))
         prev_pos = 0
         for name, limit, reset_every in stage_specs:
@@ -235,6 +238,7 @@ def main() -> None:
                 net = SynapGenesis046Substrate(SynapGenesis046Config(
                     seed=args.seed, device=dev, t_frame=args.t_frame, bg_drive=args.bg_drive,
                     region_bg_mode=args.region_bg_mode, use_pre_centered_elig=True, wm_policy_mode="no_wm",
+                    eta_readout=args.eta_readout, eta_hidden=args.eta_hidden,
                 ))
                 print(f"\n=== Natural Text {name} (independent reset64 network, {limit} chars) ===")
                 tr = train_natural_stream(net, seg, reset_every=reset_every, log_every=max(500, len(seg) // 5))
@@ -275,6 +279,7 @@ def main() -> None:
         net = SynapGenesis046Substrate(SynapGenesis046Config(
             seed=args.seed, device=dev, t_frame=args.t_frame, bg_drive=args.bg_drive,
             region_bg_mode=args.region_bg_mode, use_pre_centered_elig=True, wm_policy_mode="no_wm",
+            eta_readout=args.eta_readout, eta_hidden=args.eta_hidden,
         ))
         ng_val = ngram_baseline_bpc(train_full, val_text)
         ng_held = ngram_baseline_bpc(train_full, held_text)
