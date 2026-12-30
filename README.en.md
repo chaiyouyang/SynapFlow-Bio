@@ -4,21 +4,25 @@
 
 SynapFlow Bio is a recurrent spiking neural network trained from scratch. We call its learning algorithm **SynapGenesis**. Our research asks whether local synaptic updates can teach the network to predict English characters, retain information through distractions, and generate new sequences from its own spikes.
 
-**Bio 0.4.3 · SynapGenesis · Scale S** · [Bio 0.4.3 Data](results/bio_0.4.3/) · [Implementation](src/synapflow_bio/bio043/substrate.py) · [Reproduce Bio 0.4.3](#reproduce-bio-043) · [Development log](collaboration/PROGRESS.md)
+**Bio 0.4.4 · SynapGenesis · Scale S** · [Bio 0.4.4 Data](results/bio_0.4.4/) · [Implementation](src/synapflow_bio/bio044/substrate.py) · [Reproduce Bio 0.4.4](#reproduce-bio-044) · [Development log](collaboration/PROGRESS.md)
 
-> **Bio 0.4.3 highlights**: Under the strict **4,096-neuron** Scale-S budget with no pretrained weights, BPTT, or bypasses, `P0-1` showed that high `raw_cos=0.856` masked near-orthogonal centered entity vectors (**`centered_cos=-0.333, eff_rank=2.99/3.00`**), and `combined_all` raised 4-sentence `tf_acc` to `0.434 ± 0.035`. `P0-4` isolated **`replay_only` (`anchor=0.94, old_res=0.00`)** as the main driver of retention. Across **10 paired seeds**, a single persistent network (`CONT`) mastered **`L1–L5` at `10/10 (100%, tie=0.000)`**, and `INDP L6` reached `2/10` exact `'a cat' → ' is red.' (eos)` (`pfx=4.5±3.0/8.0`). **Still unsolved**: `P0-2` autonomous gating (`0.538` vs `ideal=0.903`), `E_autonomous` mean vs equal-capacity static `B` (`0.608 vs 0.608`), `CONT L6`, and `L7` (`0/10`).
+> **Bio 0.4.4 highlights**: Under the strict **4,096-neuron / 131,072-synapse** Scale-S budget with zero pretrained weights, BPTT, or bypasses (`pytest 69/69 passed`):
+> - **`P0-1` breakthrough**: In a leak-free 64-template probe (`shuffled_labels` at exact chance `0.188–0.275`), setting tonic **`bg_drive` from `0.24` to `0.0`** alone boosted 4-sentence `tf_acc` from `0.485` to **`0.725 ± 0.069` (`+24.0 pp`)**, with `main_4 [+4/+8/+12/+16]` reaching **`1.000 / 0.984 / 0.931 / 0.755`** and `equal_len_4 [+4/+8]` reaching **`0.998 / 0.961`** (exceeding the `BIO-0035` target of `≥75%`).
+> - **`P0-3` equal-budget rewiring**: At exactly `131,072` synapses, label-free `low_contrib_prune_local_err_regrow` scored **`0.762 ± 0.025`**, modestly ahead of `fixed_131k` (`0.750`) and random rewiring (`0.725`), matching static `fixed_133760`.
+> - **Honest failures & root causes**: `P0-2` autonomous gating (`B_wm` 3-factor / PBWM / surprise) failed to reliably beat `frozen_gate` and `no_wm` at `gap=16` (`ideal=0.690–0.890`), triggering **`pause_level_d = True`**. In `P0-4` with strictly disjoint keys and output symbols, `endogenous`/`spontaneous` replay scored `0.00` (anti-cache audit revealed raw top-16 `P_ep` cue pairwise cosine of `0.9674`, plus post-overwrite self-consolidation reinforces current winners). Ten-seed `P0-6` (`bg=0.24`) gave `Level A–C` exact rates `0.350 / 0.200 / 0.050` (`seed=306 Level_A all_exact=1.00`, `cut_ctx=0.00`, `CI_sil=100%`).
 
 ## Research progress
 
 | Stage | Research question | Current evidence |
 |---|---|---|
+| **Bio 0.4.4 `P0-1`** | Is entity identity truly decodable across 64 held-out templates? | ✅ **Pass** (`4ae5dc0`, **`bg=0.0`: `tf=0.725, +4/+8/+12=1.000/0.984/0.931`**) |
+| **Bio 0.4.4 `P0-2`** | Can fixed sparse `B_wm` 3-factor feedback learn role-swap gating? | ❌ Fail (`46cca95`, `ideal=0.860/0.690` vs autonomous stall, **`Level D` paused**) |
+| **Bio 0.4.4 `P0-3`** | Does equal-budget `131,072` rewiring beat fixed/random baselines? | ⚠️ Modest edge (`65ceb9d`, `0.762±0.025` vs `fixed_131k=0.750` / `rand=0.725`) |
+| **Bio 0.4.4 `P0-4`** | With disjoint keys/symbols, can `P_ep` cues retain anchors offline? | ❌ Fail (`b6333bd`, `endog/spont=0.00`, audit found `cue_cos=0.9674`) |
+| **Bio 0.4.4 `P0-5/6`** | Full `Stage × Task` matrix & 10-seed `Level A–C` generation? | ⚠️ Partial (`Level A/B/C=0.350/0.200/0.050`, `cut_ctx=0.00`, `Level D` paused) |
 | **Bio 0.4.1 `M0`** | Does each spike arrive once at the specified delay? Does E/I calibration stop collapse? | ✅ Pass (`5c78e1d`, `E=0.0236, cos=0.249`) |
 | **Bio 0.4.2 `P0-1/3`** | Impact of `<EOS>` ID tie bias and equal-budget `k=8` population coding? | ✅ Done (`2c77e0a` / `f01d8fa`, `tie_sel 1.0→0.098`, `bal=0.917`) |
-| **Bio 0.4.3 `P0-1`** | Did the 4 entities truly collapse, or was DC bias masking them? | ✅ Done (`2348c9f`, `cen_cos=-0.333, rank=2.99`, `combined_all tf=0.434`) |
-| **Bio 0.4.3 `P0-2`** | Can curriculum PBWM (`gap=0→16`) learn autonomous gating? | ❌ Fail (`8f78b86`, `ideal=0.903` vs `auto=0.538`) |
-| **Bio 0.4.3 `P0-3`** | Does label-free autonomous sprouting beat equal-capacity static/random? | ⚠️ Tied (`19061ca`, `E_auto=0.608±0.042` vs `B=0.608` / `C=0.625` / `D_sup=0.692`) |
-| **Bio 0.4.3 `P0-4`** | Between mature freezing and replay, what drives anchor retention? | ✅ Done (`e5afee3`, `replay_only anc=0.94, old_res=0.00`) |
-| **Bio 0.4.3 `P0-5/6`** | Can one persistent network continually learn `L1–L7` across 10 seeds? | ⚠️ Partial (`CONT L1–L5 10/10`, `INDP L6 2/10`, `CONT L6 & L7 0/10`) |
+| **Bio 0.4.3 `P0-1..6`** | Earlier DC hypothesis, `2×2` replay, and 10-seed `L1–L5` baseline | ✅ Archived (`BIO-0032` / `BIO-0033` audit corrections folded into 0.4.4) |
 
 Scale S starts with **4,096 neurons and 131,072 synapses**. Scaling and the earlier U3/U4 dialogue tests are on hold while we evaluate learning. Structural growth, long-term memory, and asynchronous consolidation during online operation remain research goals.
 
@@ -97,6 +101,19 @@ With the 80/20 split, calibration and an inhibitory gain of 1.0 reduced overlap.
 - **`P0-3` 5-group growth control** ([`19061ca`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/19061cacab2b83846258c64a8e81cc5ff1609ca9), 5 seeds): `A_fixed_131k=0.567±0.131`, `B_fixed_133.76k=0.608±0.097`, `C_random=0.625±0.087`, `D_supervised=0.692±0.111`, `E_autonomous=0.608±0.042` (zero target label; halves variance, ties `B` mean).
 - **`P0-4` 2×2 mature freezing × replay** ([`e5afee3`](https://github.com/chaiyouyang/SynapFlow-Bio/commit/e5afee381c4c0236e7debc08165a801e6f64e98f), 5 seeds): `replay_only` gave `anchor=0.94→0.94→0.94, upd_new=1.00→0.94, old_answer_residual=0.00`; `protect_only` alone gave `anchor_p2=0.02` and reduced new-fact plasticity (`0.78` vs `none=1.00`).
 - **`P0-5/P0-6` 10-seed continual single-network study** ([p05_continual_results.json](results/bio_0.4.3/p05_continual_results.json)): one persistent network (`CONT`) achieved **`10/10 (100.0%, tie=0.000)` on `L1–L5`** (`ab → abc → cat → cats → a cat`); `INDP L6` (`a cat →  is red.`) reached **`2/10 (20.0%, pfx=4.5±3.0/8.0)`** (`301`/`310` exact, `306` `' is red. red.'`); `CONT L6` and `L7` remained `0/10`.
+
+## Reproduce Bio 0.4.4
+
+```bash
+python -m pytest -q   # 69 passed (AST anti-bypass, zero-label signatures, B_wm immutability, EpCue byte cap, fixed-budget rewiring & silence audit)
+
+python scripts/run_bio044_p02_wm.py --device cuda:0 --seeds 301,302,303,304,305
+python scripts/run_bio044_p01_probe.py --device cuda:1 --seeds 301,302,303,304,305
+python scripts/run_bio044_p04_sleep.py --device cuda:0 --seeds 301,302,303,304,305
+python scripts/run_bio044_p03_rewire.py --device cuda:0 --seeds 301,302,303,304,305
+python scripts/run_bio044_p05_matrix.py --device cuda:0 --seeds 301,302,303,304,305
+python scripts/run_bio044_p06_multient.py --device cuda:0 --seeds 301,302,303,304,305 --pre-centered --ff-dc --p02-json results/bio_0.4.4/p02_wm_results.json
+```
 
 ## Reproduce Bio 0.4.3
 
