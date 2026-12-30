@@ -114,6 +114,23 @@ def eval_level_items(net: SynapGenesis044Substrate, items: list[tuple[str, str]]
         gs = net.generate_from_spikes(items[0][0], max_len=12, add_noise=False)
         silence_ok = (gs["text"] == "" and gs["stop_reason"] == "silent")
 
+    # Causal ablations: cut_ctx_to_out & disable_wm
+    def _ablation_exact(kind: str) -> float:
+        ab_hits = 0
+        ab_rng = np.random.default_rng(seed + 222)
+        with net.eval_context():
+            if kind == "cut_ctx_to_out":
+                net.syn_w[net.mask_src_ctx & net.mask_dst_out] = 0.0
+            elif kind == "disable_wm":
+                net.wm_rec_enabled = False
+            for pfx, sfx in items:
+                g = net.generate_from_spikes(pfx, max_len=len(sfx) + 6, add_noise=False, tie_rng=ab_rng)
+                ab_hits += int((str(g["text"]) == sfx) and (g["stop_reason"] == "eos"))
+        return float(ab_hits / len(items))
+
+    cut_ctx_exact = _ablation_exact("cut_ctx_to_out")
+    disable_wm_exact = _ablation_exact("disable_wm")
+
     return {
         "exact_rate": float(exact_hits / len(items)),
         "all_exact": bool(exact_hits == len(items)),
@@ -122,8 +139,29 @@ def eval_level_items(net: SynapGenesis044Substrate, items: list[tuple[str, str]]
         "eos_rate": float(eos_stops / len(items)),
         "mean_prefix": float(np.mean(pfx_lens)),
         "silence_audit_ok": bool(silence_ok),
+        "cut_ctx_to_out_exact": float(cut_ctx_exact),
+        "disable_wm_exact": float(disable_wm_exact),
         "outputs": outputs,
     }
+
+
+def eval_unseen_composition(net: SynapGenesis044Substrate, level_name: str, seed: int) -> dict[str, object]:
+    """Honestly test novel two-entity composition prompts never seen in training (expected 0.0 without compositional mechanism)."""
+    if level_name in ("Level_A", "Level_B", "Level_C"):
+        comp_items = [("cat and dog ", "red and blue"), ("dog and cat ", "blue and red")]
+    else:
+        comp_items = [("cat and bird ", "red and green"), ("dog and fish ", "blue and gray")]
+    tie_rng = np.random.default_rng(seed + 333)
+    exact_hits = 0
+    outs = []
+    with net.eval_context():
+        for pfx, tgt in comp_items:
+            g = net.generate_from_spikes(pfx, max_len=len(tgt) + 4, add_noise=False, tie_rng=tie_rng)
+            txt = str(g["text"])
+            ex = (txt == tgt) and (g["stop_reason"] == "eos")
+            exact_hits += int(ex)
+            outs.append({"prompt": pfx, "target": tgt, "pred": txt, "stop": g["stop_reason"], "exact": bool(ex)})
+    return {"exact_rate": float(exact_hits / len(comp_items)), "outputs": outs}
 
 
 def run_level_seed(
@@ -152,6 +190,7 @@ def run_level_seed(
 
     seen_res = eval_level_items(net, items, seed)
     unseen_res = eval_level_items(net, UNSEEN_CTX[level_name], seed)
+    comp_res = eval_unseen_composition(net, level_name, seed)
 
     # Entity probe at end of prompt (read-only)
     probe_x = []
@@ -185,6 +224,7 @@ def run_level_seed(
         "seed": seed,
         "seen_replay": seen_res,
         "unseen_context_gen": unseen_res,
+        "unseen_composition": comp_res,
         "prompt_end_probe_acc": float(pr["test_acc"]),
         "counterfactual_rebinding": rebind_res,
     }
@@ -237,6 +277,9 @@ def main() -> None:
         all_ex = [float(r["seen_replay"]["all_exact"]) for r in rows]  # type: ignore[index]
         tfs = [float(r["seen_replay"]["tf_acc"]) for r in rows]  # type: ignore[index]
         uns = [float(r["unseen_context_gen"]["exact_rate"]) for r in rows]  # type: ignore[index]
+        comps = [float(r["unseen_composition"]["exact_rate"]) for r in rows]  # type: ignore[index]
+        cut_ex = [float(r["seen_replay"]["cut_ctx_to_out_exact"]) for r in rows]  # type: ignore[index]
+        dwm_ex = [float(r["seen_replay"]["disable_wm_exact"]) for r in rows]  # type: ignore[index]
         rb_rates = [float(r["counterfactual_rebinding"]["exact_rate"]) for r in rows if r["counterfactual_rebinding"] is not None]  # type: ignore[index]
         summaries[lvl] = {
             "seen_exact_mean": float(np.mean(ex_rates)),
@@ -245,7 +288,10 @@ def main() -> None:
             "seen_all_exact_rate": float(np.mean(all_ex)),
             "seen_tf_mean": float(np.mean(tfs)),
             "unseen_ctx_exact_mean": float(np.mean(uns)),
+            "unseen_composition_exact_mean": float(np.mean(comps)),
             "rebinding_exact_mean": float(np.mean(rb_rates)) if rb_rates else None,
+            "cut_ctx_to_out_exact_mean": float(np.mean(cut_ex)),
+            "disable_wm_exact_mean": float(np.mean(dwm_ex)),
             "prompt_probe_mean": float(np.mean([float(r["prompt_end_probe_acc"]) for r in rows])),
             "silence_audit_all_ok": bool(all(bool(r["seen_replay"]["silence_audit_ok"]) for r in rows)),  # type: ignore[index]
         }

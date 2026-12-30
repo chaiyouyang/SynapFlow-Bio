@@ -1,0 +1,3431 @@
+{
+  "stage": "P0-6",
+  "timestamp_utc": "2026-12-30T07:50:48Z",
+  "device": "NVIDIA GeForce RTX 3090 Ti",
+  "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310
+  ],
+  "use_pre_centered_elig": true,
+  "use_ff_dc_cancel": true,
+  "level_d_status": "PAUSED_PER_BIO0035_GATE",
+  "elapsed_s_parts": [
+    659.0900224060024,
+    657.2794009039935
+  ],
+  "peak_vram_mib_max": 44.7802734375,
+  "summaries": {
+    "Level_A": {
+      "n_seeds": 10,
+      "seen_exact_mean": 0.35,
+      "seen_exact_std": 0.32015621187164245,
+      "seen_exact_ci95": [
+        0.1408312749105269,
+        0.559168725089473
+      ],
+      "seen_all_exact_rate": 0.1,
+      "seen_all_exact_count": 1,
+      "seen_tf_mean": 0.7666666666666666,
+      "seen_tf_std": 0.13562839573037447,
+      "tie_rate_mean": 0.22776418026418027,
+      "eos_rate_mean": 0.95,
+      "unseen_ctx_exact_mean": 0.3,
+      "unseen_composition_exact_mean": 0.0,
+      "rebinding_exact_mean": 0.25,
+      "cut_ctx_to_out_exact_mean": 0.0,
+      "disable_wm_exact_mean": 0.25,
+      "prompt_probe_mean": 0.975,
+      "silence_audit_all_ok": true
+    },
+    "Level_B": {
+      "n_seeds": 10,
+      "seen_exact_mean": 0.2,
+      "seen_exact_std": 0.24494897427831783,
+      "seen_exact_ci95": [
+        0.03996667013816571,
+        0.36003332986183434
+      ],
+      "seen_all_exact_rate": 0.0,
+      "seen_all_exact_count": 0,
+      "seen_tf_mean": 0.8176470588235294,
+      "seen_tf_std": 0.09999999999999999,
+      "tie_rate_mean": 0.11552052909251051,
+      "eos_rate_mean": 0.85,
+      "unseen_ctx_exact_mean": 0.05,
+      "unseen_composition_exact_mean": 0.0,
+      "rebinding_exact_mean": 0.15,
+      "cut_ctx_to_out_exact_mean": 0.0,
+      "disable_wm_exact_mean": 0.2,
+      "prompt_probe_mean": 0.95,
+      "silence_audit_all_ok": true
+    },
+    "Level_C": {
+      "n_seeds": 10,
+      "seen_exact_mean": 0.05,
+      "seen_exact_std": 0.15000000000000002,
+      "seen_exact_ci95": [
+        -0.04799999999999999,
+        0.148
+      ],
+      "seen_all_exact_rate": 0.0,
+      "seen_all_exact_count": 0,
+      "seen_tf_mean": 0.7947368421052632,
+      "seen_tf_std": 0.07235645834140798,
+      "tie_rate_mean": 0.19976488861796207,
+      "eos_rate_mean": 0.8,
+      "unseen_ctx_exact_mean": 0.1,
+      "unseen_composition_exact_mean": 0.0,
+      "rebinding_exact_mean": 0.0,
+      "cut_ctx_to_out_exact_mean": 0.0,
+      "disable_wm_exact_mean": 0.0,
+      "prompt_probe_mean": 1.0,
+      "silence_audit_all_ok": true
+    }
+  },
+  "raw": {
+    "Level_A": [
+      {
+        "level": "Level_A",
+        "seed": 301,
+        "seen_replay": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.7777777777777778,
+          "tie_rate": 0.2,
+          "eos_rate": 1.0,
+          "mean_prefix": 3.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "reue",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 2
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 4
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.7777777777777778,
+          "tie_rate": 0.1111111111111111,
+          "eos_rate": 1.0,
+          "mean_prefix": 3.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "blu ",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "red",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "e",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8888888888888888,
+          "tie_rate": 0.18181818181818182,
+          "eos_rate": 1.0,
+          "mean_prefix": 3.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 4
+            },
+            {
+              "prompt": "dog ",
+              "target": "red",
+              "pred": "redog",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_A",
+        "seed": 302,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7777777777777778,
+          "tie_rate": 0.2727272727272727,
+          "eos_rate": 0.5,
+          "mean_prefix": 1.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "retl rt g",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 2
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "e",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6666666666666666,
+          "tie_rate": 0.4,
+          "eos_rate": 1.0,
+          "mean_prefix": 0.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "e",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "ee",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "ee",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "gogog e",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6666666666666666,
+          "tie_rate": 0.375,
+          "eos_rate": 1.0,
+          "mean_prefix": 1.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "blue",
+              "pred": "blbl e",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 2
+            },
+            {
+              "prompt": "dog ",
+              "target": "red",
+              "pred": "blurblbe",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_A",
+        "seed": 303,
+        "seen_replay": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8888888888888888,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "bed",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 4
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.7777777777777778,
+          "tie_rate": 0.07692307692307693,
+          "eos_rate": 1.0,
+          "mean_prefix": 3.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "blu  red",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "guued",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "re",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7777777777777778,
+          "tie_rate": 0.2777777777777778,
+          "eos_rate": 0.5,
+          "mean_prefix": 1.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "blue",
+              "pred": "eluedoo re",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "red",
+              "pred": "retelae",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 2
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_A",
+        "seed": 304,
+        "seen_replay": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8888888888888888,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 4
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.7777777777777778,
+          "tie_rate": 0.375,
+          "eos_rate": 1.0,
+          "mean_prefix": 3.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "re",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 2
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 4
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "bl re",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "re",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6666666666666666,
+          "tie_rate": 0.2857142857142857,
+          "eos_rate": 1.0,
+          "mean_prefix": 0.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "blue",
+              "pred": "re",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "red",
+              "pred": "rgd",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_A",
+        "seed": 305,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.4444444444444444,
+          "tie_rate": 0.25,
+          "eos_rate": 1.0,
+          "mean_prefix": 0.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "b",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "e",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.5555555555555556,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "mean_prefix": 0.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "bed",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "lue",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "bued",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "leure",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8888888888888888,
+          "tie_rate": 0.25,
+          "eos_rate": 1.0,
+          "mean_prefix": 1.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "blue",
+              "pred": "red",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 3
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_A",
+        "seed": 306,
+        "seen_replay": {
+          "exact_rate": 1.0,
+          "all_exact": true,
+          "tf_acc": 0.8888888888888888,
+          "tie_rate": 0.2222222222222222,
+          "eos_rate": 1.0,
+          "mean_prefix": 3.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 4
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6666666666666666,
+          "tie_rate": 0.2,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "re",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 2
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "bl ald",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 2
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "g ra",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8888888888888888,
+          "tie_rate": 0.08333333333333333,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "blue",
+              "pred": "bl blue",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 2
+            },
+            {
+              "prompt": "dog ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 3
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_A",
+        "seed": 307,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6666666666666666,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "mean_prefix": 1.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "bed",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "bl e",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 2
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.6666666666666666,
+          "tie_rate": 0.3333333333333333,
+          "eos_rate": 1.0,
+          "mean_prefix": 3.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "bluadog",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "b",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "e",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7777777777777778,
+          "tie_rate": 0.6666666666666666,
+          "eos_rate": 1.0,
+          "mean_prefix": 0.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "blue",
+              "pred": "",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "red",
+              "pred": "r",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_A",
+        "seed": 308,
+        "seen_replay": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.7777777777777778,
+          "tie_rate": 0.4,
+          "eos_rate": 1.0,
+          "mean_prefix": 1.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.7777777777777778,
+          "tie_rate": 0.25,
+          "eos_rate": 1.0,
+          "mean_prefix": 1.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "rue",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "re",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "blu",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.4444444444444444,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "mean_prefix": 0.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "blue",
+              "pred": "e",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "red",
+              "pred": "e",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_A",
+        "seed": 309,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6666666666666666,
+          "tie_rate": 0.625,
+          "eos_rate": 1.0,
+          "mean_prefix": 0.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "blo",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "b e",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.7777777777777778,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "ed",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 4
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "ed",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "eeue ba",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 0.75,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.7777777777777778,
+          "tie_rate": 0.1111111111111111,
+          "eos_rate": 1.0,
+          "mean_prefix": 1.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "blue",
+              "pred": "rlue",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 3
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_A",
+        "seed": 310,
+        "seen_replay": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8888888888888888,
+          "tie_rate": 0.3076923076923077,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "red",
+              "pred": "blualue",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "blue",
+              "pred": "blue",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 4
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.5555555555555556,
+          "tie_rate": 0.21052631578947367,
+          "eos_rate": 0.5,
+          "mean_prefix": 1.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "red",
+              "pred": "oog bluo",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "the dog ",
+              "target": "blue",
+              "pred": "blu badoed",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "blue r bog beded",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.7777777777777778,
+          "tie_rate": 0.1111111111111111,
+          "eos_rate": 1.0,
+          "mean_prefix": 1.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "blue",
+              "pred": "olue",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "red",
+              "pred": "red",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 3
+            }
+          ]
+        }
+      }
+    ],
+    "Level_B": [
+      {
+        "level": "Level_B",
+        "seed": 301,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8823529411764706,
+          "tie_rate": 0.2,
+          "eos_rate": 1.0,
+          "mean_prefix": 4.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is bl red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 5
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8235294117647058,
+          "tie_rate": 0.2222222222222222,
+          "eos_rate": 1.0,
+          "mean_prefix": 5.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 8
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is is red.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "bl blue.ue..",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7058823529411765,
+          "tie_rate": 0.3181818181818182,
+          "eos_rate": 0.5,
+          "mean_prefix": 2.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is blue.",
+              "pred": "io rt roedo re",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 1
+            },
+            {
+              "prompt": "dog ",
+              "target": "is red.",
+              "pred": "is rae.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_B",
+        "seed": 302,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8823529411764706,
+          "tie_rate": 0.14285714285714285,
+          "eos_rate": 0.5,
+          "mean_prefix": 5.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.esis b",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 7
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8235294117647058,
+          "tie_rate": 0.24,
+          "eos_rate": 0.5,
+          "mean_prefix": 3.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "is isaessis b",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "is is blue.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is resis is rg i",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "is is is is red.",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8235294117647058,
+          "tie_rate": 0.16666666666666666,
+          "eos_rate": 1.0,
+          "mean_prefix": 5.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is blue.",
+              "pred": "is is ii ",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "dog ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 7
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_B",
+        "seed": 303,
+        "seen_replay": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.9411764705882353,
+          "tie_rate": 0.09090909090909091,
+          "eos_rate": 0.5,
+          "mean_prefix": 5.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is is is ied.",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 8
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7058823529411765,
+          "tie_rate": 0.14285714285714285,
+          "eos_rate": 1.0,
+          "mean_prefix": 1.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "is is is e.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "r",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "ot ist is ble.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "is e.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8823529411764706,
+          "tie_rate": 0.1,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is blue.",
+              "pred": "is bl",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 5
+            },
+            {
+              "prompt": "dog ",
+              "target": "is red.",
+              "pred": "re.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_B",
+        "seed": 304,
+        "seen_replay": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8823529411764706,
+          "tie_rate": 0.0625,
+          "eos_rate": 1.0,
+          "mean_prefix": 6.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is re.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 5
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 8
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7058823529411765,
+          "tie_rate": 0.19047619047619047,
+          "eos_rate": 0.5,
+          "mean_prefix": 1.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "is  is blued.",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "s blue.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "ie.e blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "is re.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7647058823529411,
+          "tie_rate": 0.05555555555555555,
+          "eos_rate": 1.0,
+          "mean_prefix": 3.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is blue.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "dog ",
+              "target": "is red.",
+              "pred": "is blued.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_B",
+        "seed": 305,
+        "seen_replay": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8823529411764706,
+          "tie_rate": 0.1111111111111111,
+          "eos_rate": 1.0,
+          "mean_prefix": 5.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is ble..",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 8
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8823529411764706,
+          "tie_rate": 0.13636363636363635,
+          "eos_rate": 0.5,
+          "mean_prefix": 4.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "is is is baue",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "is blae.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 5
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is ed.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "is is is is is i",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8235294117647058,
+          "tie_rate": 0.17391304347826086,
+          "eos_rate": 0.5,
+          "mean_prefix": 3.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is blue.",
+              "pred": "is is is re re",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "dog ",
+              "target": "is red.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_B",
+        "seed": 306,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6470588235294118,
+          "tie_rate": 0.058823529411764705,
+          "eos_rate": 1.0,
+          "mean_prefix": 3.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is is re.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is re.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7058823529411765,
+          "tie_rate": 0.0625,
+          "eos_rate": 1.0,
+          "mean_prefix": 1.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "is is red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "ble.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "re.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "is bl.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 0.75,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8823529411764706,
+          "tie_rate": 0.05,
+          "eos_rate": 1.0,
+          "mean_prefix": 5.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is blue.",
+              "pred": "is blt is bl",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 5
+            },
+            {
+              "prompt": "dog ",
+              "target": "is red.",
+              "pred": "is re.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 5
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_B",
+        "seed": 307,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6470588235294118,
+          "tie_rate": 0.18181818181818182,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "blue.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is b",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7647058823529411,
+          "tie_rate": 0.07142857142857142,
+          "eos_rate": 1.0,
+          "mean_prefix": 1.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is re.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "is is redt r.d.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 0.75,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.9411764705882353,
+          "tie_rate": 0.22727272727272727,
+          "eos_rate": 0.5,
+          "mean_prefix": 3.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is blue.",
+              "pred": "is is iog is i",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "dog ",
+              "target": "is red.",
+              "pred": "is ie b",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_B",
+        "seed": 308,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7647058823529411,
+          "tie_rate": 0.125,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is is blue.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "ie.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7058823529411765,
+          "tie_rate": 0.3076923076923077,
+          "eos_rate": 1.0,
+          "mean_prefix": 1.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "rs is blude.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "is is g eue.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "is blued.is edog",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7647058823529411,
+          "tie_rate": 0.043478260869565216,
+          "eos_rate": 1.0,
+          "mean_prefix": 3.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is blue.",
+              "pred": "is is is i.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "dog ",
+              "target": "is red.",
+              "pred": "is is red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_B",
+        "seed": 309,
+        "seen_replay": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8823529411764706,
+          "tie_rate": 0.10526315789473684,
+          "eos_rate": 1.0,
+          "mean_prefix": 5.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 7
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is is red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7058823529411765,
+          "tie_rate": 0.07142857142857142,
+          "eos_rate": 1.0,
+          "mean_prefix": 0.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "rs red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "i ie.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is rs is is bs i",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "bs is is re.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.7647058823529411,
+          "tie_rate": 0.13333333333333333,
+          "eos_rate": 1.0,
+          "mean_prefix": 3.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is blue.",
+              "pred": "blued.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "dog ",
+              "target": "is red.",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 7
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_B",
+        "seed": 310,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7647058823529411,
+          "tie_rate": 0.07692307692307693,
+          "eos_rate": 0.5,
+          "mean_prefix": 3.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is red.",
+              "pred": "is bluedou.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "dog ",
+              "target": "is blue.",
+              "pred": "is is is is bl",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7058823529411765,
+          "tie_rate": 0.42857142857142855,
+          "eos_rate": 1.0,
+          "mean_prefix": 1.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat ",
+              "target": "is red.",
+              "pred": "is bluo.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "the dog ",
+              "target": "is blue.",
+              "pred": "bae.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "i is reed.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8235294117647058,
+          "tie_rate": 0.05555555555555555,
+          "eos_rate": 1.0,
+          "mean_prefix": 5.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "cat ",
+              "target": "is blue.",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 8
+            },
+            {
+              "prompt": "dog ",
+              "target": "is red.",
+              "pred": "is is b.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            }
+          ]
+        }
+      }
+    ],
+    "Level_C": [
+      {
+        "level": "Level_C",
+        "seed": 301,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8421052631578947,
+          "tie_rate": 0.09523809523809523,
+          "eos_rate": 1.0,
+          "mean_prefix": 4.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is bs re.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 5
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7368421052631579,
+          "tie_rate": 0.25,
+          "eos_rate": 0.5,
+          "mean_prefix": 1.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " ie red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 2
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " blured c r blu",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 1
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is bet is rs re ",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "bog r ed is b do",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7894736842105263,
+          "tie_rate": 0.41379310344827586,
+          "eos_rate": 0.0,
+          "mean_prefix": 0.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is blue.",
+              "pred": " clul i do  c b",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 1
+            },
+            {
+              "prompt": "a dog",
+              "target": " is red.",
+              "pred": "bl is isuclued",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_C",
+        "seed": 302,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8421052631578947,
+          "tie_rate": 0.23076923076923078,
+          "eos_rate": 1.0,
+          "mean_prefix": 6.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is bl red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blue red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 8
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8947368421052632,
+          "tie_rate": 0.08333333333333333,
+          "eos_rate": 0.5,
+          "mean_prefix": 6.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 8
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is ba is blue.",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 5
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "is red.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8947368421052632,
+          "tie_rate": 0.13793103448275862,
+          "eos_rate": 0.0,
+          "mean_prefix": 4.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is blue.",
+              "pred": " is  is r blued",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 4
+            },
+            {
+              "prompt": "a dog",
+              "target": " is red.",
+              "pred": " is is is red.",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 4
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_C",
+        "seed": 303,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.631578947368421,
+          "tie_rate": 0.2,
+          "eos_rate": 1.0,
+          "mean_prefix": 0.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " r d.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": "e cs re.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.631578947368421,
+          "tie_rate": 0.13043478260869565,
+          "eos_rate": 0.5,
+          "mean_prefix": 4.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is r edog is ",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 5
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is i",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": " d.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.631578947368421,
+          "tie_rate": 0.21739130434782608,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is blue.",
+              "pred": " be isue.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            },
+            {
+              "prompt": "a dog",
+              "target": " is red.",
+              "pred": " is bdoglue.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_C",
+        "seed": 304,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8421052631578947,
+          "tie_rate": 0.2413793103448276,
+          "eos_rate": 0.0,
+          "mean_prefix": 2.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is is is cat ",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 4
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " ret is is red.",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 1
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.8421052631578947,
+          "tie_rate": 0.1111111111111111,
+          "eos_rate": 1.0,
+          "mean_prefix": 4.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.5,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 8
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " ed b i ",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is is is is is b",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "is re.is id b is",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.631578947368421,
+          "tie_rate": 0.25,
+          "eos_rate": 0.5,
+          "mean_prefix": 0.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is blue.",
+              "pred": ".",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "a dog",
+              "target": " is red.",
+              "pred": " do dog is b.e",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 1
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_C",
+        "seed": 305,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7894736842105263,
+          "tie_rate": 0.17391304347826086,
+          "eos_rate": 0.5,
+          "mean_prefix": 4.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is  e.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is is is re re",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 4
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7894736842105263,
+          "tie_rate": 0.13793103448275862,
+          "eos_rate": 0.0,
+          "mean_prefix": 4.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is bs is red.",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 4
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is bs is is re",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 5
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "blue.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "is be.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8421052631578947,
+          "tie_rate": 0.2222222222222222,
+          "eos_rate": 0.5,
+          "mean_prefix": 4.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is blue.",
+              "pred": " is is red red.",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 4
+            },
+            {
+              "prompt": "a dog",
+              "target": " is red.",
+              "pred": " is ilured.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_C",
+        "seed": 306,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6842105263157895,
+          "tie_rate": 0.2777777777777778,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " rs re.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is reue.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7894736842105263,
+          "tie_rate": 0.25,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": "bl",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is b d.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 5
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is bl r.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "rog i is be. b d",
+              "stop": "hard_cutoff",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7894736842105263,
+          "tie_rate": 0.17647058823529413,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is blue.",
+              "pred": " ed.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            },
+            {
+              "prompt": "a dog",
+              "target": " is red.",
+              "pred": " is is red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_C",
+        "seed": 307,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8421052631578947,
+          "tie_rate": 0.1,
+          "eos_rate": 0.5,
+          "mean_prefix": 5.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is ",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is blu iss blu",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 7
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7368421052631579,
+          "tie_rate": 0.14285714285714285,
+          "eos_rate": 1.0,
+          "mean_prefix": 3.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 3
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is .ed.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is is rel",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "dog is blue.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7894736842105263,
+          "tie_rate": 0.2777777777777778,
+          "eos_rate": 0.5,
+          "mean_prefix": 1.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is blue.",
+              "pred": " cat ituedog do",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 1
+            },
+            {
+              "prompt": "a dog",
+              "target": " is red.",
+              "pred": " c",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_C",
+        "seed": 308,
+        "seen_replay": {
+          "exact_rate": 0.5,
+          "all_exact": false,
+          "tf_acc": 0.7894736842105263,
+          "tie_rate": 0.42857142857142855,
+          "eos_rate": 1.0,
+          "mean_prefix": 4.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is red.",
+              "stop": "eos",
+              "exact": true,
+              "prefix_match": 8
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " de.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7894736842105263,
+          "tie_rate": 0.34615384615384615,
+          "eos_rate": 0.5,
+          "mean_prefix": 4.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is isd.d.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " is cat blus r ",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 4
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": " b.e.isis blu bl",
+              "stop": "hard_cutoff",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "d.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6842105263157895,
+          "tie_rate": 0.25,
+          "eos_rate": 0.5,
+          "mean_prefix": 0.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is blue.",
+              "pred": "do is is bl  d.",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 0
+            },
+            {
+              "prompt": "a dog",
+              "target": " is red.",
+              "pred": "lat bs bl d.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_C",
+        "seed": 309,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8421052631578947,
+          "tie_rate": 0.125,
+          "eos_rate": 1.0,
+          "mean_prefix": 4.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is ie.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " is ie.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.631578947368421,
+          "tie_rate": 0.19047619047619047,
+          "eos_rate": 0.5,
+          "mean_prefix": 1.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " ied.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 2
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": "e i bl i  is bl",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is .",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "cat ie.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.631578947368421,
+          "tie_rate": 0.1,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.0,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is blue.",
+              "pred": " is re.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            },
+            {
+              "prompt": "a dog",
+              "target": " is red.",
+              "pred": "dog is ced.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 0
+            }
+          ]
+        }
+      },
+      {
+        "level": "Level_C",
+        "seed": 310,
+        "seen_replay": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.8421052631578947,
+          "tie_rate": 0.125,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is red.",
+              "pred": " is blue.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            },
+            {
+              "prompt": "a dog",
+              "target": " is blue.",
+              "pred": " red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            }
+          ]
+        },
+        "unseen_context_gen": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.7894736842105263,
+          "tie_rate": 0.0,
+          "eos_rate": 1.0,
+          "mean_prefix": 2.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "the cat",
+              "target": " is red.",
+              "pred": " is is red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 4
+            },
+            {
+              "prompt": "the dog",
+              "target": " is blue.",
+              "pred": " red.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            }
+          ]
+        },
+        "unseen_composition": {
+          "exact_rate": 0.0,
+          "outputs": [
+            {
+              "prompt": "cat and dog ",
+              "target": "red and blue",
+              "pred": "is dou is red.",
+              "stop": "eos",
+              "exact": false
+            },
+            {
+              "prompt": "dog and cat ",
+              "target": "blue and red",
+              "pred": "is re is blued.",
+              "stop": "eos",
+              "exact": false
+            }
+          ]
+        },
+        "prompt_end_probe_acc": 1.0,
+        "counterfactual_rebinding": {
+          "exact_rate": 0.0,
+          "all_exact": false,
+          "tf_acc": 0.6842105263157895,
+          "tie_rate": 0.42105263157894735,
+          "eos_rate": 0.5,
+          "mean_prefix": 2.5,
+          "silence_audit_ok": true,
+          "cut_ctx_to_out_exact": 0.0,
+          "disable_wm_exact": 0.0,
+          "outputs": [
+            {
+              "prompt": "a cat",
+              "target": " is blue.",
+              "pred": " cd.",
+              "stop": "eos",
+              "exact": false,
+              "prefix_match": 1
+            },
+            {
+              "prompt": "a dog",
+              "target": " is red.",
+              "pred": " is blu ds cbl",
+              "stop": "hard_cutoff",
+              "exact": false,
+              "prefix_match": 4
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
