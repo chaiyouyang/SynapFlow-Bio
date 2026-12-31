@@ -65,15 +65,17 @@ class Bio05Config:
     competition_mode: str = "lif_wta"  # lif_wta | continuous_topk
     gamma_v: float = 0.72
     beta_i: float = 0.65
-    g_wta: float = 0.95
+    g_wta: float = 1.15
     theta_init: float = 0.67
     theta_min: float = 0.15
     theta_max: float = 2.50
     b_new: float = 0.18
-    age_decay: float = 0.35
-    delta_theta_use: float = 0.02
-    gamma_theta_relax: float = 0.01
+    age_decay: float = 0.45
+    delta_theta_use: float = 0.08
+    gamma_theta_relax: float = 0.005
     delta_theta_mis: float = 1.50
+    theta_oja_homeo: float = 0.22  # intrinsic excitability homeostasis countering Oja drive jump (0.5->0.99)
+    novelty_dormant_boost: float = 0.06  # transient Lisman-Grace boost on Dormant during mismatch re-recruit
 
     # Plasticity: Activation-energy normalized Delta-BTSP + Dale push-pull + CM subtraction
     use_energy_norm: bool = True
@@ -114,6 +116,7 @@ class Bio05Config:
     # Cortical readout integration W_{hip->ctx} (514 x 128)
     eta_hc: float = 0.06
     lambda_z_hip: float = 0.5
+    ret_gain: float = 2.0
     readout_mode: str = "cortical_128"  # cortical_128 | diag_808
     use_provenance_gate: bool = False  # False => autonomous_no_provenance; True => external_supervision_control
 

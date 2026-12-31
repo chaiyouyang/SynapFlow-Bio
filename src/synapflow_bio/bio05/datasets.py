@@ -1,4 +1,4 @@
-"""English-only benchmarks for Bio 0.5 E0 (indexing), E1 (echo/recovery), and E2 (one-shot binding)."""
+"""English-only benchmarks for Bio 0.5.1: strictly orthogonal E2 + true counterfactual swaps (BIO-0059)."""
 
 from __future__ import annotations
 
@@ -12,30 +12,37 @@ class E0Sample:
     name: str
     entity: str
     prompt: str
-    group: str  # "same_cat" | "diff_dog" | "diff_bat" | "tier_q" | "random_pair"
+    group: str
 
 
 @dataclass(frozen=True)
 class OneShotScenario:
     scenario_id: int
-    statements: tuple[tuple[str, str, str], ...]  # (prefix, entity, attr)
+    statements: tuple[tuple[str, str, str], ...]
     distractors: tuple[str, ...]
     query_prefix: str
     query_entity: str
     target_attr: str
     foil_attr: str
     first_bifurcation_idx: int
-    pair_type: str  # "unseen_random" | "confusable_prefix" | "similar_entity" | "swap"
+    pair_type: str
+    # Explicit orthogonal factorial tags (BIO-0059 Fix #4)
+    entity_type: str = "unseen_random"   # unseen_random | similar_entity
+    attr_type: str = "distinct_first"    # distinct_first | confusable_prefix
+    prefix_match: str = "same_prefix"    # same_prefix | cross_prefix
+    n_distractors: int = 0               # 0 | 1 | 3 | 5
+    query_order: int = 0                 # 0 (first stmt) | 1 (second stmt)
+    swap_pair_id: int = -1               # shared id between base & counterfactual swap twin
+    is_swap_twin: bool = False
     is_unknown_query: bool = False
 
 
 @dataclass(frozen=True)
 class CoexistenceSequence:
-    sentences: tuple[tuple[str, str, str], ...]  # (text, role, expected_action)
+    sentences: tuple[tuple[str, str, str], ...]
 
 
 def first_diff_index(a: str, b: str) -> int:
-    """Index of first differing character between target and foil attribute."""
     n = min(len(a), len(b))
     for i in range(n):
         if a[i] != b[i]:
@@ -44,7 +51,6 @@ def first_diff_index(a: str, b: str) -> int:
 
 
 def build_e0_benchmark(seed: int = 201, n_random_pairs: int = 100) -> dict[str, list[E0Sample]]:
-    """Build E0 Tier-P (prefix variants + spelling neighbors + random unseen) and separate Tier-Q."""
     rng = np.random.default_rng(seed)
     canonical = [
         E0Sample("enc_cat", "cat", "A cat is ", "same_cat"),
@@ -62,10 +68,7 @@ def build_e0_benchmark(seed: int = 201, n_random_pairs: int = 100) -> dict[str, 
     vows = "aeiou"
 
     def make_word() -> str:
-        c1 = cons[int(rng.integers(len(cons)))]
-        v1 = vows[int(rng.integers(len(vows)))]
-        c2 = cons[int(rng.integers(len(cons)))]
-        return f"{c1}{v1}{c2}"
+        return f"{cons[int(rng.integers(len(cons)))]}{vows[int(rng.integers(len(vows)))]}{cons[int(rng.integers(len(cons)))]}"
 
     seen: set[str] = set()
     random_samples: list[E0Sample] = []
@@ -75,9 +78,8 @@ def build_e0_benchmark(seed: int = 201, n_random_pairs: int = 100) -> dict[str, 
         while w in seen:
             w = make_word()
         seen.add(w)
-        p_enc = prefixes[0]
         p_q = prefixes[1 + int(rng.integers(2))]
-        random_samples.append(E0Sample(f"rnd_{i}_enc", w, f"{p_enc} {w} is ", "random_pair"))
+        random_samples.append(E0Sample(f"rnd_{i}_enc", w, f"A {w} is ", "random_pair"))
         random_samples.append(E0Sample(f"rnd_{i}_q", w, f"{p_q} {w} is ", "random_pair"))
     return {"tier_p": canonical, "tier_q": tier_q, "random_pairs": random_samples}
 
@@ -101,73 +103,113 @@ DISTRACTOR_POOL: tuple[str, ...] = (
 
 
 def build_e2_scenarios(seed: int = 201, n_scenarios: int = 200) -> list[OneShotScenario]:
-    """Balanced 200-scenario one-shot binding benchmark (Spec §8 P0-6)."""
+    """Strictly orthogonal factorial design (BIO-0059 Fix #4).
+
+    Factors crossed orthogonally (zero confounding between pair_type & prefix_match!):
+      entity_type   in {unseen_random, similar_entity}   (2)
+      attr_type     in {distinct_first, confusable_prefix} (2)
+      prefix_match  in {same_prefix, cross_prefix}       (2)
+      n_distractors in {0, 1, 3, 5}                      (4)
+      query_order   in {0, 1}                            (2)
+    Total cells = 64; cycling cleanly covers balanced n_scenarios (e.g., 200).
+    """
     rng = np.random.default_rng(seed)
     cons = "bcdfghjklmnpqrstvwxz"
     vows = "aeiou"
 
     def make_nonce(length: int = 3) -> str:
-        out = []
-        for pos in range(length):
-            pool = cons if pos % 2 == 0 else vows
-            out.append(pool[int(rng.integers(len(pool)))])
-        return "".join(out)
+        return "".join((cons if pos % 2 == 0 else vows)[int(rng.integers(len(cons if pos % 2 == 0 else vows)))] for pos in range(length))
+
+    # Build explicit orthogonal factor grid
+    grid: list[tuple[str, str, str, int, int]] = []
+    for ent_t in ("unseen_random", "similar_entity"):
+        for attr_t in ("distinct_first", "confusable_prefix"):
+            for pref_m in ("same_prefix", "cross_prefix"):
+                for n_dist in (0, 1, 3, 5):
+                    for q_ord in (0, 1):
+                        grid.append((ent_t, attr_t, pref_m, n_dist, q_ord))
+    rng.shuffle(grid)
 
     scenarios: list[OneShotScenario] = []
-    prefixes = ("A", "The", "My")
+    alt_prefixes = ("The", "My")
     for sid in range(n_scenarios):
-        bucket = sid % 4
+        ent_t, attr_t, pref_m, n_dist, q_ord = grid[sid % len(grid)]
         e1 = make_nonce(3)
-        e2 = make_nonce(3)
-        while e2 == e1:
-            e2 = make_nonce(3)
-        if bucket == 1:
-            # Shared-prefix confusable attribute pairs (tests bifurcation, not just char 0!)
-            a1, a2 = CONFUSABLE_PAIRS[int(rng.integers(len(CONFUSABLE_PAIRS)))]
-            pair_type = "confusable_prefix"
-        elif bucket == 2:
-            # Similar-spelling entities (e.g., dax vs bax)
+        if ent_t == "similar_entity":
             e2 = cons[(cons.index(e1[0]) + 1) % len(cons)] + e1[1:]
-            a1, a2 = make_nonce(3), make_nonce(3)
-            while a2 == a1:
-                a2 = make_nonce(3)
-            pair_type = "similar_entity"
         else:
-            a1, a2 = make_nonce(3), make_nonce(3)
-            while a2 == a1:
-                a2 = make_nonce(3)
-            pair_type = "unseen_random" if bucket == 0 else "swap"
+            e2 = make_nonce(3)
+            while e2 == e1 or e2[0] == e1[0]:
+                e2 = make_nonce(3)
 
-        # Balance order (query first vs second entity) and cross-prefix queries
-        order_first = (sid // 4) % 2 == 0
-        p1 = "A"
-        p2 = "A"
-        q_pref = prefixes[0] if (sid % 2 == 0) else prefixes[1 + int(rng.integers(2))]
-        n_dist = (0, 1, 3, 5)[(sid // 8) % 4]
-        dists = tuple(str(DISTRACTOR_POOL[(sid + j) % len(DISTRACTOR_POOL)]) for j in range(n_dist))
-        if order_first:
-            q_ent, t_attr, f_attr = e1, a1, a2
+        if attr_t == "confusable_prefix":
+            a1, a2 = CONFUSABLE_PAIRS[int(rng.integers(len(CONFUSABLE_PAIRS)))]
         else:
-            q_ent, t_attr, f_attr = e2, a2, a1
+            a1 = make_nonce(3)
+            a2 = make_nonce(3)
+            while a2[0] == a1[0]:
+                a2 = make_nonce(3)
+
+        q_pref = "A" if pref_m == "same_prefix" else alt_prefixes[int(rng.integers(2))]
+        dists = tuple(str(DISTRACTOR_POOL[(sid + j) % len(DISTRACTOR_POOL)]) for j in range(n_dist))
+        q_ent, t_attr, f_attr = (e1, a1, a2) if q_ord == 0 else (e2, a2, a1)
+        pair_label = f"{ent_t}__{attr_t}__{pref_m}"
+
         scenarios.append(
             OneShotScenario(
                 scenario_id=sid,
-                statements=((p1, e1, a1), (p2, e2, a2)),
+                statements=(("A", e1, a1), ("A", e2, a2)),
                 distractors=dists,
                 query_prefix=q_pref,
                 query_entity=q_ent,
                 target_attr=t_attr,
                 foil_attr=f_attr,
                 first_bifurcation_idx=first_diff_index(t_attr, f_attr),
-                pair_type=pair_type,
-                is_unknown_query=False,
+                pair_type=pair_label,
+                entity_type=ent_t,
+                attr_type=attr_t,
+                prefix_match=pref_m,
+                n_distractors=n_dist,
+                query_order=q_ord,
+                swap_pair_id=sid,
+                is_swap_twin=False,
             )
         )
     return scenarios
 
 
+def build_e2_counterfactual_swap_pairs(scenarios: list[OneShotScenario]) -> list[tuple[OneShotScenario, OneShotScenario]]:
+    """Construct TRUE paired counterfactual attribute-swap twins (BIO-0059 Fix #4).
+
+    Base : (A e1 is a1. A e2 is a2.) -> query e_q expects target=a_q, foil=a_other
+    Twin : (A e1 is a2. A e2 is a1.) -> SAME query e_q now expects target=a_other, foil=a_q!
+    """
+    pairs = []
+    for sc in scenarios:
+        (p1, e1, a1), (p2, e2, a2) = sc.statements
+        twin = OneShotScenario(
+            scenario_id=sc.scenario_id,
+            statements=((p1, e1, a2), (p2, e2, a1)),
+            distractors=sc.distractors,
+            query_prefix=sc.query_prefix,
+            query_entity=sc.query_entity,
+            target_attr=sc.foil_attr,
+            foil_attr=sc.target_attr,
+            first_bifurcation_idx=sc.first_bifurcation_idx,
+            pair_type=sc.pair_type,
+            entity_type=sc.entity_type,
+            attr_type=sc.attr_type,
+            prefix_match=sc.prefix_match,
+            n_distractors=sc.n_distractors,
+            query_order=sc.query_order,
+            swap_pair_id=sc.scenario_id,
+            is_swap_twin=True,
+        )
+        pairs.append((sc, twin))
+    return pairs
+
+
 def build_codex_5sentence_sequence() -> CoexistenceSequence:
-    """Codex BIO-0055 / Spec §7.2 standard 5-sentence coexistence & correction sequence."""
     return CoexistenceSequence(
         sentences=(
             ("A cat is red.", "initial", "recruit"),

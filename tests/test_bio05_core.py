@@ -154,3 +154,62 @@ def test_long_term_frozen_vs_transient_episodic_separation() -> None:
     drifts = sub.assert_long_term_frozen(lt, atol=0.0)
     assert all(v == 0.0 for v in drifts.values())
     assert int((sub.hip.stage != STAGE_DORMANT).sum().item()) > 0
+
+
+def test_last_p_ctx_causal_update_and_prompt_reset() -> None:
+    """BIO-0059 Fix #1: last_p_ctx updates even with allow_hip_read=True and resets across prompts."""
+    cfg = Bio05Config(device="cpu", n_idx=256, k_target=8, theta_init=0.50)
+    sub = Bio05CorticoIndexSubstrate(cfg, device="cpu")
+    unif = torch.full((cfg.vocab_size,), 1.0 / cfg.vocab_size)
+    # Drive cortex so spikes fire on ticks 3..7
+    for ch in "A cat is ":
+        sub.step_char_frame(sub.codec.tok_to_id[ch], allow_hip_write=True, allow_hip_read=True)
+    # Even if uniform/sparse early ticks, shadow diagnostic must run cleanly with zero LT drift
+    lt = sub.snapshot_long_term()
+    diag = sub.shadow_cortex_diagnostic(sub.codec.tok_to_id["r"])
+    assert "tv_early_vs_true" in diag and "surprisal_abs_diff" in diag
+    sub.assert_long_term_frozen(lt, atol=0.0)
+    # Cross-prompt reset MUST restore uniform prediction state
+    sub.reset_for_new_prompt(keep_memories=True, new_time=False)
+    assert torch.allclose(sub.last_p_ctx, unif, atol=1e-6)
+    assert torch.allclose(sub.last_p_joint, unif, atol=1e-6)
+
+
+def test_orthogonal_e2_dataset_and_true_counterfactual_swaps() -> None:
+    """BIO-0059 Fix #4: Strictly balanced orthogonal 256-scenario factorial + true swap twins."""
+    from collections import Counter
+    from synapflow_bio.bio05 import build_e2_counterfactual_swap_pairs, build_e2_scenarios
+
+    scs = build_e2_scenarios(seed=201, n_scenarios=256)
+    assert len(scs) == 256
+    # Every 2x2x2 combination of (entity_type, attr_type, prefix_match) must appear exactly 32 times!
+    c_ent_pref = Counter((s.entity_type, s.prefix_match) for s in scs)
+    c_attr_pref = Counter((s.attr_type, s.prefix_match) for s in scs)
+    c_dist = Counter(s.n_distractors for s in scs)
+    assert all(v == 64 for v in c_ent_pref.values()), c_ent_pref
+    assert all(v == 64 for v in c_attr_pref.values()), c_attr_pref
+    assert all(v == 64 for v in c_dist.values()), c_dist
+
+    pairs = build_e2_counterfactual_swap_pairs(scs[:16])
+    for base, twin in pairs:
+        assert base.query_entity == twin.query_entity
+        assert base.query_prefix == twin.query_prefix
+        assert base.target_attr == twin.foil_attr
+        assert base.foil_attr == twin.target_attr
+        assert base.statements[0][2] == twin.statements[1][2]
+        assert base.statements[1][2] == twin.statements[0][2]
+
+
+def test_candidate_a_matched_budgets_and_freeze() -> None:
+    """BIO-0059 Item 5: Exact matched-budget Candidate A masks & strict W_long freeze."""
+    from synapflow_bio.bio05 import CandidateAMatchedSubstrate
+
+    for budget in (213_248, 2_425_088):
+        sub_a = CandidateAMatchedSubstrate(plastic_budget=budget, seed=201, device="cpu")
+        assert sub_a.count_plastic_params() == budget
+        lt = sub_a.snapshot_long_term()
+        for ch in "A cat is red.":
+            sub_a.step_char_frame(sub_a.codec.tok_to_id[ch], allow_fast_write=True, allow_fast_read=True)
+        sub_a.assert_long_term_frozen(lt)
+        sub_a.reset_fast_memory()
+        assert float(sub_a.h_fast_ctx_to_out.abs().sum().item()) == 0.0

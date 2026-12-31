@@ -254,7 +254,12 @@ class HippocampalIndexPool05:
         x_unit = torch.where(x_norm > 1e-6, x_local / (x_norm + 1e-8), torch.zeros_like(x_local))
         drive = (self.w_k * x_unit).sum(dim=1)  # (N_idx,) in [-1, 1], exact prototype match => 1.0
 
+        # Intrinsic excitability homeostasis on Oja-aligned units (BIO-0059 Fix #2):
+        # prevents aligned neurons (drive ~0.99 vs random ~0.50) from simultaneously bursting >k on tick 1.
         theta_eff = self.theta.clone()
+        if c.plastic_wk and c.theta_oja_homeo > 0.0:
+            aligned_mask = self.stage != STAGE_DORMANT
+            theta_eff = torch.where(aligned_mask, theta_eff + c.theta_oja_homeo, theta_eff)
         if theta_mis_override is not None:
             theta_eff = theta_eff + theta_mis_override
 
@@ -549,7 +554,7 @@ class HippocampalIndexPool05:
             # Novelty-gated excitability burst (Lisman & Grace 2005): lower threshold on Dormant pool
             # during mismatch re-recruitment so fresh neurons win instead of collapsing to k=0 (skip_empty).
             dormant_mask = self.stage == STAGE_DORMANT
-            theta_mis = torch.where(dormant_mask, theta_mis - 0.06, theta_mis)
+            theta_mis = torch.where(dormant_mask, theta_mis - c.novelty_dormant_boost, theta_mis)
 
             _, h_new_norm, k_new = self.run_competition(self.last_c_key, theta_mis_override=theta_mis)
             nz_new = torch.nonzero(h_new_norm > 0, as_tuple=False).squeeze(-1)
