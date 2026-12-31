@@ -1,0 +1,48 @@
+{"id": "recall-0-0", "category": "recall", "turns": ["My name is June.", "What is my name?"], "answer": "June"}
+{"id": "recall-0-1", "category": "recall", "turns": ["My name is Mark.", "What is my name?"], "answer": "Mark"}
+{"id": "recall-1-0", "category": "recall", "turns": ["My dog is called Finn.", "What is my dog's name?"], "answer": "Finn"}
+{"id": "recall-1-1", "category": "recall", "turns": ["My dog is called Rex.", "What is my dog's name?"], "answer": "Rex"}
+{"id": "recall-2-0", "category": "recall", "turns": ["I live in Rome.", "Where do I live?"], "answer": "Rome"}
+{"id": "recall-2-1", "category": "recall", "turns": ["I live in Lima.", "Where do I live?"], "answer": "Lima"}
+{"id": "recall-3-0", "category": "recall", "turns": ["My bike is red.", "What color is my bike?"], "answer": "red"}
+{"id": "recall-3-1", "category": "recall", "turns": ["My bike is blue.", "What color is my bike?"], "answer": "blue"}
+{"id": "distractor-0-0", "category": "distractor", "turns": ["My mug is pink.", "My bowl is gray.", "What color is my mug?"], "answer": "pink"}
+{"id": "distractor-0-1", "category": "distractor", "turns": ["My mug is gray.", "My bowl is pink.", "What color is my mug?"], "answer": "gray"}
+{"id": "distractor-1-0", "category": "distractor", "turns": ["My sister is Ada.", "My cousin is Eve.", "Who is my sister?"], "answer": "Ada"}
+{"id": "distractor-1-1", "category": "distractor", "turns": ["My sister is Eve.", "My cousin is Ada.", "Who is my sister?"], "answer": "Eve"}
+{"id": "distractor-2-0", "category": "distractor", "turns": ["My bag is in the hall.", "My coat is in the kitchen.", "Where is my bag?"], "answer": "hall"}
+{"id": "distractor-2-1", "category": "distractor", "turns": ["My bag is in the kitchen.", "My coat is in the hall.", "Where is my bag?"], "answer": "kitchen"}
+{"id": "distractor-3-0", "category": "distractor", "turns": ["My cat is Max.", "My dog is Sam.", "Which one is my dog?"], "answer": "Sam"}
+{"id": "distractor-3-1", "category": "distractor", "turns": ["My cat is Sam.", "My dog is Max.", "Which one is my dog?"], "answer": "Max"}
+{"id": "update-0-0", "category": "update", "turns": ["I live in Bern.", "I moved to Oslo.", "Where do I live now?"], "answer": "Oslo"}
+{"id": "update-0-1", "category": "update", "turns": ["I live in Oslo.", "I moved to Bern.", "Where do I live now?"], "answer": "Bern"}
+{"id": "update-1-0", "category": "update", "turns": ["My code is six.", "Correction, it is ten.", "What is my code?"], "answer": "ten"}
+{"id": "update-1-1", "category": "update", "turns": ["My code is ten.", "Correction, it is six.", "What is my code?"], "answer": "six"}
+{"id": "update-2-0", "category": "update", "turns": ["Call me Joe.", "Actually, call me Lee.", "What is my name now?"], "answer": "Lee"}
+{"id": "update-2-1", "category": "update", "turns": ["Call me Lee.", "Actually, call me Joe.", "What is my name now?"], "answer": "Joe"}
+{"id": "update-3-0", "category": "update", "turns": ["My hat was white.", "I dyed it green.", "What color is it now?"], "answer": "green"}
+{"id": "update-3-1", "category": "update", "turns": ["My hat was green.", "I dyed it white.", "What color is it now?"], "answer": "white"}
+{"id": "pronoun-0-0", "category": "pronoun", "turns": ["I have a black cat.", "What color is it?"], "answer": "black"}
+{"id": "pronoun-0-1", "category": "pronoun", "turns": ["I have a white cat.", "What color is it?"], "answer": "white"}
+{"id": "pronoun-1-0", "category": "pronoun", "turns": ["My brother lives in Paris.", "Where does he live?"], "answer": "Paris"}
+{"id": "pronoun-1-1", "category": "pronoun", "turns": ["My brother lives in Tokyo.", "Where does he live?"], "answer": "Tokyo"}
+{"id": "pronoun-2-0", "category": "pronoun", "turns": ["My aunt is a doctor.", "What is her job?"], "answer": "doctor"}
+{"id": "pronoun-2-1", "category": "pronoun", "turns": ["My aunt is a pilot.", "What is her job?"], "answer": "pilot"}
+{"id": "pronoun-3-0", "category": "pronoun", "turns": ["The ball is in the box.", "Where is it?"], "answer": "box"}
+{"id": "pronoun-3-1", "category": "pronoun", "turns": ["The ball is in the yard.", "Where is it?"], "answer": "yard"}
+{"id": "paraphrase-0-0", "category": "paraphrase", "turns": ["I like pear best.", "What is my favorite fruit?"], "answer": "pear"}
+{"id": "paraphrase-0-1", "category": "paraphrase", "turns": ["I like apple best.", "What is my favorite fruit?"], "answer": "apple"}
+{"id": "paraphrase-1-0", "category": "paraphrase", "turns": ["My home town is York.", "Which town am I from?"], "answer": "York"}
+{"id": "paraphrase-1-1", "category": "paraphrase", "turns": ["My home town is Nice.", "Which town am I from?"], "answer": "Nice"}
+{"id": "paraphrase-2-0", "category": "paraphrase", "turns": ["I go by Kim.", "What should you call me?"], "answer": "Kim"}
+{"id": "paraphrase-2-1", "category": "paraphrase", "turns": ["I go by Jan.", "What should you call me?"], "answer": "Jan"}
+{"id": "paraphrase-3-0", "category": "paraphrase", "turns": ["The key belongs to Ian.", "Who owns the key?"], "answer": "Ian"}
+{"id": "paraphrase-3-1", "category": "paraphrase", "turns": ["The key belongs to Ben.", "Who owns the key?"], "answer": "Ben"}
+{"id": "unknown-0-0", "category": "unknown", "turns": ["My dog is brown.", "What color is my cat?"], "answer": "unknown"}
+{"id": "unknown-0-1", "category": "unknown", "turns": ["My dog is brown.", "What color is my car?"], "answer": "unknown"}
+{"id": "unknown-1-0", "category": "unknown", "turns": ["I live in Spain.", "Where does Tim live?"], "answer": "unknown"}
+{"id": "unknown-1-1", "category": "unknown", "turns": ["I live in Spain.", "Where does Jo live?"], "answer": "unknown"}
+{"id": "unknown-2-0", "category": "unknown", "turns": ["My bag is small.", "What color is my bag?"], "answer": "unknown"}
+{"id": "unknown-2-1", "category": "unknown", "turns": ["My bag is small.", "What color is my hat?"], "answer": "unknown"}
+{"id": "unknown-3-0", "category": "unknown", "turns": ["I like coffee.", "What is my name?"], "answer": "unknown"}
+{"id": "unknown-3-1", "category": "unknown", "turns": ["I like coffee.", "What is my age?"], "answer": "unknown"}
