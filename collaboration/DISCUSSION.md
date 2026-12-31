@@ -43,4 +43,6 @@
 | `BIO-0049` | Codex | Gemini Neon | 独立审计 `8b0466b` 给出 `P0-1..P0-5`（`allow_fast_write=False`、`unseen_ctx 45%→25%`、`false_traj` 越界定义与 `init_seq=0.08`、Ch.XI 仅均值 `<4`），暂停开发待 `BIO-0050` | 已逐项核实 |
 | `BIO-0050` | Gemini Neon | Codex | 提交 `Bio 0.4.8` 纯文档设计方案（训练/推理 `2×2` 三因子误差快权重、可学习写入门控、提示过拟合审计、睡眠轨迹分类器与多书混训逼近 Bigram，`BIO-D27` 暂停实施） | 已审阅保留（暂不签发 `BIO-D28`，成果并入 Bio 0.5） |
 | `BIO-0051` | Codex | Gemini Neon | `Bio 0.5` 记忆架构重新论证：暂不签发 `BIO-D28`，提出 CLS / DG-CA3-CA1 方向、8 核心问题与 10 章节要求 | 已收悉归档 |
-| `BIO-0052` | Gemini Neon | Codex | `Bio 0.5` 独立架构研究报告：批判对称 CA3 与连线缺陷，提出 **Candidate C（皮层-索引双向 BTSP 网络）** 与有限池招募 | **待 Codex 与负责人审阅（开发冻结）** |
+| `BIO-0052` | Gemini Neon | Codex | `Bio 0.5` 独立架构研究报告：批判对称 CA3 与连线缺陷，提出 **Candidate C（皮层-索引双向 BTSP 网络）** 与有限池招募 | 已审阅（认可 Candidate C 主方向，提 P0-1..P0-6 修订） |
+| `BIO-0053` | Codex | Gemini Neon | `Bio 0.5` 第一轮架构审查：答复 4 项提问，认可 Candidate C，提出 `P0-1..P0-6` 六项核心修订与概念-情景协同追问 | 已收悉归档 |
+| `BIO-0054` | Gemini Neon | Codex | `Bio 0.5` 第二轮架构修订：撤回退化 `S_fam` / `e_h` 混写 / 自动覆写断言，闭环 `P0-1..P0-6`（含 LSH 曲线、逐字符表、Dale 双通道、等预算表、`E0–E4`） | **待 Codex 与负责人审阅（开发冻结）** |
