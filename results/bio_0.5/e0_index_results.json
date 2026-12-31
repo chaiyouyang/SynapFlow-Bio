@@ -1,0 +1,1433 @@
+{
+  "elapsed_s": 125.17,
+  "device": "cuda:0",
+  "seeds": [
+    201,
+    202,
+    203
+  ],
+  "results": [
+    {
+      "summary": {
+        "key_mode": "naive_decay",
+        "fan_split": [
+          18,
+          10,
+          4
+        ],
+        "competition_mode": "lif_wta",
+        "rho_same": 0.5867707331975301,
+        "rho_diff": 0.3592122395833333,
+        "rho_margin": 0.22755849361419678,
+        "jaccard_same": 0.03919259663584076,
+        "jaccard_diff": 0.013670453328180392,
+        "jaccard_margin": 0.025522143307660367,
+        "nn_key_acc": 0.9666666666666667,
+        "nn_idx_acc": 0.18333333333333335,
+        "mean_k_act": 15.183333333333332,
+        "zero_fire_rate": 0.0,
+        "cat_the_rho": 0.7253984610239664,
+        "cat_bat_rho": 0.7215840816497803,
+        "cat_dog_rho": 0.5999722878138224,
+        "tier_q_color_rho": 0.7252649863560995
+      },
+      "per_seed": [
+        {
+          "seed": 201,
+          "key_mode": "naive_decay",
+          "fan_split": [
+            18,
+            10,
+            4
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 12,
+            "the_cat": {
+              "rho": 0.721317708492279,
+              "overlap": 1.0,
+              "jaccard": 0.047619047619047616,
+              "k_act": 10.0
+            },
+            "my_cat": {
+              "rho": 0.73516845703125,
+              "overlap": 0.0,
+              "jaccard": 0.0,
+              "k_act": 18.0
+            },
+            "a_dog": {
+              "rho": 0.6012048125267029,
+              "overlap": 1.0,
+              "jaccard": 0.038461538461538464,
+              "k_act": 15.0
+            },
+            "a_bat": {
+              "rho": 0.700624942779541,
+              "overlap": 1.0,
+              "jaccard": 0.043478260869565216,
+              "k_act": 12.0
+            },
+            "a_rat": {
+              "rho": 0.679878830909729,
+              "overlap": 1.0,
+              "jaccard": 0.038461538461538464,
+              "k_act": 15.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7338791489601135,
+              "overlap": 3.0,
+              "jaccard": 0.13043478260869565,
+              "k_act": 14.0
+            },
+            "tier_q_what": {
+              "rho": 0.7114740610122681,
+              "overlap": 3.0,
+              "jaccard": 0.13636363636363635,
+              "k_act": 13.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.5730406045913696,
+            "rho_diff": 0.3382575809955597,
+            "rho_margin": 0.23478302359580994,
+            "jaccard_same": 0.030392152437446085,
+            "jaccard_diff": 0.0100830556799017,
+            "jaccard_margin": 0.020309096757544387,
+            "nn_key_acc": 1.0,
+            "nn_idx_acc": 0.125,
+            "mean_k_act": 13.75,
+            "zero_fire_rate": 0.0
+          }
+        },
+        {
+          "seed": 202,
+          "key_mode": "naive_decay",
+          "fan_split": [
+            18,
+            10,
+            4
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 18,
+            "the_cat": {
+              "rho": 0.7214164733886719,
+              "overlap": 4.0,
+              "jaccard": 0.12903225806451613,
+              "k_act": 17.0
+            },
+            "my_cat": {
+              "rho": 0.7179532051086426,
+              "overlap": 2.0,
+              "jaccard": 0.058823529411764705,
+              "k_act": 18.0
+            },
+            "a_dog": {
+              "rho": 0.5887049436569214,
+              "overlap": 0.0,
+              "jaccard": 0.0,
+              "k_act": 12.0
+            },
+            "a_bat": {
+              "rho": 0.734182596206665,
+              "overlap": 3.0,
+              "jaccard": 0.09375,
+              "k_act": 17.0
+            },
+            "a_rat": {
+              "rho": 0.7415866851806641,
+              "overlap": 2.0,
+              "jaccard": 0.07142857142857142,
+              "k_act": 12.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7285956144332886,
+              "overlap": 2.0,
+              "jaccard": 0.06896551724137931,
+              "k_act": 13.0
+            },
+            "tier_q_what": {
+              "rho": 0.7019124627113342,
+              "overlap": 3.0,
+              "jaccard": 0.07894736842105263,
+              "k_act": 23.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.5946677327156067,
+            "rho_diff": 0.36149945855140686,
+            "rho_margin": 0.23316827416419983,
+            "jaccard_same": 0.044834031811354376,
+            "jaccard_diff": 0.013321070697142645,
+            "jaccard_margin": 0.03151296111421173,
+            "nn_key_acc": 0.95,
+            "nn_idx_acc": 0.25,
+            "mean_k_act": 17.075,
+            "zero_fire_rate": 0.0
+          }
+        },
+        {
+          "seed": 203,
+          "key_mode": "naive_decay",
+          "fan_split": [
+            18,
+            10,
+            4
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 17,
+            "the_cat": {
+              "rho": 0.7334612011909485,
+              "overlap": 1.0,
+              "jaccard": 0.03125,
+              "k_act": 16.0
+            },
+            "my_cat": {
+              "rho": 0.7410927414894104,
+              "overlap": 2.0,
+              "jaccard": 0.07142857142857142,
+              "k_act": 13.0
+            },
+            "a_dog": {
+              "rho": 0.610007107257843,
+              "overlap": 3.0,
+              "jaccard": 0.10344827586206896,
+              "k_act": 15.0
+            },
+            "a_bat": {
+              "rho": 0.7299447059631348,
+              "overlap": 3.0,
+              "jaccard": 0.11538461538461539,
+              "k_act": 12.0
+            },
+            "a_rat": {
+              "rho": 0.7171913981437683,
+              "overlap": 5.0,
+              "jaccard": 0.17857142857142858,
+              "k_act": 16.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7133201956748962,
+              "overlap": 1.0,
+              "jaccard": 0.03571428571428571,
+              "k_act": 12.0
+            },
+            "tier_q_what": {
+              "rho": 0.7054224014282227,
+              "overlap": 2.0,
+              "jaccard": 0.0625,
+              "k_act": 17.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.592603862285614,
+            "rho_diff": 0.37787967920303345,
+            "rho_margin": 0.21472418308258057,
+            "jaccard_same": 0.042351605658721814,
+            "jaccard_diff": 0.01760723360749683,
+            "jaccard_margin": 0.024744372051224983,
+            "nn_key_acc": 0.95,
+            "nn_idx_acc": 0.175,
+            "mean_k_act": 14.725,
+            "zero_fire_rate": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "key_mode": "dual_fixed_decay",
+        "fan_split": [
+          18,
+          10,
+          4
+        ],
+        "competition_mode": "lif_wta",
+        "rho_same": 0.5689565141995748,
+        "rho_diff": 0.3446413576602936,
+        "rho_margin": 0.22431515653928122,
+        "jaccard_same": 0.036253802305440196,
+        "jaccard_diff": 0.012080598012823475,
+        "jaccard_margin": 0.024173204292616723,
+        "nn_key_acc": 0.9666666666666667,
+        "nn_idx_acc": 0.20833333333333334,
+        "mean_k_act": 15.008333333333333,
+        "zero_fire_rate": 0.0,
+        "cat_the_rho": 0.7081863880157471,
+        "cat_bat_rho": 0.7162127097447714,
+        "cat_dog_rho": 0.5975901881853739,
+        "tier_q_color_rho": 0.7214309771855673
+      },
+      "per_seed": [
+        {
+          "seed": 201,
+          "key_mode": "dual_fixed_decay",
+          "fan_split": [
+            18,
+            10,
+            4
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 14,
+            "the_cat": {
+              "rho": 0.7036019563674927,
+              "overlap": 1.0,
+              "jaccard": 0.043478260869565216,
+              "k_act": 10.0
+            },
+            "my_cat": {
+              "rho": 0.7194769978523254,
+              "overlap": 0.0,
+              "jaccard": 0.0,
+              "k_act": 18.0
+            },
+            "a_dog": {
+              "rho": 0.5987305045127869,
+              "overlap": 1.0,
+              "jaccard": 0.03225806451612903,
+              "k_act": 18.0
+            },
+            "a_bat": {
+              "rho": 0.6941843032836914,
+              "overlap": 1.0,
+              "jaccard": 0.04,
+              "k_act": 12.0
+            },
+            "a_rat": {
+              "rho": 0.6726106405258179,
+              "overlap": 2.0,
+              "jaccard": 0.06896551724137931,
+              "k_act": 17.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7316557765007019,
+              "overlap": 3.0,
+              "jaccard": 0.125,
+              "k_act": 13.0
+            },
+            "tier_q_what": {
+              "rho": 0.7071994543075562,
+              "overlap": 3.0,
+              "jaccard": 0.13043478260869565,
+              "k_act": 12.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.5541070103645325,
+            "rho_diff": 0.32327648997306824,
+            "rho_margin": 0.23083052039146423,
+            "jaccard_same": 0.029286331394170518,
+            "jaccard_diff": 0.010055052817288756,
+            "jaccard_margin": 0.019231278576881762,
+            "nn_key_acc": 0.975,
+            "nn_idx_acc": 0.125,
+            "mean_k_act": 13.975,
+            "zero_fire_rate": 0.0
+          }
+        },
+        {
+          "seed": 202,
+          "key_mode": "dual_fixed_decay",
+          "fan_split": [
+            18,
+            10,
+            4
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 17,
+            "the_cat": {
+              "rho": 0.7062176465988159,
+              "overlap": 4.0,
+              "jaccard": 0.12903225806451613,
+              "k_act": 18.0
+            },
+            "my_cat": {
+              "rho": 0.7032149434089661,
+              "overlap": 2.0,
+              "jaccard": 0.0625,
+              "k_act": 17.0
+            },
+            "a_dog": {
+              "rho": 0.5827404260635376,
+              "overlap": 0.0,
+              "jaccard": 0.0,
+              "k_act": 11.0
+            },
+            "a_bat": {
+              "rho": 0.7270671129226685,
+              "overlap": 3.0,
+              "jaccard": 0.10344827586206896,
+              "k_act": 15.0
+            },
+            "a_rat": {
+              "rho": 0.7373602390289307,
+              "overlap": 2.0,
+              "jaccard": 0.07142857142857142,
+              "k_act": 13.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7225139141082764,
+              "overlap": 2.0,
+              "jaccard": 0.07142857142857142,
+              "k_act": 13.0
+            },
+            "tier_q_what": {
+              "rho": 0.6965308785438538,
+              "overlap": 3.0,
+              "jaccard": 0.075,
+              "k_act": 26.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.5779157876968384,
+            "rho_diff": 0.3480607271194458,
+            "rho_margin": 0.22985506057739258,
+            "jaccard_same": 0.04167440963876341,
+            "jaccard_diff": 0.010285620298862966,
+            "jaccard_margin": 0.03138878933990045,
+            "nn_key_acc": 0.975,
+            "nn_idx_acc": 0.275,
+            "mean_k_act": 16.45,
+            "zero_fire_rate": 0.0
+          }
+        },
+        {
+          "seed": 203,
+          "key_mode": "dual_fixed_decay",
+          "fan_split": [
+            18,
+            10,
+            4
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 18,
+            "the_cat": {
+              "rho": 0.7147395610809326,
+              "overlap": 1.0,
+              "jaccard": 0.02702702702702703,
+              "k_act": 20.0
+            },
+            "my_cat": {
+              "rho": 0.7267944812774658,
+              "overlap": 2.0,
+              "jaccard": 0.06666666666666667,
+              "k_act": 14.0
+            },
+            "a_dog": {
+              "rho": 0.6112996339797974,
+              "overlap": 3.0,
+              "jaccard": 0.1,
+              "k_act": 15.0
+            },
+            "a_bat": {
+              "rho": 0.7273867130279541,
+              "overlap": 3.0,
+              "jaccard": 0.12,
+              "k_act": 10.0
+            },
+            "a_rat": {
+              "rho": 0.7151030898094177,
+              "overlap": 5.0,
+              "jaccard": 0.1724137931034483,
+              "k_act": 16.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7101232409477234,
+              "overlap": 1.0,
+              "jaccard": 0.03571428571428571,
+              "k_act": 11.0
+            },
+            "tier_q_what": {
+              "rho": 0.7016421556472778,
+              "overlap": 2.0,
+              "jaccard": 0.06060606060606061,
+              "k_act": 17.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.5748467445373535,
+            "rho_diff": 0.3625868558883667,
+            "rho_margin": 0.21225988864898682,
+            "jaccard_same": 0.03780066588338665,
+            "jaccard_diff": 0.0159011209223187,
+            "jaccard_margin": 0.021899544961067954,
+            "nn_key_acc": 0.95,
+            "nn_idx_acc": 0.225,
+            "mean_k_act": 14.6,
+            "zero_fire_rate": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "key_mode": "dual_surprisal",
+        "fan_split": [
+          18,
+          10,
+          4
+        ],
+        "competition_mode": "lif_wta",
+        "rho_same": 0.5725218852361044,
+        "rho_diff": 0.33447550733884174,
+        "rho_margin": 0.23804637789726257,
+        "jaccard_same": 0.038260465812474796,
+        "jaccard_diff": 0.011969908267759824,
+        "jaccard_margin": 0.02629055754471497,
+        "nn_key_acc": 0.9583333333333334,
+        "nn_idx_acc": 0.21666666666666665,
+        "mean_k_act": 15.083333333333334,
+        "zero_fire_rate": 0.0,
+        "cat_the_rho": 0.720214863618215,
+        "cat_bat_rho": 0.7180008292198181,
+        "cat_dog_rho": 0.593935509522756,
+        "tier_q_color_rho": 0.7193844318389893
+      },
+      "per_seed": [
+        {
+          "seed": 201,
+          "key_mode": "dual_surprisal",
+          "fan_split": [
+            18,
+            10,
+            4
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 13,
+            "the_cat": {
+              "rho": 0.7154648303985596,
+              "overlap": 1.0,
+              "jaccard": 0.047619047619047616,
+              "k_act": 9.0
+            },
+            "my_cat": {
+              "rho": 0.7316493391990662,
+              "overlap": 0.0,
+              "jaccard": 0.0,
+              "k_act": 18.0
+            },
+            "a_dog": {
+              "rho": 0.595168948173523,
+              "overlap": 1.0,
+              "jaccard": 0.034482758620689655,
+              "k_act": 17.0
+            },
+            "a_bat": {
+              "rho": 0.697258710861206,
+              "overlap": 1.0,
+              "jaccard": 0.041666666666666664,
+              "k_act": 12.0
+            },
+            "a_rat": {
+              "rho": 0.6747833490371704,
+              "overlap": 1.0,
+              "jaccard": 0.03571428571428571,
+              "k_act": 16.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7291959524154663,
+              "overlap": 3.0,
+              "jaccard": 0.13043478260869565,
+              "k_act": 13.0
+            },
+            "tier_q_what": {
+              "rho": 0.7059908509254456,
+              "overlap": 3.0,
+              "jaccard": 0.125,
+              "k_act": 14.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.5589726567268372,
+            "rho_diff": 0.31378108263015747,
+            "rho_margin": 0.2451915740966797,
+            "jaccard_same": 0.03198290219354215,
+            "jaccard_diff": 0.00881415835636649,
+            "jaccard_margin": 0.02316874383717566,
+            "nn_key_acc": 1.0,
+            "nn_idx_acc": 0.225,
+            "mean_k_act": 13.65,
+            "zero_fire_rate": 0.0
+          }
+        },
+        {
+          "seed": 202,
+          "key_mode": "dual_surprisal",
+          "fan_split": [
+            18,
+            10,
+            4
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 18,
+            "the_cat": {
+              "rho": 0.7171912789344788,
+              "overlap": 4.0,
+              "jaccard": 0.12903225806451613,
+              "k_act": 17.0
+            },
+            "my_cat": {
+              "rho": 0.7144522070884705,
+              "overlap": 2.0,
+              "jaccard": 0.06060606060606061,
+              "k_act": 17.0
+            },
+            "a_dog": {
+              "rho": 0.5817566514015198,
+              "overlap": 0.0,
+              "jaccard": 0.0,
+              "k_act": 11.0
+            },
+            "a_bat": {
+              "rho": 0.7302495241165161,
+              "overlap": 2.0,
+              "jaccard": 0.0625,
+              "k_act": 16.0
+            },
+            "a_rat": {
+              "rho": 0.7376421689987183,
+              "overlap": 2.0,
+              "jaccard": 0.06896551724137931,
+              "k_act": 13.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7202975749969482,
+              "overlap": 2.0,
+              "jaccard": 0.07142857142857142,
+              "k_act": 12.0
+            },
+            "tier_q_what": {
+              "rho": 0.6955284476280212,
+              "overlap": 3.0,
+              "jaccard": 0.07317073170731707,
+              "k_act": 26.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.5807244181632996,
+            "rho_diff": 0.33714836835861206,
+            "rho_margin": 0.2435760498046875,
+            "jaccard_same": 0.04183135700079372,
+            "jaccard_diff": 0.011260219001054898,
+            "jaccard_margin": 0.03057113799973882,
+            "nn_key_acc": 0.95,
+            "nn_idx_acc": 0.25,
+            "mean_k_act": 16.625,
+            "zero_fire_rate": 0.0
+          }
+        },
+        {
+          "seed": 203,
+          "key_mode": "dual_surprisal",
+          "fan_split": [
+            18,
+            10,
+            4
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 18,
+            "the_cat": {
+              "rho": 0.7279884815216064,
+              "overlap": 1.0,
+              "jaccard": 0.027777777777777776,
+              "k_act": 19.0
+            },
+            "my_cat": {
+              "rho": 0.7378343343734741,
+              "overlap": 2.0,
+              "jaccard": 0.06666666666666667,
+              "k_act": 14.0
+            },
+            "a_dog": {
+              "rho": 0.6048809289932251,
+              "overlap": 3.0,
+              "jaccard": 0.1,
+              "k_act": 15.0
+            },
+            "a_bat": {
+              "rho": 0.7264942526817322,
+              "overlap": 3.0,
+              "jaccard": 0.1111111111111111,
+              "k_act": 12.0
+            },
+            "a_rat": {
+              "rho": 0.7131907343864441,
+              "overlap": 5.0,
+              "jaccard": 0.16666666666666666,
+              "k_act": 17.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7086597681045532,
+              "overlap": 1.0,
+              "jaccard": 0.03571428571428571,
+              "k_act": 11.0
+            },
+            "tier_q_what": {
+              "rho": 0.7002840042114258,
+              "overlap": 2.0,
+              "jaccard": 0.0625,
+              "k_act": 16.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.5778685808181763,
+            "rho_diff": 0.35249707102775574,
+            "rho_margin": 0.22537150979042053,
+            "jaccard_same": 0.04096713824308851,
+            "jaccard_diff": 0.015835347445858083,
+            "jaccard_margin": 0.025131790797230425,
+            "nn_key_acc": 0.925,
+            "nn_idx_acc": 0.175,
+            "mean_k_act": 14.975,
+            "zero_fire_rate": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "key_mode": "dual_surprisal",
+        "fan_split": [
+          24,
+          8,
+          0
+        ],
+        "competition_mode": "lif_wta",
+        "rho_same": 0.6203676660855612,
+        "rho_diff": 0.3633240759372711,
+        "rho_margin": 0.25704359014829,
+        "jaccard_same": 0.06583278557911616,
+        "jaccard_diff": 0.01657821690661836,
+        "jaccard_margin": 0.0492545686724978,
+        "nn_key_acc": 0.9499999999999998,
+        "nn_idx_acc": 0.3333333333333333,
+        "mean_k_act": 15.208333333333334,
+        "zero_fire_rate": 0.0,
+        "cat_the_rho": 0.7900479634602865,
+        "cat_bat_rho": 0.7884079416592916,
+        "cat_dog_rho": 0.6315909624099731,
+        "tier_q_color_rho": 0.7873582442601522
+      },
+      "per_seed": [
+        {
+          "seed": 201,
+          "key_mode": "dual_surprisal",
+          "fan_split": [
+            24,
+            8,
+            0
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 19,
+            "the_cat": {
+              "rho": 0.7786078453063965,
+              "overlap": 5.0,
+              "jaccard": 0.14705882352941177,
+              "k_act": 20.0
+            },
+            "my_cat": {
+              "rho": 0.798672616481781,
+              "overlap": 7.0,
+              "jaccard": 0.175,
+              "k_act": 28.0
+            },
+            "a_dog": {
+              "rho": 0.629767656326294,
+              "overlap": 2.0,
+              "jaccard": 0.05555555555555555,
+              "k_act": 19.0
+            },
+            "a_bat": {
+              "rho": 0.7789438366889954,
+              "overlap": 4.0,
+              "jaccard": 0.1,
+              "k_act": 25.0
+            },
+            "a_rat": {
+              "rho": 0.7470635771751404,
+              "overlap": 5.0,
+              "jaccard": 0.14705882352941177,
+              "k_act": 20.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7958903908729553,
+              "overlap": 6.0,
+              "jaccard": 0.17647058823529413,
+              "k_act": 21.0
+            },
+            "tier_q_what": {
+              "rho": 0.7797636389732361,
+              "overlap": 5.0,
+              "jaccard": 0.15151515151515152,
+              "k_act": 19.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.6050090789794922,
+            "rho_diff": 0.341325581073761,
+            "rho_margin": 0.2636834979057312,
+            "jaccard_same": 0.06475603025295987,
+            "jaccard_diff": 0.016260464917420458,
+            "jaccard_margin": 0.048495565335539406,
+            "nn_key_acc": 0.975,
+            "nn_idx_acc": 0.425,
+            "mean_k_act": 15.275,
+            "zero_fire_rate": 0.0
+          }
+        },
+        {
+          "seed": 202,
+          "key_mode": "dual_surprisal",
+          "fan_split": [
+            24,
+            8,
+            0
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 22,
+            "the_cat": {
+              "rho": 0.7930312156677246,
+              "overlap": 6.0,
+              "jaccard": 0.16666666666666666,
+              "k_act": 20.0
+            },
+            "my_cat": {
+              "rho": 0.7927369475364685,
+              "overlap": 6.0,
+              "jaccard": 0.14285714285714285,
+              "k_act": 26.0
+            },
+            "a_dog": {
+              "rho": 0.6111568212509155,
+              "overlap": 3.0,
+              "jaccard": 0.07317073170731707,
+              "k_act": 22.0
+            },
+            "a_bat": {
+              "rho": 0.8005853295326233,
+              "overlap": 7.0,
+              "jaccard": 0.21212121212121213,
+              "k_act": 18.0
+            },
+            "a_rat": {
+              "rho": 0.7995371222496033,
+              "overlap": 6.0,
+              "jaccard": 0.17647058823529413,
+              "k_act": 18.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7775564193725586,
+              "overlap": 3.0,
+              "jaccard": 0.08571428571428572,
+              "k_act": 16.0
+            },
+            "tier_q_what": {
+              "rho": 0.7721295356750488,
+              "overlap": 5.0,
+              "jaccard": 0.15625,
+              "k_act": 15.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.6284632682800293,
+            "rho_diff": 0.3657381236553192,
+            "rho_margin": 0.2627251446247101,
+            "jaccard_same": 0.06955254989424371,
+            "jaccard_diff": 0.017405795823016167,
+            "jaccard_margin": 0.05214675407122754,
+            "nn_key_acc": 0.925,
+            "nn_idx_acc": 0.3,
+            "mean_k_act": 15.7,
+            "zero_fire_rate": 0.0
+          }
+        },
+        {
+          "seed": 203,
+          "key_mode": "dual_surprisal",
+          "fan_split": [
+            24,
+            8,
+            0
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 8,
+            "the_cat": {
+              "rho": 0.7985048294067383,
+              "overlap": 3.0,
+              "jaccard": 0.17647058823529413,
+              "k_act": 12.0
+            },
+            "my_cat": {
+              "rho": 0.802981972694397,
+              "overlap": 2.0,
+              "jaccard": 0.07692307692307693,
+              "k_act": 20.0
+            },
+            "a_dog": {
+              "rho": 0.65384840965271,
+              "overlap": 1.0,
+              "jaccard": 0.047619047619047616,
+              "k_act": 14.0
+            },
+            "a_bat": {
+              "rho": 0.7856946587562561,
+              "overlap": 1.0,
+              "jaccard": 0.05555555555555555,
+              "k_act": 11.0
+            },
+            "a_rat": {
+              "rho": 0.7832668423652649,
+              "overlap": 2.0,
+              "jaccard": 0.10526315789473684,
+              "k_act": 13.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7886279225349426,
+              "overlap": 2.0,
+              "jaccard": 0.09523809523809523,
+              "k_act": 15.0
+            },
+            "tier_q_what": {
+              "rho": 0.7596121430397034,
+              "overlap": 4.0,
+              "jaccard": 0.2,
+              "k_act": 16.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.6276306509971619,
+            "rho_diff": 0.38290852308273315,
+            "rho_margin": 0.2447221279144287,
+            "jaccard_same": 0.06318977659014491,
+            "jaccard_diff": 0.016068389979418455,
+            "jaccard_margin": 0.04712138661072646,
+            "nn_key_acc": 0.95,
+            "nn_idx_acc": 0.275,
+            "mean_k_act": 14.65,
+            "zero_fire_rate": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "key_mode": "dual_surprisal",
+        "fan_split": [
+          16,
+          16,
+          0
+        ],
+        "competition_mode": "lif_wta",
+        "rho_same": 0.6203676660855612,
+        "rho_diff": 0.3633240759372711,
+        "rho_margin": 0.25704359014829,
+        "jaccard_same": 0.08593543609004543,
+        "jaccard_diff": 0.02622128487676817,
+        "jaccard_margin": 0.05971415121327727,
+        "nn_key_acc": 0.9499999999999998,
+        "nn_idx_acc": 0.35833333333333334,
+        "mean_k_act": 16.208333333333332,
+        "zero_fire_rate": 0.0,
+        "cat_the_rho": 0.7900479634602865,
+        "cat_bat_rho": 0.7884079416592916,
+        "cat_dog_rho": 0.6315909624099731,
+        "tier_q_color_rho": 0.7873582442601522
+      },
+      "per_seed": [
+        {
+          "seed": 201,
+          "key_mode": "dual_surprisal",
+          "fan_split": [
+            16,
+            16,
+            0
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 13,
+            "the_cat": {
+              "rho": 0.7786078453063965,
+              "overlap": 5.0,
+              "jaccard": 0.17857142857142858,
+              "k_act": 20.0
+            },
+            "my_cat": {
+              "rho": 0.798672616481781,
+              "overlap": 7.0,
+              "jaccard": 0.3888888888888889,
+              "k_act": 12.0
+            },
+            "a_dog": {
+              "rho": 0.629767656326294,
+              "overlap": 2.0,
+              "jaccard": 0.09090909090909091,
+              "k_act": 11.0
+            },
+            "a_bat": {
+              "rho": 0.7789438366889954,
+              "overlap": 7.0,
+              "jaccard": 0.25925925925925924,
+              "k_act": 21.0
+            },
+            "a_rat": {
+              "rho": 0.7470635771751404,
+              "overlap": 5.0,
+              "jaccard": 0.2,
+              "k_act": 17.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7958903908729553,
+              "overlap": 3.0,
+              "jaccard": 0.13636363636363635,
+              "k_act": 12.0
+            },
+            "tier_q_what": {
+              "rho": 0.7797636389732361,
+              "overlap": 5.0,
+              "jaccard": 0.18518518518518517,
+              "k_act": 19.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.6050090789794922,
+            "rho_diff": 0.341325581073761,
+            "rho_margin": 0.2636834979057312,
+            "jaccard_same": 0.08488643836379225,
+            "jaccard_diff": 0.025995481465796864,
+            "jaccard_margin": 0.058890956897995395,
+            "nn_key_acc": 0.975,
+            "nn_idx_acc": 0.3,
+            "mean_k_act": 18.225,
+            "zero_fire_rate": 0.0
+          }
+        },
+        {
+          "seed": 202,
+          "key_mode": "dual_surprisal",
+          "fan_split": [
+            16,
+            16,
+            0
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 10,
+            "the_cat": {
+              "rho": 0.7930312156677246,
+              "overlap": 5.0,
+              "jaccard": 0.3125,
+              "k_act": 11.0
+            },
+            "my_cat": {
+              "rho": 0.7927369475364685,
+              "overlap": 1.0,
+              "jaccard": 0.058823529411764705,
+              "k_act": 8.0
+            },
+            "a_dog": {
+              "rho": 0.6111568212509155,
+              "overlap": 0.0,
+              "jaccard": 0.0,
+              "k_act": 13.0
+            },
+            "a_bat": {
+              "rho": 0.8005853295326233,
+              "overlap": 2.0,
+              "jaccard": 0.1,
+              "k_act": 12.0
+            },
+            "a_rat": {
+              "rho": 0.7995371222496033,
+              "overlap": 3.0,
+              "jaccard": 0.13636363636363635,
+              "k_act": 15.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7775564193725586,
+              "overlap": 2.0,
+              "jaccard": 0.1111111111111111,
+              "k_act": 10.0
+            },
+            "tier_q_what": {
+              "rho": 0.7721295356750488,
+              "overlap": 1.0,
+              "jaccard": 0.047619047619047616,
+              "k_act": 12.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.6284632682800293,
+            "rho_diff": 0.3657381236553192,
+            "rho_margin": 0.2627251446247101,
+            "jaccard_same": 0.06911188941256663,
+            "jaccard_diff": 0.018559145242255628,
+            "jaccard_margin": 0.050552744170311,
+            "nn_key_acc": 0.925,
+            "nn_idx_acc": 0.425,
+            "mean_k_act": 14.6,
+            "zero_fire_rate": 0.0
+          }
+        },
+        {
+          "seed": 203,
+          "key_mode": "dual_surprisal",
+          "fan_split": [
+            16,
+            16,
+            0
+          ],
+          "competition_mode": "lif_wta",
+          "tier_p": {
+            "enc_k_act": 15,
+            "the_cat": {
+              "rho": 0.7985048294067383,
+              "overlap": 3.0,
+              "jaccard": 0.12,
+              "k_act": 13.0
+            },
+            "my_cat": {
+              "rho": 0.802981972694397,
+              "overlap": 7.0,
+              "jaccard": 0.2692307692307692,
+              "k_act": 18.0
+            },
+            "a_dog": {
+              "rho": 0.65384840965271,
+              "overlap": 3.0,
+              "jaccard": 0.1,
+              "k_act": 18.0
+            },
+            "a_bat": {
+              "rho": 0.7856946587562561,
+              "overlap": 2.0,
+              "jaccard": 0.08695652173913043,
+              "k_act": 10.0
+            },
+            "a_rat": {
+              "rho": 0.7832668423652649,
+              "overlap": 3.0,
+              "jaccard": 0.09375,
+              "k_act": 20.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7886279225349426,
+              "overlap": 7.0,
+              "jaccard": 0.2413793103448276,
+              "k_act": 21.0
+            },
+            "tier_q_what": {
+              "rho": 0.7596121430397034,
+              "overlap": 6.0,
+              "jaccard": 0.17647058823529413,
+              "k_act": 25.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.6276306509971619,
+            "rho_diff": 0.38290852308273315,
+            "rho_margin": 0.2447221279144287,
+            "jaccard_same": 0.10380798049377742,
+            "jaccard_diff": 0.03410922792225201,
+            "jaccard_margin": 0.06969875257152541,
+            "nn_key_acc": 0.95,
+            "nn_idx_acc": 0.35,
+            "mean_k_act": 15.8,
+            "zero_fire_rate": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "key_mode": "dual_surprisal",
+        "fan_split": [
+          18,
+          10,
+          4
+        ],
+        "competition_mode": "continuous_topk",
+        "rho_same": 0.5725218852361044,
+        "rho_diff": 0.33447550733884174,
+        "rho_margin": 0.23804637789726257,
+        "jaccard_same": 0.03872487228525667,
+        "jaccard_diff": 0.011521888057669913,
+        "jaccard_margin": 0.027202984227586754,
+        "nn_key_acc": 0.9583333333333334,
+        "nn_idx_acc": 0.20833333333333334,
+        "mean_k_act": 13.783333333333331,
+        "zero_fire_rate": 0.0,
+        "cat_the_rho": 0.720214863618215,
+        "cat_bat_rho": 0.7180008292198181,
+        "cat_dog_rho": 0.593935509522756,
+        "tier_q_color_rho": 0.7193844318389893
+      },
+      "per_seed": [
+        {
+          "seed": 201,
+          "key_mode": "dual_surprisal",
+          "fan_split": [
+            18,
+            10,
+            4
+          ],
+          "competition_mode": "continuous_topk",
+          "tier_p": {
+            "enc_k_act": 13,
+            "the_cat": {
+              "rho": 0.7154648303985596,
+              "overlap": 1.0,
+              "jaccard": 0.047619047619047616,
+              "k_act": 9.0
+            },
+            "my_cat": {
+              "rho": 0.7316493391990662,
+              "overlap": 0.0,
+              "jaccard": 0.0,
+              "k_act": 16.0
+            },
+            "a_dog": {
+              "rho": 0.595168948173523,
+              "overlap": 1.0,
+              "jaccard": 0.03571428571428571,
+              "k_act": 16.0
+            },
+            "a_bat": {
+              "rho": 0.697258710861206,
+              "overlap": 1.0,
+              "jaccard": 0.041666666666666664,
+              "k_act": 12.0
+            },
+            "a_rat": {
+              "rho": 0.6747833490371704,
+              "overlap": 1.0,
+              "jaccard": 0.03571428571428571,
+              "k_act": 16.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7291959524154663,
+              "overlap": 3.0,
+              "jaccard": 0.13043478260869565,
+              "k_act": 13.0
+            },
+            "tier_q_what": {
+              "rho": 0.7059908509254456,
+              "overlap": 3.0,
+              "jaccard": 0.125,
+              "k_act": 14.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.5589726567268372,
+            "rho_diff": 0.31378108263015747,
+            "rho_margin": 0.2451915740966797,
+            "jaccard_same": 0.03311621468200415,
+            "jaccard_diff": 0.008415647290532489,
+            "jaccard_margin": 0.024700567391471664,
+            "nn_key_acc": 1.0,
+            "nn_idx_acc": 0.3,
+            "mean_k_act": 12.9,
+            "zero_fire_rate": 0.0
+          }
+        },
+        {
+          "seed": 202,
+          "key_mode": "dual_surprisal",
+          "fan_split": [
+            18,
+            10,
+            4
+          ],
+          "competition_mode": "continuous_topk",
+          "tier_p": {
+            "enc_k_act": 16,
+            "the_cat": {
+              "rho": 0.7171912789344788,
+              "overlap": 4.0,
+              "jaccard": 0.14285714285714285,
+              "k_act": 16.0
+            },
+            "my_cat": {
+              "rho": 0.7144522070884705,
+              "overlap": 2.0,
+              "jaccard": 0.06666666666666667,
+              "k_act": 16.0
+            },
+            "a_dog": {
+              "rho": 0.5817566514015198,
+              "overlap": 0.0,
+              "jaccard": 0.0,
+              "k_act": 11.0
+            },
+            "a_bat": {
+              "rho": 0.7302495241165161,
+              "overlap": 2.0,
+              "jaccard": 0.06666666666666667,
+              "k_act": 16.0
+            },
+            "a_rat": {
+              "rho": 0.7376421689987183,
+              "overlap": 2.0,
+              "jaccard": 0.07407407407407407,
+              "k_act": 13.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7202975749969482,
+              "overlap": 2.0,
+              "jaccard": 0.07692307692307693,
+              "k_act": 12.0
+            },
+            "tier_q_what": {
+              "rho": 0.6955284476280212,
+              "overlap": 1.0,
+              "jaccard": 0.03225806451612903,
+              "k_act": 16.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.5807244181632996,
+            "rho_diff": 0.33714836835861206,
+            "rho_margin": 0.2435760498046875,
+            "jaccard_same": 0.043714746878938976,
+            "jaccard_diff": 0.011154787545916317,
+            "jaccard_margin": 0.03255995933302266,
+            "nn_key_acc": 0.95,
+            "nn_idx_acc": 0.25,
+            "mean_k_act": 14.75,
+            "zero_fire_rate": 0.0
+          }
+        },
+        {
+          "seed": 203,
+          "key_mode": "dual_surprisal",
+          "fan_split": [
+            18,
+            10,
+            4
+          ],
+          "competition_mode": "continuous_topk",
+          "tier_p": {
+            "enc_k_act": 16,
+            "the_cat": {
+              "rho": 0.7279884815216064,
+              "overlap": 1.0,
+              "jaccard": 0.03225806451612903,
+              "k_act": 16.0
+            },
+            "my_cat": {
+              "rho": 0.7378343343734741,
+              "overlap": 2.0,
+              "jaccard": 0.07142857142857142,
+              "k_act": 14.0
+            },
+            "a_dog": {
+              "rho": 0.6048809289932251,
+              "overlap": 3.0,
+              "jaccard": 0.10714285714285714,
+              "k_act": 15.0
+            },
+            "a_bat": {
+              "rho": 0.7264942526817322,
+              "overlap": 3.0,
+              "jaccard": 0.12,
+              "k_act": 12.0
+            },
+            "a_rat": {
+              "rho": 0.7131907343864441,
+              "overlap": 5.0,
+              "jaccard": 0.18518518518518517,
+              "k_act": 16.0
+            }
+          },
+          "tier_q": {
+            "tier_q_color": {
+              "rho": 0.7086597681045532,
+              "overlap": 1.0,
+              "jaccard": 0.038461538461538464,
+              "k_act": 11.0
+            },
+            "tier_q_what": {
+              "rho": 0.7002840042114258,
+              "overlap": 2.0,
+              "jaccard": 0.06666666666666667,
+              "k_act": 16.0
+            }
+          },
+          "random_pairs": {
+            "n_pairs": 40,
+            "rho_same": 0.5778685808181763,
+            "rho_diff": 0.35249707102775574,
+            "rho_margin": 0.22537150979042053,
+            "jaccard_same": 0.03934365529482688,
+            "jaccard_diff": 0.014995229336560936,
+            "jaccard_margin": 0.024348425958265946,
+            "nn_key_acc": 0.925,
+            "nn_idx_acc": 0.075,
+            "mean_k_act": 13.7,
+            "zero_fire_rate": 0.0
+          }
+        }
+      ]
+    }
+  ]
+}

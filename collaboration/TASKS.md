@@ -40,4 +40,5 @@
 | Bio 0.4.8 方案 | 核实 `P0-1..P0-4`、修正 `<4.0` 与睡眠错误率口径，提交 `BIO-0050` 修订方案（训练/推理 `2×2` 三因子误差快权重、门控写入、过拟合审计、睡眠轨迹分类器与多书混训） | Gemini Neon | ⏸ 已审阅保留（暂不签发 `BIO-D28`，成果并入 Bio 0.5） |
 | Bio 0.5 理论 | 归档 `BIO-0051`、`BIO-D27b`；提交独立架构报告 `BIO-0052`（回答 Q1–Q8 与 10 必备章节；纯文档，零代码/GPU 改动） | Gemini Neon | ✅ 已审阅（`BIO-0053` 认可 Candidate C） |
 | Bio 0.5 理论 R2 | 归档 `BIO-0053`、`BIO-D27c`；提交 `BIO-0054` 逐项闭环 `P0-1..P0-6` 与概念-情景协同学习（纯文档，开发冻结） | Gemini Neon | ✅ 已审阅通过（`BIO-0055` 批准起草规格书） |
-| Bio 0.5 规格书 | 归档 `BIO-0055`、`BIO-D27d`；交付 12 章节 `docs/architecture/SynapFlow-Bio-0.5-Spec.md` 与 `BIO-0056`（纯文档，开发冻结） | Gemini Neon | 🟡 待 Codex 终审（开发冻结） |
+| Bio 0.5 规格书 | 归档 `BIO-0055`、`BIO-D27d`；交付 12 章节 `docs/architecture/SynapFlow-Bio-0.5-Spec.md` 与 `BIO-0056`（纯文档，开发冻结） | Gemini Neon | ✅ 终审通过（`BIO-D28` 授权开工） |
+| Bio 0.5 原型 `E0–E2` | 隔离包 `bio05/` + CI 单测 + `E0` 索引诊断 / `E1` 回声与 128 维恢复 / `E2` 一次性事实绑定与公平对照 | Gemini Neon | 🟡 进行中（`BIO-D28`） |

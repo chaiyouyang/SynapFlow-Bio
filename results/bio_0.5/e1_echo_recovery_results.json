@@ -1,0 +1,102 @@
+{
+  "elapsed_s": 19.64,
+  "device": "cuda:0",
+  "summary": {
+    "echo_after_mean": 0.6190476190476191,
+    "norm_off_gain": 0.04713456910420555,
+    "norm_off_cos": 0.9999769354364328,
+    "norm_off_emit": 0.0,
+    "norm_on_gain": 0.7492242843481477,
+    "norm_on_cos": 0.999999749719941,
+    "norm_on_emit": 0.5666666666666668
+  },
+  "per_seed": [
+    {
+      "seed": 201,
+      "echo_before": 0.0,
+      "echo_train_final": 0.7142857142857143,
+      "echo_after": 0.6428571428571429,
+      "echo_cut_ctx_to_out": 0.0,
+      "echo_silence_char_out": 0.0,
+      "n_c2o_syn": 12171,
+      "oracle_recovery": {
+        "norm_off": {
+          "mean_cos_128": 0.999930774106687,
+          "mean_proj_gain": 0.04436256879983243,
+          "e2e_cortical_emit_acc": 0.0,
+          "e2e_cut_ctx_to_out": 0.0
+        },
+        "norm_on": {
+          "mean_cos_128": 0.9999991901327909,
+          "mean_proj_gain": 0.7497002711461571,
+          "e2e_cortical_emit_acc": 0.6,
+          "e2e_cut_ctx_to_out": 0.0
+        }
+      },
+      "lt_drifts": {
+        "w_hip_to_ctx_drift": 0.0,
+        "cortex_w_drift": 0.0,
+        "cortex_theta_drift": 0.0,
+        "cortex_r_bar_drift": 0.0
+      }
+    },
+    {
+      "seed": 202,
+      "echo_before": 0.0,
+      "echo_train_final": 0.6428571428571429,
+      "echo_after": 0.6071428571428571,
+      "echo_cut_ctx_to_out": 0.0,
+      "echo_silence_char_out": 0.0,
+      "n_c2o_syn": 12156,
+      "oracle_recovery": {
+        "norm_off": {
+          "mean_cos_128": 1.0000000179749173,
+          "mean_proj_gain": 0.04565343739346134,
+          "e2e_cortical_emit_acc": 0.0,
+          "e2e_cut_ctx_to_out": 0.0
+        },
+        "norm_on": {
+          "mean_cos_128": 1.000000029782863,
+          "mean_proj_gain": 0.7481117596811627,
+          "e2e_cortical_emit_acc": 0.5,
+          "e2e_cut_ctx_to_out": 0.0
+        }
+      },
+      "lt_drifts": {
+        "w_hip_to_ctx_drift": 0.0,
+        "cortex_w_drift": 0.0,
+        "cortex_theta_drift": 0.0,
+        "cortex_r_bar_drift": 0.0
+      }
+    },
+    {
+      "seed": 203,
+      "echo_before": 0.0,
+      "echo_train_final": 0.6428571428571429,
+      "echo_after": 0.6071428571428571,
+      "echo_cut_ctx_to_out": 0.0,
+      "echo_silence_char_out": 0.0,
+      "n_c2o_syn": 11930,
+      "oracle_recovery": {
+        "norm_off": {
+          "mean_cos_128": 1.000000014227694,
+          "mean_proj_gain": 0.05138770111932287,
+          "e2e_cortical_emit_acc": 0.0,
+          "e2e_cut_ctx_to_out": 0.0
+        },
+        "norm_on": {
+          "mean_cos_128": 1.0000000292441689,
+          "mean_proj_gain": 0.7498608222171234,
+          "e2e_cortical_emit_acc": 0.6,
+          "e2e_cut_ctx_to_out": 0.0
+        }
+      },
+      "lt_drifts": {
+        "w_hip_to_ctx_drift": 0.0,
+        "cortex_w_drift": 0.0,
+        "cortex_theta_drift": 0.0,
+        "cortex_r_bar_drift": 0.0
+      }
+    }
+  ]
+}
