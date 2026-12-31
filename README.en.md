@@ -6,11 +6,13 @@
 
 [Bio 0.5 candidate specification](docs/architecture/SynapFlow-Bio-0.5-Spec.md) · [Bio 0.4.7 code](src/synapflow_bio/bio047/substrate.py) · [Raw results](results/bio_0.4.7/) · [Reproduction](#reproduce-bio-047) · [Research log](collaboration/PROGRESS.md)
 
-**Bio 0.5 is the latest design. Bio 0.4.7 has the latest published measurements.** The network learns English character patterns and completes some familiar short sequences. Reliable one-shot recall, sleep consolidation, and open-ended conversation remain research goals.
+**Bio 0.5 pilot results** · [Paper in Chinese](docs/papers/) · [Word download](docs/papers/SynapGenesis-Bio-0.5-zh.docx) · [Data](results/bio_0.5/)
 
-## How Bio 0.5 will test one-shot memory
+Across 96 scenarios, the default model scored 68.8% on an internal two-choice probe and 45.3% at the output. It generated no complete attribute correctly. The Bio 0.4.7 results below cover earlier language experiments.
 
-Suppose the network reads `Dax is red. Niv is blue.` once, followed by several distracting sentences. Given `Dax is `, can it produce `red.` and stop on its own? If we swap the colors, does the answer change? This example illustrates a planned test. No Bio 0.5 scores are available yet.
+## How Bio 0.5 tests one-shot memory
+
+Suppose the network reads `Dax is red. Niv is blue.` once, followed by several distracting sentences. Given `Dax is `, can it produce `red.` and stop on its own? If we swap the colors, does the answer change? This example illustrates the task. Paired swaps remain to be tested.
 
 The proposed design separates long-term learning from temporary memory. A **slow-learning cortex** learns language patterns across many characters. A **hippocampal index pool** recruits a small set of neurons in response to context and stores associations in temporary synaptic changes. When a similar cue returns, retrieved activity feeds back into the cortex. Output spikes determine the next character.
 
