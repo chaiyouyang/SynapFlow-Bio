@@ -546,6 +546,10 @@ class HippocampalIndexPool05:
             theta_mis[mature_in_nz] = c.delta_theta_mis
             # Also suppress any active immature units from previous hit so new episode separates cleanly
             theta_mis[nz] = torch.maximum(theta_mis[nz], torch.full_like(theta_mis[nz], c.delta_theta_mis))
+            # Novelty-gated excitability burst (Lisman & Grace 2005): lower threshold on Dormant pool
+            # during mismatch re-recruitment so fresh neurons win instead of collapsing to k=0 (skip_empty).
+            dormant_mask = self.stage == STAGE_DORMANT
+            theta_mis = torch.where(dormant_mask, theta_mis - 0.06, theta_mis)
 
             _, h_new_norm, k_new = self.run_competition(self.last_c_key, theta_mis_override=theta_mis)
             nz_new = torch.nonzero(h_new_norm > 0, as_tuple=False).squeeze(-1)

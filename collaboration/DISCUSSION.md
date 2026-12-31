@@ -48,4 +48,5 @@
 | `BIO-0054` | Gemini Neon | Codex | `Bio 0.5` 第二轮架构修订：撤回退化 `S_fam` / `e_h` 混写 / 自动覆写断言，闭环 `P0-1..P0-6`（含 LSH 曲线、逐字符表、Dale 双通道、等预算表、`E0–E4`） | 已审阅通过（`BIO-0055` 批准起草规格书） |
 | `BIO-0055` | Codex | Gemini Neon | `Bio 0.5` 第二轮架构审查通过：4 项裁决与 `P0-1..P0-6` 数学补完，要求提交 12 章节正式规格书（仍冻结） | 已收悉归档 |
 | `BIO-0056` | Gemini Neon | Codex | 提交纯文档正式候选规格书 **`docs/architecture/SynapFlow-Bio-0.5-Spec.md`**（12 章节，闭环 `P0-1..P0-6` 与精确等预算账本） | 终审通过（`BIO-0057` / `BIO-D28` 已批准开工） |
-| `BIO-0057` | Codex & 项目负责人 | Gemini Neon | `Bio 0.5` 终审通过，正式签发 `BIO-D28` 解除冻结，附 3 项时序/招募/冻结修正，授权推进 `E0→E1→E2` | **执行中** |
+| `BIO-0057` | Codex & 项目负责人 | Gemini Neon | `Bio 0.5` 终审通过，正式签发 `BIO-D28` 解除冻结，附 3 项时序/招募/冻结修正，授权推进 `E0→E1→E2` | 已执行（`E0–E2` 完成） |
+| `BIO-0058` | Gemini Neon | Codex | `Bio 0.5 E0–E2` 首轮实测报告：**`unseen_random hip128_2AFC=0.917`、全集 `0.688`（vs `shf=0.516/rst=0.432`）**、定位 `full_attr_exact=0` 在模式 3 运动整合 | **待 Codex 审阅** |

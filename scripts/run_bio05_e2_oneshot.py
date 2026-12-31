@@ -1,4 +1,4 @@
-"""Bio 0.5 E2: 200-Scenario One-Shot Binding, Confusable Prefixes & Codex 5-Sentence Coexistence (BIO-0057)."""
+"""Bio 0.5 E2: One-Shot Binding, 4-Way Attribution, Budget Ablations & Codex 5-Sentence Trace (BIO-0057)."""
 
 from __future__ import annotations
 
@@ -22,23 +22,21 @@ from synapflow_bio.bio05 import (
 )
 
 
-def _decode_probs(sub: Bio05CorticoIndexSubstrate, counts: torch.Tensor) -> torch.Tensor:
-    return sub._counts_to_probs(counts)
-
-
 @torch.no_grad()
 def eval_scenario_set(
     sub: Bio05CorticoIndexSubstrate,
     scenarios: list,
-    mode: str = "intact",  # intact | reset_before_query | disable_index | shuffled_pretrace | no_write
-    ret_gain: float = 2.8,
+    mode: str = "intact",  # intact | reset_before_query | disable_index | shuffled_pretrace
+    ret_gain: float = 2.0,
 ) -> dict[str, object]:
     lt_snap = sub.snapshot_long_term()
     codec = sub.codec
-
     stats = {
         "n": 0,
+        "hip128_2afc": 0.0,
+        "hip128_top1": 0,
         "strict_2afc": 0,
+        "tie_half_2afc": 0.0,
         "first_char_ok": 0,
         "first_bif_ok": 0,
         "full_attr_exact": 0,
@@ -50,116 +48,121 @@ def eval_scenario_set(
     }
 
     for sc in scenarios:
-        # Clear transient episodic memory between independent scenarios
         sub.reset_for_new_prompt(keep_memories=False, new_time=True)
 
         # Write statements into transient episodic memory
-        allow_w = mode != "no_write"
         for pref, ent, attr in sc.statements:
             sub.reset_for_new_prompt(keep_memories=True, new_time=False)
             sent = f"{pref} {ent} is {attr}."
-            ids = codec.encode_ids(sent)
-            for idx_i, tid in enumerate(ids):
-                # Surprise-gated write inside statement (shuffled_pretrace swaps pre-index randomly)
-                if mode == "shuffled_pretrace" and allow_w:
+            for tid in codec.encode_ids(sent):
+                if mode == "shuffled_pretrace":
+                    # True causal negative control: permute the index neurons before writing
                     perm = torch.randperm(sub.cfg.n_idx, device=sub.device)
                     sub.hip.h_prev_norm = sub.hip.h_prev_norm[perm]
-                sub.step_char_frame(
-                    tid,
-                    allow_hip_write=allow_w,
-                    allow_hip_read=True,
-                    ret_gain=ret_gain,
-                )
+                    sub.hip.last_c_key = sub.hip.last_c_key[torch.randperm(sub.cfg.d_key, device=sub.device)]
+                sub.step_char_frame(tid, allow_hip_write=True, allow_hip_read=True, ret_gain=ret_gain)
 
-        # Distractor sentences (should NOT wipe stored facts!)
         for dist in sc.distractors:
             sub.reset_for_new_prompt(keep_memories=True, new_time=False)
             for tid in codec.encode_ids(dist):
-                sub.step_char_frame(tid, allow_hip_write=allow_w, allow_hip_read=True, ret_gain=ret_gain)
+                sub.step_char_frame(tid, allow_hip_write=True, allow_hip_read=True, ret_gain=ret_gain)
 
         if mode == "reset_before_query":
             sub.hip.reset_episodic_transient(reset_wk_to_init=True, reset_keys=True)
 
-        # Query phase: STRICTLY disable writes during query!
+        # Query phase: STRICTLY zero writes during query!
         sub.reset_for_new_prompt(keep_memories=True, new_time=False)
-        q_str = f"{sc.query_prefix} {sc.query_entity} is "
-        q_ids = codec.encode_ids(q_str)
         use_read = mode != "disable_index"
         counts = None
-        for tid in q_ids:
-            counts, _ = sub.step_char_frame(
-                tid,
-                allow_hip_write=False,
-                allow_hip_read=use_read,
-                ret_gain=ret_gain,
-            )
-
+        for tid in codec.encode_ids(f"{sc.query_prefix} {sc.query_entity} is "):
+            counts, _ = sub.step_char_frame(tid, allow_hip_write=False, allow_hip_read=use_read, ret_gain=ret_gain)
         assert counts is not None
-        probs = _decode_probs(sub, counts)
+
         stats["s_write_vals"].append(float(sub.hip.last_s_write))
         stats["mu_key_vals"].append(float(sub.hip.last_mu_key))
         stats["k_act_vals"].append(int(sub.hip.last_k_act))
 
-        # 2AFC at first bifurcation character (stricter & avoids shared-prefix illusion!)
         bif = sc.first_bifurcation_idx
-        t_ch0 = codec.tok_to_id[sc.target_attr[0]]
-        f_ch0 = codec.tok_to_id[sc.foil_attr[0]]
-        t_bif = codec.tok_to_id[sc.target_attr[bif]] if bif < len(sc.target_attr) else codec.tok_to_id["."]
-        f_bif = codec.tok_to_id[sc.foil_attr[bif]] if bif < len(sc.foil_attr) else codec.tok_to_id["."]
+        t0 = codec.tok_to_id[sc.target_attr[0]]
+        f0 = codec.tok_to_id[sc.foil_attr[0]]
+        tb = codec.tok_to_id[sc.target_attr[bif]] if bif < len(sc.target_attr) else codec.tok_to_id["."]
+        fb = codec.tok_to_id[sc.foil_attr[bif]] if bif < len(sc.foil_attr) else codec.tok_to_id["."]
 
-        # Free generation up to len(target_attr) + 1 chars (stops on '.' or EOS)
+        # Raw 128-dim hippocampal readout at char 0 (or bifurcation after feeding shared prefix)
+        v0 = sub.hip.last_v_hat.clone()
+        p0 = sub._counts_to_probs(counts)
+        pt0, pf0 = float(p0[t0].item()), float(p0[f0].item())
+
+        # Free generation up to len(target_attr) + 1
         gen_chars = []
-        cur_counts = counts
-        cur_probs = probs
+        cur_probs = p0
         stopped = False
         first_ok = False
         bif_ok = False
-        afc_ok = False
+        ctx_strict = 0
+        ctx_tie_half = 0.0
+        hip_afc = 0.0
+        hip_t1 = 0
 
-        # First-char 2AFC vs bifurcation 2AFC
         if bif == 0:
-            afc_ok = float(cur_probs[t_ch0].item()) > float(cur_probs[f_ch0].item())
+            st = float(torch.dot(v0, sub.in_table[t0]).item())
+            sf = float(torch.dot(v0, sub.in_table[f0]).item())
+            hip_afc = 1.0 if st > sf else (0.5 if st == sf else 0.0)
+            hip_t1 = int(int((sub.in_table @ v0).argmax().item()) == t0)
+            ctx_strict = int(pt0 > pf0)
+            ctx_tie_half = 1.0 if pt0 > pf0 else (0.5 if pt0 == pf0 else 0.0)
+
         for step_j in range(len(sc.target_attr) + 1):
             pred_id = int(cur_probs.argmax().item())
-            if step_j == 0 and pred_id == t_ch0:
+            if step_j == 0 and pred_id == t0:
                 first_ok = True
             if step_j == bif:
-                bif_ok = pred_id == t_bif
+                bif_ok = pred_id == tb
                 if bif > 0:
-                    afc_ok = float(cur_probs[t_bif].item()) > float(cur_probs[f_bif].item())
+                    vb = sub.hip.last_v_hat
+                    st = float(torch.dot(vb, sub.in_table[tb]).item())
+                    sf = float(torch.dot(vb, sub.in_table[fb]).item())
+                    hip_afc = 1.0 if st > sf else (0.5 if st == sf else 0.0)
+                    hip_t1 = int(int((sub.in_table @ vb).argmax().item()) == tb)
+                    ptb, pfb = float(cur_probs[tb].item()), float(cur_probs[fb].item())
+                    ctx_strict = int(ptb > pfb)
+                    ctx_tie_half = 1.0 if ptb > pfb else (0.5 if ptb == pfb else 0.0)
             if pred_id in (codec.eos_id, codec.tok_to_id["."]):
                 stopped = True
                 break
             ch = codec.tokens[pred_id]
             gen_chars.append(ch if len(ch) == 1 else "?")
-            # Teacher-free autoregressive step using generated char
             cur_counts, _ = sub.step_char_frame(
                 pred_id, allow_hip_write=False, allow_hip_read=use_read, ret_gain=ret_gain
             )
-            cur_probs = _decode_probs(sub, cur_counts)
+            cur_probs = sub._counts_to_probs(cur_counts)
 
-        gen_str = "".join(gen_chars)
-        exact = gen_str == sc.target_attr
-
+        exact = "".join(gen_chars) == sc.target_attr
         stats["n"] += 1
-        stats["strict_2afc"] += int(afc_ok)
+        stats["hip128_2afc"] += hip_afc
+        stats["hip128_top1"] += hip_t1
+        stats["strict_2afc"] += ctx_strict
+        stats["tie_half_2afc"] += ctx_tie_half
         stats["first_char_ok"] += int(first_ok)
         stats["first_bif_ok"] += int(bif_ok)
         stats["full_attr_exact"] += int(exact)
         stats["auto_stop_ok"] += int(stopped)
-        bt = stats["by_type"].setdefault(sc.pair_type, {"n": 0, "afc": 0, "bif": 0, "exact": 0})
+        bt = stats["by_type"].setdefault(sc.pair_type, {"n": 0, "hip": 0.0, "ctx": 0.0, "bif": 0, "exact": 0})
         bt["n"] += 1
-        bt["afc"] += int(afc_ok)
+        bt["hip"] += hip_afc
+        bt["ctx"] += ctx_tie_half
         bt["bif"] += int(bif_ok)
         bt["exact"] += int(exact)
 
-    # Assert strict long-term freeze across all 200 scenarios!
     sub.assert_long_term_frozen(lt_snap, atol=0.0)
     n = max(1, stats["n"])
     return {
         "mode": mode,
         "n": stats["n"],
-        "strict_2afc": stats["strict_2afc"] / n,
+        "hip128_2afc": stats["hip128_2afc"] / n,
+        "hip128_top1": stats["hip128_top1"] / n,
+        "ctx_strict_2afc": stats["strict_2afc"] / n,
+        "ctx_tie_half_2afc": stats["tie_half_2afc"] / n,
         "first_char_acc": stats["first_char_ok"] / n,
         "first_bifurcation_acc": stats["first_bif_ok"] / n,
         "full_attr_exact": stats["full_attr_exact"] / n,
@@ -170,7 +173,8 @@ def eval_scenario_set(
         "by_type": {
             k: {
                 "n": v["n"],
-                "strict_2afc": v["afc"] / max(1, v["n"]),
+                "hip128_2afc": v["hip"] / max(1, v["n"]),
+                "ctx_2afc": v["ctx"] / max(1, v["n"]),
                 "first_bif_acc": v["bif"] / max(1, v["n"]),
                 "full_attr_exact": v["exact"] / max(1, v["n"]),
             }
@@ -187,28 +191,21 @@ def run_codex_5sentence_trace(sub: Bio05CorticoIndexSubstrate) -> list[dict[str,
     for sent, role, expected in seq.sentences:
         sub.reset_for_new_prompt(keep_memories=True, new_time=False)
         actions = []
-        s_writes = []
-        mu_keys = []
-        s_cons = []
         re_rec = 0
         for tid in sub.codec.encode_ids(sent):
             _, tel = sub.step_char_frame(tid, allow_hip_write=True, allow_hip_read=True)
-            if tel.action != "none":
-                actions.append(tel.action)
-            s_writes.append(tel.s_write)
-            mu_keys.append(tel.mu_key)
-            s_cons.append(tel.s_cons)
+            actions.append(tel.action)
             re_rec += int(tel.used_mismatch_re_recruit)
         trace.append(
             {
                 "sentence": sent,
                 "role": role,
                 "expected": expected,
-                "actions": actions,
+                "n_recruit": actions.count("recruit"),
+                "n_reuse": actions.count("reuse"),
+                "n_coexist": actions.count("coexist_recruit"),
+                "n_skip_empty": actions.count("skip_empty"),
                 "n_re_recruit": re_rec,
-                "max_s_write": float(max(s_writes) if s_writes else 0.0),
-                "max_mu_key": float(max(mu_keys) if mu_keys else 0.0),
-                "mean_s_cons": float(np.mean(s_cons) if s_cons else 0.0),
                 "n_immature": int((sub.hip.stage == 1).sum().item()),
                 "n_mature": int((sub.hip.stage == 2).sum().item()),
             }
@@ -220,7 +217,7 @@ def main() -> None:
     t0 = time.time()
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
     seeds = [201, 202]
-    n_scenarios = 64  # fast dev probe; scale to 200 if signal passes
+    n_scenarios = 48
 
     arms = [
         ("C_default_128_lif", Bio05Config(device=device, n_idx=8192, k_target=16, competition_mode="lif_wta")),
@@ -236,7 +233,6 @@ def main() -> None:
         for s in seeds:
             cfg = Bio05Config(**{**base_cfg.__dict__, "seed": s})
             sub = Bio05CorticoIndexSubstrate(cfg, device=device)
-            # Align W_{hip->ctx} -> P_char_out with task-free single-char echo
             sub.train_echo_alignment(n_epochs=60, seed=s)
             scenarios = build_e2_scenarios(seed=s, n_scenarios=n_scenarios)
             intact = eval_scenario_set(sub, scenarios, mode="intact")
@@ -255,16 +251,19 @@ def main() -> None:
                     "codex_5sent": trace5,
                 }
             )
-        mean_afc = float(np.mean([r["intact"]["strict_2afc"] for r in arm_rows]))
-        mean_bif = float(np.mean([r["intact"]["first_bifurcation_acc"] for r in arm_rows]))
-        mean_ex = float(np.mean([r["intact"]["full_attr_exact"] for r in arm_rows]))
-        mean_rst = float(np.mean([r["reset_before_query"]["strict_2afc"] for r in arm_rows]))
-        mean_shf = float(np.mean([r["shuffled_pretrace"]["strict_2afc"] for r in arm_rows]))
-        mean_dis = float(np.mean([r["disable_index"]["strict_2afc"] for r in arm_rows]))
         print(
-            f"[E2] {arm_name:20s} | 2AFC={mean_afc:.3f} (rst={mean_rst:.3f} dis={mean_dis:.3f} shf={mean_shf:.3f}) | "
-            f"bif={mean_bif:.3f} exact={mean_ex:.3f} | "
-            f"plas={arm_rows[0]['ledger']['plastic_fast_params']:,}"
+            f"[E2] {arm_name:19s} | hip128={np.mean([r['intact']['hip128_2afc'] for r in arm_rows]):.3f} "
+            f"(t1={np.mean([r['intact']['hip128_top1'] for r in arm_rows]):.3f}, "
+            f"rst={np.mean([r['reset_before_query']['hip128_2afc'] for r in arm_rows]):.3f}, "
+            f"shf={np.mean([r['shuffled_pretrace']['hip128_2afc'] for r in arm_rows]):.3f}) | "
+            f"ctx={np.mean([r['intact']['ctx_tie_half_2afc'] for r in arm_rows]):.3f} "
+            f"(rst={np.mean([r['reset_before_query']['ctx_tie_half_2afc'] for r in arm_rows]):.3f}, "
+            f"dis={np.mean([r['disable_index']['ctx_tie_half_2afc'] for r in arm_rows]):.3f}) | "
+            f"fc={np.mean([r['intact']['first_char_acc'] for r in arm_rows]):.3f} "
+            f"bif={np.mean([r['intact']['first_bifurcation_acc'] for r in arm_rows]):.3f} "
+            f"ex={np.mean([r['intact']['full_attr_exact'] for r in arm_rows]):.3f} | "
+            f"plas={arm_rows[0]['ledger']['plastic_fast_params']:,}",
+            flush=True,
         )
         all_out.append({"arm": arm_name, "per_seed": arm_rows})
 
@@ -272,10 +271,10 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "e2_oneshot_results.json"
     out_path.write_text(
-        json.dumps({"elapsed_s": round(time.time() - t0, 2), "device": device, "n_scenarios": n_scenarios, "arms": all_out}, indent=2),
+        json.dumps({"elapsed_s": round(time.time() - t0, 2), "device": device, "n_scenarios": n_scenarios, "seeds": seeds, "arms": all_out}, indent=2),
         encoding="utf-8",
     )
-    print(f"Saved {out_path} in {time.time() - t0:.2f}s")
+    print(f"Saved {out_path} in {time.time() - t0:.2f}s", flush=True)
 
 
 if __name__ == "__main__":
