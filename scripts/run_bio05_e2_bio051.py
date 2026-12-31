@@ -81,6 +81,7 @@ def _score_one_c(
     snap: dict[str, object],
     use_read: bool,
     ret_gain: float,
+    use_injection: bool = True,
 ) -> dict[str, object]:
     codec = sub.codec
     bif = sc.first_bifurcation_idx
@@ -94,7 +95,10 @@ def _score_one_c(
     forced_q = f"{sc.query_prefix} {sc.query_entity} is " + sc.target_attr[:bif]
     counts_a = None
     for tid in codec.encode_ids(forced_q):
-        counts_a, _ = sub.step_char_frame(tid, allow_hip_write=False, allow_hip_read=use_read, ret_gain=ret_gain)
+        counts_a, _ = sub.step_char_frame(
+            tid, allow_hip_write=False, allow_hip_read=use_read,
+            allow_hip_injection=use_injection, ret_gain=ret_gain,
+        )
     assert counts_a is not None
     v_b = sub.hip.last_v_hat
     st = float(torch.dot(v_b, sub.in_table[tb]).item())
@@ -120,7 +124,10 @@ def _score_one_c(
     q_ids = codec.encode_ids(f"{sc.query_prefix} {sc.query_entity} is ")
     cur_c = None
     for tid in q_ids:
-        cur_c, _ = sub.step_char_frame(tid, allow_hip_write=False, allow_hip_read=use_read, ret_gain=ret_gain)
+        cur_c, _ = sub.step_char_frame(
+            tid, allow_hip_write=False, allow_hip_read=use_read,
+            allow_hip_injection=use_injection, ret_gain=ret_gain,
+        )
     assert cur_c is not None
     gen_chars = []
     stopped = False
@@ -140,7 +147,10 @@ def _score_one_c(
             break
         ch = codec.tokens[pred_id]
         gen_chars.append(ch if len(ch) == 1 else "?")
-        cur_c, _ = sub.step_char_frame(pred_id, allow_hip_write=False, allow_hip_read=use_read, ret_gain=ret_gain)
+        cur_c, _ = sub.step_char_frame(
+            pred_id, allow_hip_write=False, allow_hip_read=use_read,
+            allow_hip_injection=use_injection, ret_gain=ret_gain,
+        )
 
     gen_str = "".join(gen_chars)
     exact = int(gen_str == sc.target_attr)
@@ -189,7 +199,7 @@ def eval_arm_c(
     lt_snap = sub.snapshot_long_term()
     scenarios = build_e2_scenarios(seed=seed, n_scenarios=n_scenarios)
 
-    modes = ["intact", "reset_before_query", "shuffled_pretrace", "disable_index"]
+    modes = ["intact", "reset_before_query", "shuffled_pretrace", "disable_retrieval", "disable_injection"]
     if run_2x2:
         modes.append("train_off_test_on")  # equivalent to no_write / allow_write=False
 
@@ -200,14 +210,15 @@ def eval_arm_c(
 
     for mode in modes:
         allow_w = mode != "train_off_test_on"
-        use_r = mode != "disable_index"
+        use_r = mode != "disable_retrieval"
         recs = []
         for sc in scenarios:
             enc = _encode_scenario_c(sub, sc, mode=mode, allow_write=allow_w, ret_gain=cfg.ret_gain)
             if mode == "intact":
                 all_ks.extend(enc["ks"])
                 total_hits += enc["hits"]
-            r = _score_one_c(sub, sc, enc["snap"], use_read=use_r, ret_gain=cfg.ret_gain)
+            r = _score_one_c(sub, sc, enc["snap"], use_read=use_r,
+                             use_injection=mode != "disable_injection", ret_gain=cfg.ret_gain)
             r["mean_k_sc"] = float(np.mean(enc["ks"])) if enc["ks"] else 0.0
             recs.append(r)
         if mode == "intact":
@@ -426,7 +437,12 @@ def eval_arm_a(
     }
 
 
+E2_FROZEN = True
+
+
 def main() -> None:
+    if E2_FROZEN:
+        raise SystemExit("E2 frozen after BIO-R04: historical benchmark cannot establish binding.")
     ap = argparse.ArgumentParser()
     ap.add_argument("--arms", type=str, required=True)
     ap.add_argument("--seeds", type=str, default="201,202,203,204,205")

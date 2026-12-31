@@ -160,8 +160,13 @@ class Bio05CorticoIndexSubstrate:
         silence_char_out: bool = False,
         train_h2c: bool = False,
         ret_gain: float = 2.6,
+        *,
+        allow_hip_injection: bool = True,
     ) -> tuple[torch.Tensor, HipStepTelemetry]:
         """Execute one full T_frame=12 character cycle following BIO-0057 Fix #1 clock mapping.
+
+        allow_hip_read controls internal retrieval. allow_hip_injection only
+        gates the projection to cortex. Both must be on for cortical feedback.
 
         Ticks 1..5 : ENC half-window (compute causal error, 2x2 write using h_prev or h_new).
         Tick  6    : RET burst sub-clock (T_hip=8 LIF-WTA micro-steps inside tick 6).
@@ -207,25 +212,27 @@ class Bio05CorticoIndexSubstrate:
         # --- Tick 6: RET burst sub-clock (T_hip = 8 LIF-WTA micro-steps inside tick 6) ---
         s_slow, s_fast = self._get_ctx_vectors()
         c_key = self.hip.update_key_context(s_slow, s_fast, surprisal_t=surprisal_t, drift_time=True)
-        self.hip.enqueue_retrieval_burst_tick6(c_key)
+        self.hip.enqueue_retrieval_burst_tick6(c_key, retrieve=allow_hip_read)
         spk = self.cortex.step_one_tick(ext_current=ext_enc, tick_in_frame=5, w_override=w_ov)
         if silence_char_out:
             spk[self.cortex.sl_char_out] = 0.0
         out_counts_ctx = out_counts_ctx + spk[self.cortex.sl_char_out]
 
         # --- Tick 7: Real GABAergic interneuron P_hip_inh step (delay=1) ---
-        self.hip.step_retrieval_interneuron_tick7()
+        if allow_hip_read:
+            self.hip.step_retrieval_interneuron_tick7()
         spk = self.cortex.step_one_tick(ext_current=ext_enc, tick_in_frame=6, w_override=w_ov)
         if silence_char_out:
             spk[self.cortex.sl_char_out] = 0.0
         out_counts_ctx = out_counts_ctx + spk[self.cortex.sl_char_out]
 
         # --- Ticks 8..12: Matched E/I arrives at P_hip_val -> W_{hip->ctx} -> P_ctx_fast -> P_char_out ---
-        v_hat_128 = self.hip.readout_hip_val_tick8()
+        v_hat_128 = self.hip.readout_hip_val_tick8() if allow_hip_read else self.hip.last_v_hat
+        inject = allow_hip_read and allow_hip_injection
         out_counts_joint = torch.zeros(c.n_char_out, device=self.device, dtype=torch.float32)
 
         ret_drive = torch.zeros(c.n_ctx_fast, device=self.device, dtype=torch.float32)
-        if allow_hip_read and float(v_hat_128.abs().sum().item()) > 1e-6:
+        if inject and float(v_hat_128.abs().sum().item()) > 1e-6:
             ret_drive = self._compute_ret_drive(v_hat_128, ret_gain=ret_gain, sparse_k=64)
             self.last_retrieval_drive_norm = float(ret_drive.norm().item())
         else:
@@ -234,15 +241,13 @@ class Bio05CorticoIndexSubstrate:
         ext_ret = torch.zeros(self.cortex.n_total, device=self.device, dtype=torch.float32)
         sl_cf = self.cortex.sl_ctx_fast
         sl_co = self.cortex.sl_char_out
-        if allow_hip_read and self.last_retrieval_drive_norm > 0.0:
+        if inject and self.last_retrieval_drive_norm > 0.0:
             ext_ret[sl_cf] = ret_drive
         for tick in range(c.t_hip_burst_tick + c.delay_exc, c.t_frame + 1):
             spk = self.cortex.step_one_tick(ext_current=ext_ret, tick_in_frame=tick - 1, w_override=w_ov)
             if silence_char_out:
                 spk[sl_co] = 0.0
             out_counts_joint = out_counts_joint + spk[sl_co]
-            if not allow_hip_read:
-                out_counts_ctx = out_counts_ctx + spk[sl_co]
 
         p_joint = self._counts_to_probs(out_counts_joint)
         # BIO-0059 Fix #1: ALWAYS update last_p_ctx from causal cortex-only spikes (ticks 3..7, pre-hip arrival!)
@@ -254,7 +259,7 @@ class Bio05CorticoIndexSubstrate:
         self.last_p_ctx = p_ctx
 
         # Optional local e-prop/DFA learning on W_{hip->ctx} (ONLY during E1 echo / training!)
-        if train_h2c and float(v_hat_128.abs().sum().item()) > 1e-6:
+        if inject and train_h2c and float(v_hat_128.abs().sum().item()) > 1e-6:
             self.z_hip = c.lambda_z_hip * self.z_hip + v_hat_128
             psi = torch.clamp(1.0 - (self.cortex.v[sl_cf] - self.cortex.theta[sl_cf]).abs(), min=0.0)
             self.e_hip = 0.5 * self.e_hip + psi[:, None] * self.z_hip[None, :]
@@ -444,26 +449,6 @@ class Bio05CorticoIndexSubstrate:
         """
         ctx_snap = self.cortex.snapshot_full_state()
         hip_snap = self.hip.snapshot_episodic()
-        key_state = (
-            self.hip.c_sal.clone(),
-            self.hip.c_sal_bar.clone(),
-            self.hip.c_frame.clone(),
-            self.hip.c_frame_bar.clone(),
-            self.hip.c_time.clone(),
-            self.hip.h_prev.clone(),
-            self.hip.h_prev_norm.clone(),
-            self.hip.last_c_key.clone(),
-            self.hip.last_v_hat.clone(),
-            float(self.hip.s_prev),
-            float(self.hip.s_sent_bar),
-            float(self.hip.last_s_write),
-            float(self.hip.last_mu_key),
-            int(self.hip.last_k_act),
-            float(self.hip.last_alpha_key),
-            self.hip._exc_delay_val.clone(),
-            self.hip._inh_interneuron_in.clone(),
-            self.hip._inh_interneuron_state.clone(),
-        )
         p_ctx_bak = self.last_p_ctx.clone()
         p_joint_bak = self.last_p_joint.clone()
         s_pert_bak = float(self.last_s_perturb)
@@ -476,13 +461,6 @@ class Bio05CorticoIndexSubstrate:
         # Restore exact frame-start state
         self.cortex.restore_full_state(ctx_snap)
         self.hip.restore_episodic(hip_snap)
-        (
-            self.hip.c_sal, self.hip.c_sal_bar, self.hip.c_frame, self.hip.c_frame_bar,
-            self.hip.c_time, self.hip.h_prev, self.hip.h_prev_norm, self.hip.last_c_key,
-            self.hip.last_v_hat, self.hip.s_prev, self.hip.s_sent_bar, self.hip.last_s_write,
-            self.hip.last_mu_key, self.hip.last_k_act, self.hip.last_alpha_key,
-            self.hip._exc_delay_val, self.hip._inh_interneuron_in, self.hip._inh_interneuron_state,
-        ) = key_state
         self.last_p_ctx = p_ctx_bak
         self.last_p_joint = p_joint_bak
         self.last_s_perturb = s_pert_bak

@@ -6,6 +6,8 @@ SynapFlow Bio 研究一个问题：**一个从零训练的脉冲神经网络，�
 
 [Bio 0.5 候选规格书](docs/architecture/SynapFlow-Bio-0.5-Spec.md) · [Bio 0.4.7 源码](src/synapflow_bio/bio047/substrate.py) · [原始数据](results/bio_0.4.7/) · [复现实验](#复现-bio-047) · [研发日志](collaboration/PROGRESS.md)
 
+**E2 已冻结。** 仅靠最近 8 个字符的缓存就能答对新版 1,280 题中的 1,220 题。E2 无法区分表面续写与实体绑定。下一阶段只验收留出句式上的表征不变性和 R-Bind 相对最强基线的优势。[勘误与验收标准](docs/papers/BIO-R04.md)
+
 **Bio 0.5 首轮实测** · [中文论文](docs/papers/) · [下载 Word](docs/papers/SynapGenesis-Bio-0.5-zh.docx) · [实验数据](results/bio_0.5/)
 
 在 96 个场景中，默认模型的内部二选一得分为 68.8%，输出层得分为 45.3%，完整属性生成正确 0 次。下文保留 Bio 0.4.7 的语言实验结果。

@@ -26,9 +26,11 @@ from synapflow_bio.bio05 import (
 def eval_scenario_set(
     sub: Bio05CorticoIndexSubstrate,
     scenarios: list,
-    mode: str = "intact",  # intact | reset_before_query | disable_index | shuffled_pretrace
+    mode: str = "intact",  # intact | reset_before_query | disable_retrieval | disable_injection | shuffled_pretrace
     ret_gain: float = 2.0,
 ) -> dict[str, object]:
+    if mode not in {"intact", "reset_before_query", "disable_retrieval", "disable_injection", "shuffled_pretrace"}:
+        raise ValueError(f"Unknown control: {mode}")
     lt_snap = sub.snapshot_long_term()
     codec = sub.codec
     stats = {
@@ -72,10 +74,14 @@ def eval_scenario_set(
 
         # Query phase: STRICTLY zero writes during query!
         sub.reset_for_new_prompt(keep_memories=True, new_time=False)
-        use_read = mode != "disable_index"
+        use_read = mode != "disable_retrieval"
+        use_injection = mode != "disable_injection"
         counts = None
         for tid in codec.encode_ids(f"{sc.query_prefix} {sc.query_entity} is "):
-            counts, _ = sub.step_char_frame(tid, allow_hip_write=False, allow_hip_read=use_read, ret_gain=ret_gain)
+            counts, _ = sub.step_char_frame(
+                tid, allow_hip_write=False, allow_hip_read=use_read,
+                allow_hip_injection=use_injection, ret_gain=ret_gain,
+            )
         assert counts is not None
 
         stats["s_write_vals"].append(float(sub.hip.last_s_write))
@@ -108,7 +114,7 @@ def eval_scenario_set(
             st = float(torch.dot(v0, sub.in_table[t0]).item())
             sf = float(torch.dot(v0, sub.in_table[f0]).item())
             hip_afc = 1.0 if st > sf else (0.5 if st == sf else 0.0)
-            hip_t1 = int(int((sub.in_table @ v0).argmax().item()) == t0)
+            hip_t1 = int(use_read and int((sub.in_table @ v0).argmax().item()) == t0)
             ctx_strict = int(pt0 > pf0)
             ctx_tie_half = 1.0 if pt0 > pf0 else (0.5 if pt0 == pf0 else 0.0)
 
@@ -123,7 +129,7 @@ def eval_scenario_set(
                     st = float(torch.dot(vb, sub.in_table[tb]).item())
                     sf = float(torch.dot(vb, sub.in_table[fb]).item())
                     hip_afc = 1.0 if st > sf else (0.5 if st == sf else 0.0)
-                    hip_t1 = int(int((sub.in_table @ vb).argmax().item()) == tb)
+                    hip_t1 = int(use_read and int((sub.in_table @ vb).argmax().item()) == tb)
                     ptb, pfb = float(cur_probs[tb].item()), float(cur_probs[fb].item())
                     ctx_strict = int(ptb > pfb)
                     ctx_tie_half = 1.0 if ptb > pfb else (0.5 if ptb == pfb else 0.0)
@@ -133,7 +139,8 @@ def eval_scenario_set(
             ch = codec.tokens[pred_id]
             gen_chars.append(ch if len(ch) == 1 else "?")
             cur_counts, _ = sub.step_char_frame(
-                pred_id, allow_hip_write=False, allow_hip_read=use_read, ret_gain=ret_gain
+                pred_id, allow_hip_write=False, allow_hip_read=use_read,
+                allow_hip_injection=use_injection, ret_gain=ret_gain,
             )
             cur_probs = sub._counts_to_probs(cur_counts)
 
@@ -213,7 +220,12 @@ def run_codex_5sentence_trace(sub: Bio05CorticoIndexSubstrate) -> list[dict[str,
     return trace
 
 
+E2_FROZEN = True
+
+
 def main() -> None:
+    if E2_FROZEN:
+        raise SystemExit("E2 frozen after BIO-R04: historical benchmark cannot establish binding.")
     t0 = time.time()
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
     seeds = [201, 202]
@@ -237,7 +249,8 @@ def main() -> None:
             scenarios = build_e2_scenarios(seed=s, n_scenarios=n_scenarios)
             intact = eval_scenario_set(sub, scenarios, mode="intact")
             reset_q = eval_scenario_set(sub, scenarios, mode="reset_before_query")
-            dis_idx = eval_scenario_set(sub, scenarios, mode="disable_index")
+            no_ret = eval_scenario_set(sub, scenarios, mode="disable_retrieval")
+            dis_idx = eval_scenario_set(sub, scenarios, mode="disable_injection")
             shuf = eval_scenario_set(sub, scenarios, mode="shuffled_pretrace")
             trace5 = run_codex_5sentence_trace(sub) if arm_name == "C_default_128_lif" and s == 201 else []
             arm_rows.append(
@@ -246,7 +259,8 @@ def main() -> None:
                     "ledger": matched_budget_summary(cfg),
                     "intact": intact,
                     "reset_before_query": reset_q,
-                    "disable_index": dis_idx,
+                    "disable_injection": dis_idx,
+                    "disable_retrieval": no_ret,
                     "shuffled_pretrace": shuf,
                     "codex_5sent": trace5,
                 }
@@ -258,7 +272,7 @@ def main() -> None:
             f"shf={np.mean([r['shuffled_pretrace']['hip128_2afc'] for r in arm_rows]):.3f}) | "
             f"ctx={np.mean([r['intact']['ctx_tie_half_2afc'] for r in arm_rows]):.3f} "
             f"(rst={np.mean([r['reset_before_query']['ctx_tie_half_2afc'] for r in arm_rows]):.3f}, "
-            f"dis={np.mean([r['disable_index']['ctx_tie_half_2afc'] for r in arm_rows]):.3f}) | "
+            f"dis={np.mean([r['disable_injection']['ctx_tie_half_2afc'] for r in arm_rows]):.3f}) | "
             f"fc={np.mean([r['intact']['first_char_acc'] for r in arm_rows]):.3f} "
             f"bif={np.mean([r['intact']['first_bifurcation_acc'] for r in arm_rows]):.3f} "
             f"ex={np.mean([r['intact']['full_attr_exact'] for r in arm_rows]):.3f} | "

@@ -161,6 +161,11 @@ class HippocampalIndexPool05:
     @torch.no_grad()
     def reset_key_context(self, new_time: bool = False) -> None:
         """Reset sentence/prompt context traces while KEEPING stored episodic W^K/W^V memories."""
+        self.c_sal_bar.zero_()
+        self.c_frame_bar.zero_()
+        self.last_c_key.zero_()
+        self.last_k_act = 0
+        self.last_s_write = self.last_mu_key = self.last_alpha_key = 0.0
         self.c_sal.zero_()
         self.c_frame.zero_()
         self.s_prev = 0.0
@@ -232,7 +237,7 @@ class HippocampalIndexPool05:
 
         c_key = torch.cat([sal_c, c.gamma_frame * frm_c, c.gamma_time * self.c_time], dim=0)
         c_key = c_key / (c_key.norm() + 1e-8)
-        self.last_c_key = c_key
+        self.last_c_key.copy_(c_key)
         return c_key
 
     @torch.no_grad()
@@ -299,14 +304,24 @@ class HippocampalIndexPool05:
         return h, h_norm, k_act
 
     @torch.no_grad()
-    def enqueue_retrieval_burst_tick6(self, c_key: torch.Tensor) -> tuple[torch.Tensor, int]:
+    def enqueue_retrieval_burst_tick6(self, c_key: torch.Tensor, *, retrieve: bool = True) -> tuple[torch.Tensor, int]:
         """BIO-0057 Fix #1: Execute T_hip=8 burst inside RET tick 6 and enqueue delay=2 E/I lines."""
-        self.last_c_key = c_key
+        self.last_c_key.copy_(c_key)
         h, h_norm, k_act = self.run_competition(c_key)
         self.h_prev = h
         self.h_prev_norm = h_norm
         self.last_k_act = k_act
         self.step_counter += 1
+
+        # Address formation remains available for write-only operation and E0.
+        # No value matrix or stale delay line may reach the internal probe.
+        if not retrieve:
+            self.last_s_write = self.last_mu_key = 0.0
+            self._exc_delay_val.zero_()
+            self._inh_interneuron_in.zero_()
+            self._inh_interneuron_state.zero_()
+            self.last_v_hat.zero_()
+            return h_norm, k_act
 
         # Compute familiarity BEFORE writing
         s_write, mu_key = self.compute_familiarity(c_key, h_norm)
@@ -625,28 +640,33 @@ class HippocampalIndexPool05:
             used_mismatch_re_recruit=used_re_recruit,
         )
 
+    # Static fan-in and initial weights belong to the instance, not the episode.
+    _EPISODE_TENSORS = (
+        "w_k", "w_v_e", "w_h2i", "stage", "use_count", "age", "t_last",
+        "sleep_mark", "theta", "b_age", "c_sal", "c_sal_bar", "c_frame",
+        "c_frame_bar", "c_time", "h_prev", "h_prev_norm", "last_c_key",
+        "last_v_hat", "_exc_delay_val", "_inh_interneuron_in", "_inh_interneuron_state",
+    )
+    _EPISODE_SCALARS = (
+        "step_counter", "s_prev", "s_sent_bar", "last_s_write", "last_mu_key",
+        "last_k_act", "last_alpha_key",
+    )
+
     def snapshot_episodic(self) -> dict[str, object]:
+        """Independent in-memory checkpoint, including time drift and pending spikes."""
         return {
-            "w_k": self.w_k.clone(),
-            "w_v_e": self.w_v_e.clone(),
-            "w_h2i": self.w_h2i.clone(),
-            "stage": self.stage.clone(),
-            "use_count": self.use_count.clone(),
-            "age": self.age.clone(),
-            "t_last": self.t_last.clone(),
-            "theta": self.theta.clone(),
-            "b_age": self.b_age.clone(),
-            "step_counter": int(self.step_counter),
+            **{k: getattr(self, k).clone() for k in self._EPISODE_TENSORS},
+            **{k: getattr(self, k) for k in self._EPISODE_SCALARS},
+            "rng_state": self.gen.get_state().clone(),
         }
 
+    @torch.no_grad()
     def restore_episodic(self, snap: dict[str, object]) -> None:
-        self.w_k.copy_(snap["w_k"])  # type: ignore[arg-type]
-        self.w_v_e.copy_(snap["w_v_e"])  # type: ignore[arg-type]
-        self.w_h2i.copy_(snap["w_h2i"])  # type: ignore[arg-type]
-        self.stage.copy_(snap["stage"])  # type: ignore[arg-type]
-        self.use_count.copy_(snap["use_count"])  # type: ignore[arg-type]
-        self.age.copy_(snap["age"])  # type: ignore[arg-type]
-        self.t_last.copy_(snap["t_last"])  # type: ignore[arg-type]
-        self.theta.copy_(snap["theta"])  # type: ignore[arg-type]
-        self.b_age.copy_(snap["b_age"])  # type: ignore[arg-type]
-        self.step_counter = int(snap["step_counter"])  # type: ignore[arg-type]
+        missing = set((*self._EPISODE_TENSORS, *self._EPISODE_SCALARS, "rng_state")) - snap.keys()
+        if missing:
+            raise ValueError(f"Incomplete episodic snapshot: {sorted(missing)}")
+        for k in self._EPISODE_TENSORS:
+            getattr(self, k).copy_(snap[k])
+        for k in self._EPISODE_SCALARS:
+            setattr(self, k, snap[k])
+        self.gen.set_state(snap["rng_state"])

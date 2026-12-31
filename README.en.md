@@ -6,6 +6,8 @@
 
 [Bio 0.5 candidate specification](docs/architecture/SynapFlow-Bio-0.5-Spec.md) · [Bio 0.4.7 code](src/synapflow_bio/bio047/substrate.py) · [Raw results](results/bio_0.4.7/) · [Reproduction](#reproduce-bio-047) · [Research log](collaboration/PROGRESS.md)
 
+**E2 is frozen.** An eight-character suffix cache solves 1,220 of 1,280 revised scenarios. E2 cannot distinguish copying from entity binding. The next milestone requires positive held-out representation invariance and an R-Bind advantage over the strongest baseline. [Review and criteria](docs/papers/BIO-R04.md)
+
 **Bio 0.5 pilot results** · [Paper in Chinese](docs/papers/) · [Word download](docs/papers/SynapGenesis-Bio-0.5-zh.docx) · [Data](results/bio_0.5/)
 
 Across 96 scenarios, the default model scored 68.8% on an internal two-choice probe and 45.3% at the output. It generated no complete attribute correctly. The Bio 0.4.7 results below cover earlier language experiments.
