@@ -2,31 +2,48 @@
 
 [简体中文](README.md) | **English**
 
-SynapFlow Bio is a recurrent spiking neural network trained from scratch. We call its learning algorithm **SynapGenesis**. Our research asks whether local synaptic updates can teach the network to predict English characters, retain information through distractions, and generate new sequences from its own spikes.
+**Can a spiking neural network learn a fact from one exposure and recall it several sentences later?** SynapFlow Bio explores this question with **SynapGenesis**, a local learning algorithm for recurrent spiking networks. The experiments use English characters and start from scratch, without pretrained weights, Transformers, or backpropagation through time (BPTT).
 
-**Bio 0.4.7 · SynapGenesis · Scale S** · [Bio 0.4.7 Data](results/bio_0.4.7/) · [Implementation](src/synapflow_bio/bio047/substrate.py) · [Reproduce Bio 0.4.7](#reproduce-bio-047) · [Development log](collaboration/PROGRESS.md)
+[Bio 0.5 candidate specification](docs/architecture/SynapFlow-Bio-0.5-Spec.md) · [Bio 0.4.7 code](src/synapflow_bio/bio047/substrate.py) · [Raw results](results/bio_0.4.7/) · [Reproduction](#reproduce-bio-047) · [Research log](collaboration/PROGRESS.md)
 
-> **Bio 0.4.7 highlights (`pytest 89/89 passed`, base `4,096 / 131,072`, separate fast-weight ledger `24,240`/`42,472`, zero pretrained / Transformer / BPTT / corpus in git)**:
-> - **Full unseen novel chapter 3-seed mean drops below `4.0 BPC` + cross-book *Sherlock Holmes* transfer (3 seeds `601–603`)**: Pure `cosine_lr` decay lowered the 3-seed mean on **full unseen *Alice* Ch. XI (`10,317` chars)** to **`3.9861 BPC`** (per seed `3.9557 / 4.0020 / 4.0006`, `-0.487` vs `unigram 4.4731`) and Ch. XII (`11,559` chars) to **`4.0434 BPC`**. Under frozen `W_long` (`drift=0.0`), zero-shot transfer to **full *Sherlock Holmes* (`#1661` Ch. 1+2, `95,177` chars)** reached **`4.2259 BPC` (`-0.220` vs *Alice*-train `unigram`, still behind `bigram 3.600`)**.
-> - **Brand-new `[701..710]` paired & historical `[501..510]` verification**: `fast_hebbian_only` lifted `[701..710]` `Level_C` from `0.150 (0/10) → 0.400 (3/10)` and `Level_D_bal` from `0.100 → 0.250`, but `Level_C unseen_ctx` dropped **`0.450 → 0.250`** (prompt-overfitting risk); historical `[501..510]` `Level_C` reached **`0.650 (4/10, s=506 unseen=1.00)`**. Causal ablation (`disable_fast_exact`) honestly attributes these gains to **training-time `W_long` scaffolding**, not test-time fast recall.
-> - **Honest unsolved items & current status**: Following Codex `BIO-0049` (`6/10`), development is **paused under `BIO-D27`** pending review of `BIO-0050` (`Bio 0.4.8` design). 200-scenario fast binding (with `allow_fast_write=False` during curriculum) stayed flat at `2AFC=0.491–0.511` across `eta_h ∈ {0.45, 2.0, 5.0}`; strict 4-set disjoint `k=1/3/6` attractor-chain sleep stayed at `p3=0.00` (`init_anchor_seq=0.08`, out-of-alphabet/silent rate rose to `0.660`); `Scheduled Local Rollout` regressed; `AND held=0.000`.
+**Bio 0.5 is the latest design. Bio 0.4.7 has the latest published measurements.** The network learns English character patterns and completes some familiar short sequences. Reliable one-shot recall, sleep consolidation, and open-ended conversation remain research goals.
 
-## Research progress
+## How Bio 0.5 will test one-shot memory
 
-| Stage | Research question | Current evidence |
+Suppose the network reads `Dax is red. Niv is blue.` once, followed by several distracting sentences. Given `Dax is `, can it produce `red.` and stop on its own? If we swap the colors, does the answer change? This example illustrates a planned test. No Bio 0.5 scores are available yet.
+
+The proposed design separates long-term learning from temporary memory. A **slow-learning cortex** learns language patterns across many characters. A **hippocampal index pool** recruits a small set of neurons in response to context and stores associations in temporary synaptic changes. When a similar cue returns, retrieved activity feeds back into the cortex. Output spikes determine the next character.
+
+| Stage | Question | Evaluation |
 |---|---|---|
-| **Bio 0.4.7 Natural Text** | Can a full unseen chapter break `4.0`? Does it transfer to *Sherlock*? | ✅ **Breakthrough** (`Ch.XI` mean `3.9861` [seeds `3.9557/4.0020/4.0006`], `Ch.XII=4.0434`, *Sherlock* `4.2259`) |
-| **Bio 0.4.7 `S2B/S3`** | Do Fast Hebbian & Rollout improve `Level C/D`? | 🟡 **Partial** (`[701..710] C 15%→40%`, `[501..510] C=65%`, train scaffolding) |
-| **Bio 0.4.7 `S2A`** | Can zero-target Hebbian solve 2AFC fast binding? | 🔴 **Failed** (`eta_h=0.45/2/5` all `2AFC=0.49–0.51`) |
-| **Bio 0.4.7 `S1/S4`** | Does `k=1/3/6` sleep retain disjoint anchors? | 🔴 **Failed** (`p3=0.00`, `k=6 ft=0.660`) |
-| **Bio 0.4.6 `S1/S5`** | Can `pre_centered_elig` unlock 4-entity & `"and"` generation? | ✅ Archived (`[501..510] A=95%, C=55%, D=30%`, `BIO-0045` `88/100`) |
-| **Bio 0.4.1–0.4.5** | Single-path delay, E/I balance, `<EOS>`, `k=8`, `bg=0.0`, `seed=407` | ✅ Archived |
+| E0 · Addressing | Can a different prefix retrieve the same entity? | Measure retrieval accuracy on novel entities. Report spelling neighbors and natural questions separately. |
+| E1 · Recovery | Can the correct index restore the content and drive output? | Separate 128-dimensional representation recovery from character output. Target ≥95% accuracy on random single-character echo. |
+| E2 · One-shot binding | Does a new association survive interference? | Across 200 balanced scenarios, target >60% two-choice accuracy and a significant advantage over memory reset and a matched-budget baseline. Report full attribute generation and autonomous stopping separately. |
 
-Scale S starts with **4,096 neurons and 131,072 synapses**. Scaling and the earlier U3/U4 dialogue tests are on hold while we evaluate learning. Structural growth, long-term memory, and asynchronous consolidation during online operation remain research goals.
+The default design includes 4,096 cortical neurons, 8,192 index units, and 128 inhibitory interneurons. Competition targets 16 active index units, with the actual count determined by spikes. E3 will evaluate natural text transfer. E4 will test sleep consolidation once waking recall is reliable.
+
+## Bio 0.4.7 results
+
+### English character prediction
+
+Training used only the training split of *Alice’s Adventures in Wonderland*. The table shows means across three seeds for the cosine learning rate schedule with long-term weights frozen at evaluation. Lower bits per character (BPC) indicate better predictions.
+
+| Text | SynapGenesis | Unigram | Bigram |
+|---|---:|---:|---:|
+| *Alice* chapter XI · validation | 3.9861 | 4.4731 | 3.4273 |
+| *Alice* chapter XII · held out | 4.0434 | 4.4740 | 3.4615 |
+
+Chapter XI scored 3.9557, 4.0020, and 4.0006 BPC across seeds. On the two *Sherlock Holmes* test chapters, the model scored **4.2259 BPC** with fast weights off and state carried across chapters. It beat the unigram baseline on these texts and trailed the bigram model. [Per-seed results and baselines](results/bio_0.4.7/s5_natural_text_3seed.json)
+
+### Memory and generation
+
+- **Prompt changes affected completion.** Across ten paired seeds (701–710), fast Hebbian updates raised Level C exact completion on familiar two-entity prompts from 15% to 40%. On unseen prompts, accuracy fell from 45% to 25%. [Baseline](results/bio_0.4.7/s3_final_701_710_baseline.json) · [Fast weights](results/bio_0.4.7/s3_final_701_710_fast_hebbian.json)
+- **Immediate binding stayed near chance.** Two-choice accuracy was about 49–51%. Fast writes were disabled during curriculum training. The next comparison will vary training and evaluation settings independently. [Binding results](results/bio_0.4.7/s2_fast_binding_results.json)
+- **Sleep consolidation remains unproven.** Initial exact recall of anchor sequences was only 8% and all seven groups ended at 0%. Future tests will check acquisition before measuring forgetting. [Sleep results](results/bio_0.4.7/s1_s4_sleep_results.json)
 
 ## How SynapGenesis works
 
-Language experiments use English only, preserving case, spaces, and punctuation. The network starts with random connections and uses no pretrained weights, Transformer, or backpropagation through time (BPTT).
+The following walkthrough uses Bio 0.4.1 to explain character encoding, spike propagation, and local learning. Later versions changed the working memory architecture and the number of ticks per frame.
 
 ```text
 Character → Sparse code → Recurrent network → Output spike counts → Next character
@@ -63,7 +80,7 @@ M1 compares five conditions. The key comparison is whether training the recurren
 
 ### 4. Working memory and character output
 
-The [working memory gate](src/synapflow_bio/bio041/substrate.py#L610-L659) uses context activity to select among writing, holding, and clearing. Delayed feedback updates its weights. Four neural populations currently receive the same memory vector. Independent storage of different entities in those populations remains unverified.
+The [working memory gate](src/synapflow_bio/bio041/substrate.py#L610-L659) uses context activity to select among writing, holding, and clearing. Delayed feedback updates its weights. In this version, four neural populations receive the same memory vector. Independent storage of different entities in those populations remains unverified.
 
 The [generation loop](src/synapflow_bio/bio041/substrate.py#L665-L717) selects a character from observed output spike counts and feeds it back into the input. Evaluation tracks ties, zero spikes (`silent`), end-of-sequence emission (`eos`), and length limits (`hard_cutoff`) separately. Only `eos` counts as autonomous completion.
 
