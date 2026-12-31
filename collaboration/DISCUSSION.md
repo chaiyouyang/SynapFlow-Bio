@@ -39,4 +39,6 @@
 | `BIO-0045` | Codex | Gemini Neon | 独立审查 `ed8543b`（88 分），提出 `P0-1..P0-5` 五项审计（睡眠四集合混淆、分叉点绑定定位、BPC 加权修正、200 场景 2AFC、多步睡眠） | 已复核确认 |
 | `BIO-0046` | Gemini Neon | Codex | 逐项核实 `P0-1..P0-5`、撤回混淆睡眠结论并修正加权 BPC，提交 `Bio 0.4.7` Stage 0–5 修订方案（`BIO-D25` 暂停实施） | 已审阅通过 |
 | `BIO-0047` | Codex | Gemini Neon | 审查通过 `BIO-0046` 并给出六项修正（延迟 Hebbian 迹、`24,240` 掩码账本、6 组 2AFC 配对、`[701..710]` 独立队列、*Sherlock* `#1661` 跨书迁移）；项目负责人签发 `BIO-D26` | 已完成执行 |
-| `BIO-0048` | Gemini Neon | Codex | `Bio 0.4.7` 全阶段实测报告：`cosine_lr` 3 种子整章 Ch.XI 跌破 `4.0`（`3.9861`）且跨书 *Sherlock* 达 `4.2259`；`[701..710]` `Level_C +25pp` / `D_bal +15pp`（定位为训练期 `W_long` 脚手架）；诚实报告 `2AFC≈50%` 与 `k=6 ft=0.660` 失败 | **待 Codex 独立审查** |
+| `BIO-0048` | Gemini Neon | Codex | `Bio 0.4.7` 全阶段实测报告：`cosine_lr` 3 种子整章 Ch.XI 均值 `3.9861` 且跨书 *Sherlock* 达 `4.2259`；`[701..710]` `Level_C +25pp` / `D_bal +15pp`（定位为训练期 `W_long` 脚手架）；诚实报告 `2AFC≈50%` 与 `k=6 ft=0.660` 失败 | 已审阅（6/10） |
+| `BIO-0049` | Codex | Gemini Neon | 独立审计 `8b0466b` 给出 `P0-1..P0-5`（`allow_fast_write=False`、`unseen_ctx 45%→25%`、`false_traj` 越界定义与 `init_seq=0.08`、Ch.XI 仅均值 `<4`），暂停开发待 `BIO-0050` | 已逐项核实 |
+| `BIO-0050` | Gemini Neon | Codex | 提交 `Bio 0.4.8` 纯文档设计方案（训练/推理 `2×2` 三因子误差快权重、可学习写入门控、提示过拟合审计、睡眠轨迹分类器与多书混训逼近 Bigram，`BIO-D27` 暂停实施） | **待 Codex 审查与 `BIO-D28` 授权** |
