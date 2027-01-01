@@ -1,0 +1,1 @@
+{"arm": "bio", "device": "NVIDIA GeForce RTX 3090 Ti", "seconds": 32.450761872984, "mib": 66.693359375, "stream": "b25d012258f884e3821d9f5b61af9f4083171f6743782a72d777b01d25ae707b", "positions": 3268364, "padded": 4292112, "sq": 384323376, "params": 206437, "total": 1210474, "seed": 541, "max_weight_diff": 0.012658074498176575}

@@ -1,0 +1,519 @@
+{
+  "original": {
+    "bio": {
+      "first": 71.398,
+      "second": 64.54,
+      "exact": 67.969,
+      "quartet": 23.438,
+      "both": 46.137,
+      "period": 67.947,
+      "wrong_role": 0.022
+    },
+    "shared": {
+      "first": 2.778,
+      "second": 0.564,
+      "exact": 1.671,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 1.671,
+      "wrong_role": 0.109
+    },
+    "native": {
+      "first": 0.391,
+      "second": 0.174,
+      "exact": 0.282,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.282,
+      "wrong_role": 0.217
+    },
+    "bareBio": {
+      "first": 0.0,
+      "second": 37.543,
+      "exact": 18.772,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 18.75,
+      "wrong_role": 6.836
+    },
+    "bareT": {
+      "first": 0.564,
+      "second": 0.217,
+      "exact": 0.391,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.347,
+      "wrong_role": 0.282
+    }
+  },
+  "saw": {
+    "bio": {
+      "first": 72.179,
+      "second": 55.208,
+      "exact": 63.694,
+      "quartet": 18.403,
+      "both": 39.453,
+      "period": 63.585,
+      "wrong_role": 0.0
+    },
+    "shared": {
+      "first": 2.561,
+      "second": 0.738,
+      "exact": 1.649,
+      "quartet": 0.0,
+      "both": 0.043,
+      "period": 1.649,
+      "wrong_role": 0.13
+    },
+    "native": {
+      "first": 0.347,
+      "second": 0.174,
+      "exact": 0.26,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.26,
+      "wrong_role": 0.217
+    },
+    "bareBio": {
+      "first": 0.0,
+      "second": 0.087,
+      "exact": 0.043,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.043,
+      "wrong_role": 0.0
+    },
+    "bareT": {
+      "first": 0.651,
+      "second": 0.217,
+      "exact": 0.434,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.391,
+      "wrong_role": 0.26
+    }
+  },
+  "greeted": {
+    "bio": {
+      "first": 71.311,
+      "second": 65.755,
+      "exact": 68.533,
+      "quartet": 25.608,
+      "both": 46.832,
+      "period": 68.424,
+      "wrong_role": 0.0
+    },
+    "shared": {
+      "first": 2.214,
+      "second": 1.128,
+      "exact": 1.671,
+      "quartet": 0.0,
+      "both": 0.043,
+      "period": 1.671,
+      "wrong_role": 0.043
+    },
+    "native": {
+      "first": 0.347,
+      "second": 0.217,
+      "exact": 0.282,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.282,
+      "wrong_role": 0.152
+    },
+    "bareBio": {
+      "first": 0.0,
+      "second": 0.13,
+      "exact": 0.065,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.043,
+      "wrong_role": 0.043
+    },
+    "bareT": {
+      "first": 0.26,
+      "second": 0.217,
+      "exact": 0.239,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.217,
+      "wrong_role": 0.195
+    }
+  },
+  "name": {
+    "bio": {
+      "first": 73.177,
+      "second": 65.755,
+      "exact": 69.466,
+      "quartet": 25.781,
+      "both": 47.96,
+      "period": 69.379,
+      "wrong_role": 0.022
+    },
+    "shared": {
+      "first": 3.993,
+      "second": 0.608,
+      "exact": 2.3,
+      "quartet": 0.0,
+      "both": 0.087,
+      "period": 2.3,
+      "wrong_role": 0.304
+    },
+    "native": {
+      "first": 0.087,
+      "second": 0.087,
+      "exact": 0.087,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.087,
+      "wrong_role": 0.087
+    },
+    "bareBio": {
+      "first": 0.0,
+      "second": 7.292,
+      "exact": 3.646,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 3.494,
+      "wrong_role": 1.085
+    },
+    "bareT": {
+      "first": 0.13,
+      "second": 0.087,
+      "exact": 0.109,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.0,
+      "wrong_role": 0.087
+    }
+  },
+  "trained": {
+    "bio": {
+      "first": 79.601,
+      "second": 63.325,
+      "exact": 71.463,
+      "quartet": 29.601,
+      "both": 51.259,
+      "period": 71.267,
+      "wrong_role": 0.0
+    },
+    "shared": {
+      "first": 4.905,
+      "second": 1.606,
+      "exact": 3.255,
+      "quartet": 0.0,
+      "both": 0.043,
+      "period": 3.255,
+      "wrong_role": 0.174
+    },
+    "native": {
+      "first": 0.087,
+      "second": 0.174,
+      "exact": 0.13,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.13,
+      "wrong_role": 0.043
+    },
+    "bareBio": {
+      "first": 0.0,
+      "second": 1.476,
+      "exact": 0.738,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.738,
+      "wrong_role": 0.347
+    },
+    "bareT": {
+      "first": 0.087,
+      "second": 0.043,
+      "exact": 0.065,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.022,
+      "wrong_role": 0.087
+    }
+  },
+  "recombined": {
+    "bio": {
+      "first": 78.082,
+      "second": 63.194,
+      "exact": 70.638,
+      "quartet": 28.559,
+      "both": 49.175,
+      "period": 70.551,
+      "wrong_role": 0.0
+    },
+    "shared": {
+      "first": 5.165,
+      "second": 1.345,
+      "exact": 3.255,
+      "quartet": 0.0,
+      "both": 0.043,
+      "period": 3.234,
+      "wrong_role": 0.217
+    },
+    "native": {
+      "first": 0.13,
+      "second": 0.087,
+      "exact": 0.109,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.109,
+      "wrong_role": 0.065
+    },
+    "bareBio": {
+      "first": 0.0,
+      "second": 1.78,
+      "exact": 0.89,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.846,
+      "wrong_role": 0.282
+    },
+    "bareT": {
+      "first": 0.087,
+      "second": 0.043,
+      "exact": 0.065,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.065,
+      "wrong_role": 0.043
+    }
+  },
+  "prefix": {
+    "bio": {
+      "first": 16.797,
+      "second": 25.434,
+      "exact": 21.115,
+      "quartet": 1.128,
+      "both": 4.34,
+      "period": 21.072,
+      "wrong_role": 0.0
+    },
+    "shared": {
+      "first": 1.997,
+      "second": 0.825,
+      "exact": 1.411,
+      "quartet": 0.0,
+      "both": 0.087,
+      "period": 1.411,
+      "wrong_role": 0.109
+    },
+    "native": {
+      "first": 0.087,
+      "second": 0.13,
+      "exact": 0.109,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.109,
+      "wrong_role": 0.109
+    },
+    "bareBio": {
+      "first": 0.087,
+      "second": 1.085,
+      "exact": 0.586,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.564,
+      "wrong_role": 0.26
+    },
+    "bareT": {
+      "first": 0.043,
+      "second": 0.043,
+      "exact": 0.043,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.0,
+      "wrong_role": 0.065
+    }
+  },
+  "verb": {
+    "bio": {
+      "first": 35.286,
+      "second": 17.622,
+      "exact": 26.454,
+      "quartet": 1.215,
+      "both": 6.727,
+      "period": 26.389,
+      "wrong_role": 0.087
+    },
+    "shared": {
+      "first": 3.385,
+      "second": 0.477,
+      "exact": 1.931,
+      "quartet": 0.0,
+      "both": 0.087,
+      "period": 1.91,
+      "wrong_role": 0.0
+    },
+    "native": {
+      "first": 0.043,
+      "second": 0.087,
+      "exact": 0.065,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.065,
+      "wrong_role": 0.0
+    },
+    "bareBio": {
+      "first": 0.043,
+      "second": 0.0,
+      "exact": 0.022,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.022,
+      "wrong_role": 0.043
+    },
+    "bareT": {
+      "first": 0.043,
+      "second": 0.043,
+      "exact": 0.043,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.0,
+      "wrong_role": 0.043
+    }
+  },
+  "question": {
+    "bio": {
+      "first": 48.264,
+      "second": 31.901,
+      "exact": 40.082,
+      "quartet": 5.99,
+      "both": 17.622,
+      "period": 39.8,
+      "wrong_role": 0.065
+    },
+    "shared": {
+      "first": 2.561,
+      "second": 1.345,
+      "exact": 1.953,
+      "quartet": 0.0,
+      "both": 0.087,
+      "period": 1.953,
+      "wrong_role": 0.239
+    },
+    "native": {
+      "first": 0.087,
+      "second": 0.043,
+      "exact": 0.065,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.065,
+      "wrong_role": 0.043
+    },
+    "bareBio": {
+      "first": 0.0,
+      "second": 0.174,
+      "exact": 0.087,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.087,
+      "wrong_role": 0.065
+    },
+    "bareT": {
+      "first": 0.0,
+      "second": 0.0,
+      "exact": 0.0,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    }
+  },
+  "joint": {
+    "bio": {
+      "first": 3.646,
+      "second": 3.516,
+      "exact": 3.581,
+      "quartet": 0.0,
+      "both": 0.13,
+      "period": 3.581,
+      "wrong_role": 0.022
+    },
+    "shared": {
+      "first": 0.651,
+      "second": 0.217,
+      "exact": 0.434,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.434,
+      "wrong_role": 0.13
+    },
+    "native": {
+      "first": 0.043,
+      "second": 0.0,
+      "exact": 0.022,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.022,
+      "wrong_role": 0.022
+    },
+    "bareBio": {
+      "first": 0.0,
+      "second": 0.0,
+      "exact": 0.0,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    },
+    "bareT": {
+      "first": 0.0,
+      "second": 0.0,
+      "exact": 0.0,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    }
+  },
+  "synonym": {
+    "bio": {
+      "first": 21.962,
+      "second": 1.345,
+      "exact": 11.654,
+      "quartet": 0.0,
+      "both": 0.043,
+      "period": 11.632,
+      "wrong_role": 3.906
+    },
+    "shared": {
+      "first": 1.736,
+      "second": 0.174,
+      "exact": 0.955,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.955,
+      "wrong_role": 0.608
+    },
+    "native": {
+      "first": 0.217,
+      "second": 0.13,
+      "exact": 0.174,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.174,
+      "wrong_role": 0.109
+    },
+    "bareBio": {
+      "first": 0.0,
+      "second": 0.564,
+      "exact": 0.282,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.282,
+      "wrong_role": 0.347
+    },
+    "bareT": {
+      "first": 0.0,
+      "second": 0.217,
+      "exact": 0.109,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.087,
+      "wrong_role": 0.065
+    }
+  }
+}

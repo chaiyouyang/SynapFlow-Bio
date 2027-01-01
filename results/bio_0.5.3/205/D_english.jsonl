@@ -1,0 +1,48 @@
+{"id": "recall-0-0", "seed": 205, "arm": "D", "ids": [85, 90, 20], "text": "ot.", "stop": "eos", "ties": 0, "exact": false}
+{"id": "recall-0-1", "seed": 205, "arm": "D", "ids": [96, 6, 96, 20], "text": "z z.", "stop": "eos", "ties": 2, "exact": false}
+{"id": "recall-1-0", "seed": 205, "arm": "D", "ids": [76], "text": "f", "stop": "eos", "ties": 0, "exact": false}
+{"id": "recall-1-1", "seed": 205, "arm": "D", "ids": [96, 20], "text": "z.", "stop": "eos", "ties": 1, "exact": false}
+{"id": "recall-2-0", "seed": 205, "arm": "D", "ids": [85, 90, 20], "text": "ot.", "stop": "eos", "ties": 0, "exact": false}
+{"id": "recall-2-1", "seed": 205, "arm": "D", "ids": [85, 84, 6, 85, 84, 6, 86, 91, 85, 88, 75, 82, 75, 82, 89, 75, 20], "text": "on on puorelelse.", "stop": "eos", "ties": 4, "exact": false}
+{"id": "recall-3-0", "seed": 205, "arm": "D", "ids": [20], "text": ".", "stop": "eos", "ties": 1, "exact": false}
+{"id": "recall-3-1", "seed": 205, "arm": "D", "ids": [74, 71, 94, 89, 74, 20], "text": "daxsd.", "stop": "eos", "ties": 3, "exact": false}
+{"id": "distractor-0-0", "seed": 205, "arm": "D", "ids": [86, 91, 90, 20], "text": "put.", "stop": "eos", "ties": 2, "exact": false}
+{"id": "distractor-0-1", "seed": 205, "arm": "D", "ids": [74], "text": "d", "stop": "eos", "ties": 1, "exact": false}
+{"id": "distractor-1-0", "seed": 205, "arm": "D", "ids": [85, 20], "text": "o.", "stop": "eos", "ties": 3, "exact": false}
+{"id": "distractor-1-1", "seed": 205, "arm": "D", "ids": [96, 85, 84, 6, 86, 91, 86, 20], "text": "zon pup.", "stop": "eos", "ties": 3, "exact": false}
+{"id": "distractor-2-0", "seed": 205, "arm": "D", "ids": [85, 90, 20], "text": "ot.", "stop": "eos", "ties": 1, "exact": false}
+{"id": "distractor-2-1", "seed": 205, "arm": "D", "ids": [76], "text": "f", "stop": "eos", "ties": 1, "exact": false}
+{"id": "distractor-3-0", "seed": 205, "arm": "D", "ids": [76, 85, 88, 20], "text": "for.", "stop": "eos", "ties": 2, "exact": false}
+{"id": "distractor-3-1", "seed": 205, "arm": "D", "ids": [85, 90, 20], "text": "ot.", "stop": "eos", "ties": 1, "exact": false}
+{"id": "update-0-0", "seed": 205, "arm": "D", "ids": [85, 84, 6, 20], "text": "on .", "stop": "eos", "ties": 1, "exact": false}
+{"id": "update-0-1", "seed": 205, "arm": "D", "ids": [86, 91, 71, 88], "text": "puar", "stop": "eos", "ties": 2, "exact": false}
+{"id": "update-1-0", "seed": 205, "arm": "D", "ids": [85, 75, 89, 6, 96, 78, 6, 86, 79, 91, 20], "text": "oes zh piu.", "stop": "eos", "ties": 8, "exact": false}
+{"id": "update-1-1", "seed": 205, "arm": "D", "ids": [85, 90, 20], "text": "ot.", "stop": "eos", "ties": 2, "exact": false}
+{"id": "update-2-0", "seed": 205, "arm": "D", "ids": [85, 75, 71, 6, 74, 91, 85, 90, 89, 85, 88, 90, 20], "text": "oea duotsort.", "stop": "eos", "ties": 7, "exact": false}
+{"id": "update-2-1", "seed": 205, "arm": "D", "ids": [74, 71, 88, 6, 85, 84, 94, 20], "text": "dar onx.", "stop": "eos", "ties": 3, "exact": false}
+{"id": "update-3-0", "seed": 205, "arm": "D", "ids": [96, 6], "text": "z ", "stop": "eos", "ties": 1, "exact": false}
+{"id": "update-3-1", "seed": 205, "arm": "D", "ids": [85, 89, 20, 6, 96, 6, 96, 6, 96, 82, 85, 90, 20], "text": "os. z z zlot.", "stop": "eos", "ties": 6, "exact": false}
+{"id": "pronoun-0-0", "seed": 205, "arm": "D", "ids": [85, 84, 6, 20], "text": "on .", "stop": "eos", "ties": 0, "exact": false}
+{"id": "pronoun-0-1", "seed": 205, "arm": "D", "ids": [85, 84, 6, 85, 6, 85, 84, 6, 86, 84, 6, 20], "text": "on o on pn .", "stop": "eos", "ties": 6, "exact": false}
+{"id": "pronoun-1-0", "seed": 205, "arm": "D", "ids": [85, 90, 20], "text": "ot.", "stop": "eos", "ties": 0, "exact": false}
+{"id": "pronoun-1-1", "seed": 205, "arm": "D", "ids": [96, 85, 88, 6, 85, 84, 6, 86, 91, 20], "text": "zor on pu.", "stop": "eos", "ties": 2, "exact": false}
+{"id": "pronoun-2-0", "seed": 205, "arm": "D", "ids": [85, 75, 89, 6, 85, 90], "text": "oes ot", "stop": "eos", "ties": 4, "exact": false}
+{"id": "pronoun-2-1", "seed": 205, "arm": "D", "ids": [74, 6, 6, 20], "text": "d  .", "stop": "eos", "ties": 4, "exact": false}
+{"id": "pronoun-3-0", "seed": 205, "arm": "D", "ids": [20], "text": ".", "stop": "eos", "ties": 1, "exact": false}
+{"id": "pronoun-3-1", "seed": 205, "arm": "D", "ids": [85, 84, 6, 86, 91, 86, 6, 85, 89, 20], "text": "on pup os.", "stop": "eos", "ties": 3, "exact": false}
+{"id": "paraphrase-0-0", "seed": 205, "arm": "D", "ids": [76, 20, 6, 84, 6, 96, 71, 37], "text": "f. n za?", "stop": "eos", "ties": 4, "exact": false}
+{"id": "paraphrase-0-1", "seed": 205, "arm": "D", "ids": [85, 75, 71, 6, 85, 90, 20], "text": "oea ot.", "stop": "eos", "ties": 3, "exact": false}
+{"id": "paraphrase-1-0", "seed": 205, "arm": "D", "ids": [85], "text": "o", "stop": "eos", "ties": 2, "exact": false}
+{"id": "paraphrase-1-1", "seed": 205, "arm": "D", "ids": [85], "text": "o", "stop": "eos", "ties": 1, "exact": false}
+{"id": "paraphrase-2-0", "seed": 205, "arm": "D", "ids": [85, 90, 20], "text": "ot.", "stop": "eos", "ties": 0, "exact": false}
+{"id": "paraphrase-2-1", "seed": 205, "arm": "D", "ids": [85, 84, 6, 20], "text": "on .", "stop": "eos", "ties": 3, "exact": false}
+{"id": "paraphrase-3-0", "seed": 205, "arm": "D", "ids": [96, 75, 89, 6, 85, 89, 6, 86, 91, 6, 76, 85, 88, 90, 89, 85, 84, 6, 91, 90, 75, 89, 6, 84], "text": "zes os pu fortson utes n", "stop": "cutoff", "ties": 11, "exact": false}
+{"id": "paraphrase-3-1", "seed": 205, "arm": "D", "ids": [96, 89, 6, 85, 90, 20, 86, 79, 6, 76, 85, 84, 20], "text": "zs ot.pi fon.", "stop": "eos", "ties": 6, "exact": false}
+{"id": "unknown-0-0", "seed": 205, "arm": "D", "ids": [85, 90, 20], "text": "ot.", "stop": "eos", "ties": 1, "exact": false}
+{"id": "unknown-0-1", "seed": 205, "arm": "D", "ids": [76, 20], "text": "f.", "stop": "eos", "ties": 0, "exact": false}
+{"id": "unknown-1-0", "seed": 205, "arm": "D", "ids": [84], "text": "n", "stop": "eos", "ties": 0, "exact": false}
+{"id": "unknown-1-1", "seed": 205, "arm": "D", "ids": [96, 71, 6, 86, 74, 71, 84, 6, 74, 71, 82, 85, 84, 85, 90, 20], "text": "za pdan dalonot.", "stop": "eos", "ties": 8, "exact": false}
+{"id": "unknown-2-0", "seed": 205, "arm": "D", "ids": [76], "text": "f", "stop": "eos", "ties": 0, "exact": false}
+{"id": "unknown-2-1", "seed": 205, "arm": "D", "ids": [96, 71], "text": "za", "stop": "eos", "ties": 2, "exact": false}
+{"id": "unknown-3-0", "seed": 205, "arm": "D", "ids": [89], "text": "s", "stop": "eos", "ties": 0, "exact": false}
+{"id": "unknown-3-1", "seed": 205, "arm": "D", "ids": [85, 84, 6, 85, 74, 91, 94, 71], "text": "on oduxa", "stop": "eos", "ties": 3, "exact": false}

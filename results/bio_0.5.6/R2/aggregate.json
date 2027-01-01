@@ -1,0 +1,519 @@
+{
+  "original": {
+    "multi": {
+      "first": 71.354,
+      "second": 64.54,
+      "exact": 67.947,
+      "quartet": 23.438,
+      "both": 46.137,
+      "period": 67.925,
+      "wrong_role": 0.022
+    },
+    "noPrefix": {
+      "first": 89.193,
+      "second": 74.826,
+      "exact": 82.01,
+      "quartet": 48.872,
+      "both": 67.405,
+      "period": 81.879,
+      "wrong_role": 0.0
+    },
+    "single": {
+      "first": 95.573,
+      "second": 91.536,
+      "exact": 93.555,
+      "quartet": 78.906,
+      "both": 87.674,
+      "period": 93.316,
+      "wrong_role": 0.0
+    },
+    "fixed": {
+      "first": 100.0,
+      "second": 100.0,
+      "exact": 100.0,
+      "quartet": 100.0,
+      "both": 100.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    },
+    "comma": {
+      "first": 100.0,
+      "second": 100.0,
+      "exact": 100.0,
+      "quartet": 100.0,
+      "both": 100.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    }
+  },
+  "saw": {
+    "multi": {
+      "first": 72.179,
+      "second": 55.208,
+      "exact": 63.694,
+      "quartet": 18.403,
+      "both": 39.453,
+      "period": 63.585,
+      "wrong_role": 0.0
+    },
+    "noPrefix": {
+      "first": 89.453,
+      "second": 68.924,
+      "exact": 79.188,
+      "quartet": 42.014,
+      "both": 62.066,
+      "period": 79.058,
+      "wrong_role": 0.0
+    },
+    "single": {
+      "first": 26.215,
+      "second": 2.387,
+      "exact": 14.301,
+      "quartet": 0.0,
+      "both": 0.521,
+      "period": 14.236,
+      "wrong_role": 0.022
+    },
+    "fixed": {
+      "first": 100.0,
+      "second": 100.0,
+      "exact": 100.0,
+      "quartet": 100.0,
+      "both": 100.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    },
+    "comma": {
+      "first": 100.0,
+      "second": 100.0,
+      "exact": 100.0,
+      "quartet": 100.0,
+      "both": 100.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    }
+  },
+  "greeted": {
+    "multi": {
+      "first": 71.398,
+      "second": 65.755,
+      "exact": 68.576,
+      "quartet": 25.608,
+      "both": 46.918,
+      "period": 68.468,
+      "wrong_role": 0.0
+    },
+    "noPrefix": {
+      "first": 89.41,
+      "second": 76.172,
+      "exact": 82.791,
+      "quartet": 50.347,
+      "both": 68.446,
+      "period": 82.639,
+      "wrong_role": 0.0
+    },
+    "single": {
+      "first": 30.816,
+      "second": 7.161,
+      "exact": 18.989,
+      "quartet": 0.174,
+      "both": 3.255,
+      "period": 18.945,
+      "wrong_role": 0.022
+    },
+    "fixed": {
+      "first": 100.0,
+      "second": 100.0,
+      "exact": 100.0,
+      "quartet": 100.0,
+      "both": 100.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    },
+    "comma": {
+      "first": 100.0,
+      "second": 100.0,
+      "exact": 100.0,
+      "quartet": 100.0,
+      "both": 100.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    }
+  },
+  "name": {
+    "multi": {
+      "first": 73.177,
+      "second": 65.755,
+      "exact": 69.466,
+      "quartet": 25.781,
+      "both": 47.96,
+      "period": 69.379,
+      "wrong_role": 0.022
+    },
+    "noPrefix": {
+      "first": 90.885,
+      "second": 74.87,
+      "exact": 82.878,
+      "quartet": 50.087,
+      "both": 68.446,
+      "period": 82.791,
+      "wrong_role": 0.0
+    },
+    "single": {
+      "first": 81.337,
+      "second": 62.847,
+      "exact": 72.092,
+      "quartet": 32.292,
+      "both": 50.0,
+      "period": 72.049,
+      "wrong_role": 0.0
+    },
+    "fixed": {
+      "first": 100.0,
+      "second": 100.0,
+      "exact": 100.0,
+      "quartet": 100.0,
+      "both": 100.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    },
+    "comma": {
+      "first": 100.0,
+      "second": 100.0,
+      "exact": 100.0,
+      "quartet": 100.0,
+      "both": 100.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    }
+  },
+  "trained": {
+    "multi": {
+      "first": 79.601,
+      "second": 63.281,
+      "exact": 71.441,
+      "quartet": 29.514,
+      "both": 51.215,
+      "period": 71.246,
+      "wrong_role": 0.0
+    },
+    "noPrefix": {
+      "first": 22.743,
+      "second": 23.611,
+      "exact": 23.177,
+      "quartet": 11.892,
+      "both": 16.797,
+      "period": 23.09,
+      "wrong_role": 0.239
+    },
+    "single": {
+      "first": 7.986,
+      "second": 6.684,
+      "exact": 7.335,
+      "quartet": 2.344,
+      "both": 3.299,
+      "period": 7.053,
+      "wrong_role": 0.195
+    },
+    "fixed": {
+      "first": 25.0,
+      "second": 25.0,
+      "exact": 25.0,
+      "quartet": 25.0,
+      "both": 25.0,
+      "period": 0.0,
+      "wrong_role": 25.0
+    },
+    "comma": {
+      "first": 100.0,
+      "second": 100.0,
+      "exact": 100.0,
+      "quartet": 100.0,
+      "both": 100.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    }
+  },
+  "recombined": {
+    "multi": {
+      "first": 78.125,
+      "second": 63.194,
+      "exact": 70.66,
+      "quartet": 28.559,
+      "both": 49.175,
+      "period": 70.573,
+      "wrong_role": 0.0
+    },
+    "noPrefix": {
+      "first": 23.09,
+      "second": 23.524,
+      "exact": 23.307,
+      "quartet": 11.806,
+      "both": 16.58,
+      "period": 23.22,
+      "wrong_role": 0.174
+    },
+    "single": {
+      "first": 7.248,
+      "second": 4.948,
+      "exact": 6.098,
+      "quartet": 0.087,
+      "both": 0.564,
+      "period": 5.534,
+      "wrong_role": 0.13
+    },
+    "fixed": {
+      "first": 25.0,
+      "second": 25.0,
+      "exact": 25.0,
+      "quartet": 25.0,
+      "both": 25.0,
+      "period": 0.0,
+      "wrong_role": 25.0
+    },
+    "comma": {
+      "first": 100.0,
+      "second": 100.0,
+      "exact": 100.0,
+      "quartet": 100.0,
+      "both": 100.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    }
+  },
+  "prefix": {
+    "multi": {
+      "first": 16.797,
+      "second": 25.434,
+      "exact": 21.115,
+      "quartet": 1.128,
+      "both": 4.34,
+      "period": 21.072,
+      "wrong_role": 0.0
+    },
+    "noPrefix": {
+      "first": 0.521,
+      "second": 11.198,
+      "exact": 5.859,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 5.816,
+      "wrong_role": 0.043
+    },
+    "single": {
+      "first": 0.217,
+      "second": 2.778,
+      "exact": 1.497,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 1.411,
+      "wrong_role": 0.195
+    },
+    "fixed": {
+      "first": 0.0,
+      "second": 0.0,
+      "exact": 0.0,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.0,
+      "wrong_role": 37.5
+    },
+    "comma": {
+      "first": 100.0,
+      "second": 100.0,
+      "exact": 100.0,
+      "quartet": 100.0,
+      "both": 100.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    }
+  },
+  "verb": {
+    "multi": {
+      "first": 35.286,
+      "second": 17.578,
+      "exact": 26.432,
+      "quartet": 1.215,
+      "both": 6.727,
+      "period": 26.367,
+      "wrong_role": 0.087
+    },
+    "noPrefix": {
+      "first": 14.497,
+      "second": 6.684,
+      "exact": 10.59,
+      "quartet": 1.042,
+      "both": 2.865,
+      "period": 10.525,
+      "wrong_role": 0.803
+    },
+    "single": {
+      "first": 8.16,
+      "second": 0.391,
+      "exact": 4.275,
+      "quartet": 0.0,
+      "both": 0.087,
+      "period": 4.123,
+      "wrong_role": 0.477
+    },
+    "fixed": {
+      "first": 25.0,
+      "second": 25.0,
+      "exact": 25.0,
+      "quartet": 25.0,
+      "both": 25.0,
+      "period": 0.0,
+      "wrong_role": 25.0
+    },
+    "comma": {
+      "first": 100.0,
+      "second": 100.0,
+      "exact": 100.0,
+      "quartet": 100.0,
+      "both": 100.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    }
+  },
+  "question": {
+    "multi": {
+      "first": 48.264,
+      "second": 31.814,
+      "exact": 40.039,
+      "quartet": 5.99,
+      "both": 17.578,
+      "period": 39.757,
+      "wrong_role": 0.065
+    },
+    "noPrefix": {
+      "first": 14.28,
+      "second": 13.715,
+      "exact": 13.997,
+      "quartet": 3.385,
+      "both": 6.554,
+      "period": 13.802,
+      "wrong_role": 0.239
+    },
+    "single": {
+      "first": 5.816,
+      "second": 4.123,
+      "exact": 4.97,
+      "quartet": 0.347,
+      "both": 0.868,
+      "period": 4.232,
+      "wrong_role": 0.282
+    },
+    "fixed": {
+      "first": 25.0,
+      "second": 25.0,
+      "exact": 25.0,
+      "quartet": 25.0,
+      "both": 25.0,
+      "period": 0.0,
+      "wrong_role": 25.0
+    },
+    "comma": {
+      "first": 100.0,
+      "second": 100.0,
+      "exact": 100.0,
+      "quartet": 100.0,
+      "both": 100.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    }
+  },
+  "joint": {
+    "multi": {
+      "first": 3.646,
+      "second": 3.516,
+      "exact": 3.581,
+      "quartet": 0.0,
+      "both": 0.13,
+      "period": 3.581,
+      "wrong_role": 0.022
+    },
+    "noPrefix": {
+      "first": 0.043,
+      "second": 1.519,
+      "exact": 0.781,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.781,
+      "wrong_role": 0.239
+    },
+    "single": {
+      "first": 0.217,
+      "second": 0.087,
+      "exact": 0.152,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.109,
+      "wrong_role": 0.434
+    },
+    "fixed": {
+      "first": 0.0,
+      "second": 0.0,
+      "exact": 0.0,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.0,
+      "wrong_role": 37.5
+    },
+    "comma": {
+      "first": 100.0,
+      "second": 100.0,
+      "exact": 100.0,
+      "quartet": 100.0,
+      "both": 100.0,
+      "period": 0.0,
+      "wrong_role": 0.0
+    }
+  },
+  "synonym": {
+    "multi": {
+      "first": 21.962,
+      "second": 1.345,
+      "exact": 11.654,
+      "quartet": 0.0,
+      "both": 0.043,
+      "period": 11.632,
+      "wrong_role": 3.885
+    },
+    "noPrefix": {
+      "first": 11.502,
+      "second": 0.651,
+      "exact": 6.076,
+      "quartet": 0.0,
+      "both": 0.087,
+      "period": 6.055,
+      "wrong_role": 0.673
+    },
+    "single": {
+      "first": 6.076,
+      "second": 1.042,
+      "exact": 3.559,
+      "quartet": 0.0,
+      "both": 0.13,
+      "period": 3.451,
+      "wrong_role": 1.259
+    },
+    "fixed": {
+      "first": 25.0,
+      "second": 0.0,
+      "exact": 12.5,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.0,
+      "wrong_role": 12.5
+    },
+    "comma": {
+      "first": 100.0,
+      "second": 0.0,
+      "exact": 50.0,
+      "quartet": 0.0,
+      "both": 0.0,
+      "period": 0.0,
+      "wrong_role": 50.0
+    }
+  }
+}

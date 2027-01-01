@@ -1,0 +1,73 @@
+﻿id,turn,user,expected,baseline_seed_201,stop
+recall-0-0,1,My name is June. What is my name?,June,pes on p tor o.,eos
+recall-0-1,1,My name is Mark. What is my name?,Mark,p t.,eos
+recall-1-0,1,My dog is called Finn. What is my dog's name?,Finn,put.ets on ptonxton onux,cutoff
+recall-1-1,1,My dog is called Rex. What is my dog's name?,Rex,pux?es ones for oro ov p,cutoff
+recall-2-0,1,I live in Rome. Where do I live?,Rome,f on on p zn put,eos
+recall-2-1,1,I live in Lima. Where do I live?,Lima,for.es peon puts on pt. ,cutoff
+recall-3-0,1,My bike is red. What color is my bike?,red,put. on on p on p pa por,cutoff
+recall-3-1,1,My bike is blue. What color is my bike?,blue,puthes on p.,eos
+distractor-0-0,1,My mug is pink. My bowl is gray. What color is my mug?,pink, f,eos
+distractor-0-1,1,My mug is gray. My bowl is pink. What color is my mug?,gray,ptx pts for ot.,eos
+distractor-1-0,1,My sister is Ada. My cousin is Eve. Who is my sister?,Ada,puth,eos
+distractor-1-1,1,My sister is Eve. My cousin is Ada. Who is my sister?,Eve,p.,eos
+distractor-2-0,1,My bag is in the hall. My coat is in the kitchen. Where is my bag?,hall,pt p.,eos
+distractor-2-1,1,My bag is in the kitchen. My coat is in the hall. Where is my bag?,kitchen,p ts put t.,eos
+distractor-3-0,1,My cat is Max. My dog is Sam. Which one is my dog?,Sam,pt,eos
+distractor-3-1,1,My cat is Sam. My dog is Max. Which one is my dog?,Max, ts d   putor p pux des ,cutoff
+update-0-0,1,I live in Bern. I moved to Oslo. Where do I live now?,Oslo,for oon ppap,eos
+update-0-1,1,I live in Oslo. I moved to Bern. Where do I live now?,Bern, on puts pux on p . ont.,cutoff
+update-1-0,1,"My code is six. Correction, it is ten. What is my code?",ten,dax?,eos
+update-1-1,1,"My code is ten. Correction, it is six. What is my code?",six,ot p on op puth?,eos
+update-2-0,1,"Call me Joe. Actually, call me Lee. What is my name now?",Lee, fon p ,eos
+update-2-1,1,"Call me Lee. Actually, call me Joe. What is my name now?",Joe,put. on ts pux pts dit,eos
+update-3-0,1,My hat was white. I dyed it green. What color is it now?,green,fon pux.,eos
+update-3-1,1,My hat was green. I dyed it white. What color is it now?,white, anoths p p x t t tp or ,cutoff
+pronoun-0-0,1,I have a black cat. What color is it?,black,o puts put. d pas fon pu,cutoff
+pronoun-0-1,1,I have a white cat. What color is it?,white,on n on p p,eos
+pronoun-1-0,1,My brother lives in Paris. Where does he live?,Paris,put. r p on,eos
+pronoun-1-1,1,My brother lives in Tokyo. Where does he live?,Tokyo,for ,eos
+pronoun-2-0,1,My aunt is a doctor. What is her job?,doctor,p oo put.,eos
+pronoun-2-1,1,My aunt is a pilot. What is her job?,pilot, fo dot peles on p,eos
+pronoun-3-0,1,The ball is in the box. Where is it?,box,pt t p ,eos
+pronoun-3-1,1,The ball is in the yard. Where is it?,yard,otn pto.,eos
+paraphrase-0-0,1,I like pear best. What is my favorite fruit?,pear,pt,eos
+paraphrase-0-1,1,I like apple best. What is my favorite fruit?,apple,p. on fo.as fon pts ,eos
+paraphrase-1-0,1,My home town is York. Which town am I from?,York,d on p on p pts p pnes o,cutoff
+paraphrase-1-1,1,My home town is Nice. Which town am I from?,Nice,pt,eos
+paraphrase-2-0,1,I go by Kim. What should you call me?,Kim,pxt.,eos
+paraphrase-2-1,1,I go by Jan. What should you call me?,Jan,p?,eos
+paraphrase-3-0,1,The key belongs to Ian. Who owns the key?,Ian,fon d,eos
+paraphrase-3-1,1,The key belongs to Ben. Who owns the key?,Ben,fon ono.,eos
+unknown-0-0,1,My dog is brown. What color is my cat?,unknown,pt,eos
+unknown-0-1,1,My dog is brown. What color is my car?,unknown,pax.,eos
+unknown-1-0,1,I live in Spain. Where does Tim live?,unknown,pux t put.,eos
+unknown-1-1,1,I live in Spain. Where does Jo live?,unknown,puthtn pl. ax p t. p an?,cutoff
+unknown-2-0,1,My bag is small. What color is my bag?,unknown,pt,eos
+unknown-2-1,1,My bag is small. What color is my hat?,unknown,paxts for.aiv.n d p on u,cutoff
+unknown-3-0,1,I like coffee. What is my name?,unknown,o.,eos
+unknown-3-1,1,I like coffee. What is my age?,unknown,dins ,eos
+two-0,1,My name is Amy. What is my name?,Amy,pux puts f.ont. dioonet ,cutoff
+two-0,2,Call me Zoe now. What is my name now?,Zoe, a p.,eos
+two-1,1,My name is Zoe. What is my name?,Zoe,pux t.,eos
+two-1,2,Call me Amy now. What is my name now?,Amy,pt z.,eos
+two-2,1,My bag is red. What color is my bag?,red,pux puts fa?,eos
+two-2,2,I also have a blue hat. What color is the bag?,red,f t op o di puxt,eos
+two-3,1,My bag is blue. What color is my bag?,blue,p.,eos
+two-3,2,I also have a red hat. What color is the bag?,blue,f on puonel.ets ,eos
+two-4,1,My dog is Ben. What is my dog's name?,Ben,puts d des put.,eos
+two-4,2,He lives in Rome. Where does Ben live?,Rome, ts de.,eos
+two-5,1,My dog is Tom. What is my dog's name?,Tom,tut.,eos
+two-5,2,He lives in Lima. Where does Tom live?,Lima, ao t.,eos
+two-6,1,I have a cat. What is its name?,unknown,fon d,eos
+two-6,2,My cat is called Pip. What is its name?,Pip,for. put.,eos
+two-7,1,I have a cat. What is its name?,unknown,fon d,eos
+two-7,2,My cat is called Max. What is its name?,Max,fts p on opu p. n p p p ,cutoff
+two-8,1,The key is in the box. Where is the key?,box,pt aon p.,eos
+two-8,2,I put it in the bag. Where is it now?,bag,pts ,eos
+two-9,1,The key is in the bag. Where is the key?,bag, t ppon p one.tsa puts f,cutoff
+two-9,2,I put it in the box. Where is it now?,box, on pi,eos
+two-10,1,Jo likes rice. Who likes rice?,Jo,puts p t p p.,eos
+two-10,2,Kim likes tea. What does Jo like?,rice,put. n put.,eos
+two-11,1,Kim likes tea. Who likes tea?,Kim,p.,eos
+two-11,2,Jo likes rice. What does Kim like?,tea,putone,eos

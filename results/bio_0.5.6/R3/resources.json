@@ -1,0 +1,215 @@
+{
+  "541": {
+    "bio": {
+      "arm": "bio",
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "seconds": 32.450761872984,
+      "mib": 66.693359375,
+      "stream": "b25d012258f884e3821d9f5b61af9f4083171f6743782a72d777b01d25ae707b",
+      "positions": 3268364,
+      "padded": 4292112,
+      "sq": 384323376,
+      "params": 206437,
+      "total": 1210474,
+      "seed": 541,
+      "max_weight_diff": 0.012658074498176575
+    },
+    "base": {
+      "params": 1003933,
+      "seed": 541,
+      "stream": "7a3c0c3a47cf5e4f2fc5d776d689725fd3d50053576bf7cda59acb02cfcd6edd",
+      "val": 2.533196449279785,
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "seconds": 11.601189976005116,
+      "mib": 138.20849609375,
+      "held": 2.748509407043457
+    },
+    "native": {
+      "arm": "native",
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "seconds": 5.449140229000477,
+      "mib": 64.36767578125,
+      "stream": "b25d012258f884e3821d9f5b61af9f4083171f6743782a72d777b01d25ae707b",
+      "positions": 3268364,
+      "padded": 4292112,
+      "sq": 384323376,
+      "params": 206674,
+      "total": 1210607,
+      "seed": 541
+    },
+    "shared": {
+      "arm": "shared",
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "seconds": 4.995393879973562,
+      "mib": 67.82470703125,
+      "stream": "b25d012258f884e3821d9f5b61af9f4083171f6743782a72d777b01d25ae707b",
+      "positions": 3268364,
+      "padded": 4292112,
+      "sq": 384323376,
+      "params": 206437,
+      "total": 1210370,
+      "seed": 541
+    },
+    "D": {
+      "time": 1798704297.5675683,
+      "step": 2500,
+      "characters": 10000000,
+      "window_bpc": 0.957299509048462,
+      "lr": 0.0001,
+      "elapsed_s": 319.0258952330041,
+      "grad_norm": 0.6297374963760376,
+      "peak_mib": 149.3349609375,
+      "val_bpc_80": 2.4472134113311768,
+      "saved": true
+    },
+    "TFLOPs": {
+      "D": 58.32192,
+      "T": 63.23712,
+      "bio": 9.15020599296,
+      "shared": 9.435401355264,
+      "native": 14.770452590592
+    }
+  },
+  "542": {
+    "bio": {
+      "arm": "bio",
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "seconds": 32.5096868579858,
+      "mib": 66.693359375,
+      "stream": "b89b4afab0fcd23870ab33068b13ff1f3e964bc06933362cfebe0f7dedd3512b",
+      "positions": 3271840,
+      "padded": 4295856,
+      "sq": 384995184,
+      "params": 206437,
+      "total": 1210474,
+      "seed": 542,
+      "max_weight_diff": 0.0021716300398111343
+    },
+    "base": {
+      "params": 1003933,
+      "seed": 542,
+      "stream": "db0e5d0d58124f1d17be99ac59bc4854b1aa9068a84f6d3a066959fa332480d6",
+      "val": 2.6032869815826416,
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "seconds": 11.378922356001567,
+      "mib": 138.20849609375,
+      "held": 2.758985996246338
+    },
+    "native": {
+      "arm": "native",
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "seconds": 5.375044354004785,
+      "mib": 64.67529296875,
+      "stream": "b89b4afab0fcd23870ab33068b13ff1f3e964bc06933362cfebe0f7dedd3512b",
+      "positions": 3271840,
+      "padded": 4295856,
+      "sq": 384995184,
+      "params": 206674,
+      "total": 1210607,
+      "seed": 542
+    },
+    "shared": {
+      "arm": "shared",
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "seconds": 4.774314192007296,
+      "mib": 67.65966796875,
+      "stream": "b89b4afab0fcd23870ab33068b13ff1f3e964bc06933362cfebe0f7dedd3512b",
+      "positions": 3271840,
+      "padded": 4295856,
+      "sq": 384995184,
+      "params": 206437,
+      "total": 1210370,
+      "seed": 542
+    },
+    "D": {
+      "time": 1798704619.0020134,
+      "step": 2500,
+      "characters": 10000000,
+      "window_bpc": 0.9445560812950134,
+      "lr": 0.0001,
+      "elapsed_s": 321.3322955699987,
+      "grad_norm": 0.6765516400337219,
+      "peak_mib": 149.3349609375,
+      "val_bpc_80": 2.445746898651123,
+      "saved": true
+    },
+    "TFLOPs": {
+      "D": 58.32192,
+      "T": 63.23712,
+      "bio": 9.15780661248,
+      "shared": 9.44418422784,
+      "native": 14.78454306816
+    }
+  },
+  "543": {
+    "bio": {
+      "arm": "bio",
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "seconds": 32.31711380800698,
+      "mib": 66.2802734375,
+      "stream": "b010808b12dc4b73f3501d60c26da96d3dc9def7ee38dff6dc640de8c053bb92",
+      "positions": 3263536,
+      "padded": 4288800,
+      "sq": 383736576,
+      "params": 206437,
+      "total": 1210474,
+      "seed": 543,
+      "max_weight_diff": 0.0002820044755935669
+    },
+    "base": {
+      "params": 1003933,
+      "seed": 543,
+      "stream": "089ec1cd6dc5ba6583e4ae74d46d4d566c7bb95fe14456758fb7403f928bf525",
+      "val": 2.5294222831726074,
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "seconds": 11.3891298630042,
+      "mib": 138.20849609375,
+      "held": 2.708900213241577
+    },
+    "native": {
+      "arm": "native",
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "seconds": 5.428564039000776,
+      "mib": 65.89990234375,
+      "stream": "b010808b12dc4b73f3501d60c26da96d3dc9def7ee38dff6dc640de8c053bb92",
+      "positions": 3263536,
+      "padded": 4288800,
+      "sq": 383736576,
+      "params": 206674,
+      "total": 1210607,
+      "seed": 543
+    },
+    "shared": {
+      "arm": "shared",
+      "device": "NVIDIA GeForce RTX 3090 Ti",
+      "seconds": 4.84342532401206,
+      "mib": 67.7412109375,
+      "stream": "b010808b12dc4b73f3501d60c26da96d3dc9def7ee38dff6dc640de8c053bb92",
+      "positions": 3263536,
+      "padded": 4288800,
+      "sq": 383736576,
+      "params": 206437,
+      "total": 1210370,
+      "seed": 543
+    },
+    "D": {
+      "time": 1798704939.9624953,
+      "step": 2500,
+      "characters": 10000000,
+      "window_bpc": 0.9521747636795044,
+      "lr": 0.0001,
+      "elapsed_s": 320.8558363399934,
+      "grad_norm": 0.6908364295959473,
+      "peak_mib": 149.3349609375,
+      "val_bpc_80": 2.4217236042022705,
+      "saved": true
+    },
+    "TFLOPs": {
+      "D": 58.32192,
+      "T": 63.23712,
+      "bio": 9.143482368,
+      "shared": 9.427647234048,
+      "native": 14.758014787584
+    }
+  }
+}

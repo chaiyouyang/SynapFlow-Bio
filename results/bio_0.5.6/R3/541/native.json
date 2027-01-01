@@ -1,0 +1,1 @@
+{"arm": "native", "device": "NVIDIA GeForce RTX 3090 Ti", "seconds": 5.449140229000477, "mib": 64.36767578125, "stream": "b25d012258f884e3821d9f5b61af9f4083171f6743782a72d777b01d25ae707b", "positions": 3268364, "padded": 4292112, "sq": 384323376, "params": 206674, "total": 1210607, "seed": 541}
